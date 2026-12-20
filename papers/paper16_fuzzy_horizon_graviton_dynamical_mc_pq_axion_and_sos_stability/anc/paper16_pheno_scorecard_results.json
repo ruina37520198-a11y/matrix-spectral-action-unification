@@ -1,0 +1,399 @@
+{
+  "schema_version": "paper16_script4_v3",
+  "prerequisites_verified": {
+    "script1_all_passed": true,
+    "script2_all_passed": true,
+    "script3_all_green": true
+  },
+  "pdg2024_7pt_dynamical_h15_sos_scan": [
+    {
+      "case": "PDG_central",
+      "log10_MI": 9.45,
+      "alpha_deg": 54.0,
+      "m_t_GeV": 172.57,
+      "alpha_s_MZ": 0.118,
+      "M_h_GeV": 125.2,
+      "MC_GeV": 7218393300000000.0,
+      "MX_GeV": 1.8369155e+16,
+      "gX": 0.53030916,
+      "Xi_star": 0.64846904,
+      "c3_MI": -0.1744075,
+      "c5_MI": -0.05029135,
+      "m2_doubly_charged_over_vR2": 0.1744075,
+      "m2_orthogonal_bidoublet_over_vR2": 0.2228318,
+      "hess14_full_vs_analytic_err": 4.441e-16,
+      "V_bI2_minus_V_neutral_over_vR4": 0.02613237,
+      "Q4_global14_min_rational_pivot": 0.0358451,
+      "lam_p_MI": 0.092425375,
+      "min_gamma_SOS_S202_3slices": 0.005156249,
+      "minV_14_KKT_20slices": 0.002396737,
+      "min_lam_SM": 0.0049445453,
+      "tau_p_yr_calibrated": 3.2252309e+36,
+      "tau_p_over_SK": 134.38462,
+      "tau_p_over_HyperK_1t10y": 41.349115,
+      "neutral_rank1_strict_global_min_of_VD": true,
+      "full_14x14_vacuum_tachyon_free": true,
+      "full_14D_exact_rational_global_min_certified": true,
+      "evaluated_slices_block_pd_and_kkt_passed": true
+    },
+    {
+      "case": "m_t_minus_1sig",
+      "log10_MI": 9.45,
+      "alpha_deg": 54.0,
+      "m_t_GeV": 172.28,
+      "alpha_s_MZ": 0.118,
+      "M_h_GeV": 125.2,
+      "MC_GeV": 6334543100000000.0,
+      "MX_GeV": 1.9071096e+16,
+      "gX": 0.53109208,
+      "Xi_star": 0.2526304,
+      "c3_MI": -0.2063048,
+      "c5_MI": -0.05306762,
+      "m2_doubly_charged_over_vR2": 0.2063048,
+      "m2_orthogonal_bidoublet_over_vR2": 0.2351329,
+      "hess14_full_vs_analytic_err": 4.441e-16,
+      "V_bI2_minus_V_neutral_over_vR4": 0.03203463,
+      "Q4_global14_min_rational_pivot": 0.0423575,
+      "lam_p_MI": 0.092011883,
+      "min_gamma_SOS_S202_3slices": 0.005351562,
+      "minV_14_KKT_20slices": 0.002873306,
+      "min_lam_SM": 0.0065587364,
+      "tau_p_yr_calibrated": 3.7251513e+36,
+      "tau_p_over_SK": 155.21464,
+      "tau_p_over_HyperK_1t10y": 47.75835,
+      "neutral_rank1_strict_global_min_of_VD": true,
+      "full_14x14_vacuum_tachyon_free": true,
+      "full_14D_exact_rational_global_min_certified": true,
+      "evaluated_slices_block_pd_and_kkt_passed": true
+    },
+    {
+      "case": "m_t_plus_1sig",
+      "log10_MI": 9.45,
+      "alpha_deg": 55.0,
+      "m_t_GeV": 172.85999999999999,
+      "alpha_s_MZ": 0.118,
+      "M_h_GeV": 125.2,
+      "MC_GeV": 8255908900000000.0,
+      "MX_GeV": 1.7678252e+16,
+      "gX": 0.52950858,
+      "Xi_star": 0.83485218,
+      "c3_MI": -0.1418209,
+      "c5_MI": -0.01051998,
+      "m2_doubly_charged_over_vR2": 0.1418209,
+      "m2_orthogonal_bidoublet_over_vR2": 0.0466121,
+      "hess14_full_vs_analytic_err": 2.22e-16,
+      "V_bI2_minus_V_neutral_over_vR4": 0.0134199,
+      "Q4_global14_min_rational_pivot": 0.0365156,
+      "lam_p_MI": 0.10720323,
+      "min_gamma_SOS_S202_3slices": 0.006269531,
+      "minV_14_KKT_20slices": 0.002442554,
+      "min_lam_SM": 0.0033176365,
+      "tau_p_yr_calibrated": 2.7834659e+36,
+      "tau_p_over_SK": 115.97775,
+      "tau_p_over_HyperK_1t10y": 35.685461,
+      "neutral_rank1_strict_global_min_of_VD": true,
+      "full_14x14_vacuum_tachyon_free": true,
+      "full_14D_exact_rational_global_min_certified": true,
+      "evaluated_slices_block_pd_and_kkt_passed": true
+    },
+    {
+      "case": "alpha_s_minus_1sig",
+      "log10_MI": 9.492,
+      "alpha_deg": 54.0,
+      "m_t_GeV": 172.57,
+      "alpha_s_MZ": 0.1171,
+      "M_h_GeV": 125.2,
+      "MC_GeV": 5985672900000000.0,
+      "MX_GeV": 1.7171764e+16,
+      "gX": 0.53111803,
+      "Xi_star": 0.70570541,
+      "c3_MI": -0.1945374,
+      "c5_MI": -0.05160249,
+      "m2_doubly_charged_over_vR2": 0.1945374,
+      "m2_orthogonal_bidoublet_over_vR2": 0.2286412,
+      "hess14_full_vs_analytic_err": 3.331e-16,
+      "V_bI2_minus_V_neutral_over_vR4": 0.01160709,
+      "Q4_global14_min_rational_pivot": 0.0269456,
+      "lam_p_MI": 0.087594247,
+      "min_gamma_SOS_S202_3slices": 0.003261718,
+      "minV_14_KKT_20slices": 0.00177125,
+      "min_lam_SM": 0.0029483212,
+      "tau_p_yr_calibrated": 2.4480263e+36,
+      "tau_p_over_SK": 102.00109,
+      "tau_p_over_HyperK_1t10y": 31.384952,
+      "neutral_rank1_strict_global_min_of_VD": true,
+      "full_14x14_vacuum_tachyon_free": true,
+      "full_14D_exact_rational_global_min_certified": true,
+      "evaluated_slices_block_pd_and_kkt_passed": true
+    },
+    {
+      "case": "alpha_s_plus_1sig",
+      "log10_MI": 9.405,
+      "alpha_deg": 54.0,
+      "m_t_GeV": 172.57,
+      "alpha_s_MZ": 0.11889999999999999,
+      "M_h_GeV": 125.2,
+      "MC_GeV": 7781594300000000.0,
+      "MX_GeV": 2.0189503e+16,
+      "gX": 0.53017041,
+      "Xi_star": 0.40637332,
+      "c3_MI": -0.1807588,
+      "c5_MI": -0.05122728,
+      "m2_doubly_charged_over_vR2": 0.1807588,
+      "m2_orthogonal_bidoublet_over_vR2": 0.2269788,
+      "hess14_full_vs_analytic_err": 3.331e-16,
+      "V_bI2_minus_V_neutral_over_vR4": 0.03408924,
+      "Q4_global14_min_rational_pivot": 0.0441434,
+      "lam_p_MI": 0.094738057,
+      "min_gamma_SOS_S202_3slices": 0.006445312,
+      "minV_14_KKT_20slices": 0.003001943,
+      "min_lam_SM": 0.006922773,
+      "tau_p_yr_calibrated": 4.7115211e+36,
+      "tau_p_over_SK": 196.31338,
+      "tau_p_over_HyperK_1t10y": 60.404117,
+      "neutral_rank1_strict_global_min_of_VD": true,
+      "full_14x14_vacuum_tachyon_free": true,
+      "full_14D_exact_rational_global_min_certified": true,
+      "evaluated_slices_block_pd_and_kkt_passed": true
+    },
+    {
+      "case": "M_h_minus_1sig",
+      "log10_MI": 9.45,
+      "alpha_deg": 54.0,
+      "m_t_GeV": 172.57,
+      "alpha_s_MZ": 0.118,
+      "M_h_GeV": 125.09,
+      "MC_GeV": 7218392200000000.0,
+      "MX_GeV": 1.8369156e+16,
+      "gX": 0.53030916,
+      "Xi_star": 0.67311332,
+      "c3_MI": -0.1744255,
+      "c5_MI": -0.05032621,
+      "m2_doubly_charged_over_vR2": 0.1744255,
+      "m2_orthogonal_bidoublet_over_vR2": 0.2229863,
+      "hess14_full_vs_analytic_err": 4.441e-16,
+      "V_bI2_minus_V_neutral_over_vR4": 0.02400502,
+      "Q4_global14_min_rational_pivot": 0.0343845,
+      "lam_p_MI": 0.092040563,
+      "min_gamma_SOS_S202_3slices": 0.004999999,
+      "minV_14_KKT_20slices": 0.002292424,
+      "min_lam_SM": 0.0045814516,
+      "tau_p_yr_calibrated": 3.2252313e+36,
+      "tau_p_over_SK": 134.38464,
+      "tau_p_over_HyperK_1t10y": 41.34912,
+      "neutral_rank1_strict_global_min_of_VD": true,
+      "full_14x14_vacuum_tachyon_free": true,
+      "full_14D_exact_rational_global_min_certified": true,
+      "evaluated_slices_block_pd_and_kkt_passed": true
+    },
+    {
+      "case": "M_h_plus_1sig",
+      "log10_MI": 9.45,
+      "alpha_deg": 54.0,
+      "m_t_GeV": 172.57,
+      "alpha_s_MZ": 0.118,
+      "M_h_GeV": 125.31,
+      "MC_GeV": 7218394500000000.0,
+      "MX_GeV": 1.8369155e+16,
+      "gX": 0.53030916,
+      "Xi_star": 0.62359554,
+      "c3_MI": -0.1743893,
+      "c5_MI": -0.05025635,
+      "m2_doubly_charged_over_vR2": 0.1743893,
+      "m2_orthogonal_bidoublet_over_vR2": 0.2226767,
+      "hess14_full_vs_analytic_err": 1.11e-16,
+      "V_bI2_minus_V_neutral_over_vR4": 0.02808475,
+      "Q4_global14_min_rational_pivot": 0.0373005,
+      "lam_p_MI": 0.092811407,
+      "min_gamma_SOS_S202_3slices": 0.005332031,
+      "minV_14_KKT_20slices": 0.002501291,
+      "min_lam_SM": 0.005308213,
+      "tau_p_yr_calibrated": 3.2252305e+36,
+      "tau_p_over_SK": 134.38461,
+      "tau_p_over_HyperK_1t10y": 41.349109,
+      "neutral_rank1_strict_global_min_of_VD": true,
+      "full_14x14_vacuum_tachyon_free": true,
+      "full_14D_exact_rational_global_min_certified": true,
+      "evaluated_slices_block_pd_and_kkt_passed": true
+    }
+  ],
+  "pdg2024_7pt_summary": {
+    "scan_type": "One-at-a-time +/-1sigma retuned sensitivity scan (3 SOS slices on [M_C,M_X], 20 KKT slices on [M_I,M_C], exact full 14x14 Hessian + exact-rational 4x4 Q_glob global-14D minimum certificate)",
+    "anchor_inputs": {
+      "R_Z": 0.67,
+      "tan_beta": 1.12,
+      "fR_MI": 0.5,
+      "lam_H1": 0.15,
+      "lam_H2": 0.1,
+      "lam_HP": 0.1,
+      "rho_det_holo1R": 2.4,
+      "lam_BD_perp": 0.52,
+      "lam_BB": 0.035
+    },
+    "n_passed": 7,
+    "n_total": 7,
+    "log10_MI_range": [
+      9.405,
+      9.492
+    ],
+    "alpha_deg_range": [
+      54.0,
+      55.0
+    ],
+    "MC_range_GeV": [
+      5985672900000000.0,
+      8255908900000000.0
+    ],
+    "MX_range_GeV": [
+      1.7171764e+16,
+      2.0189503e+16
+    ],
+    "Xi_star_range": [
+      0.2526304,
+      0.83485218
+    ],
+    "m2_doubly_charged_over_vR2_range": [
+      0.1418209,
+      0.2063048
+    ],
+    "m2_orthogonal_bidoublet_over_vR2_range": [
+      0.0466121,
+      0.2351329
+    ],
+    "max_hess14_full_err": 4.441e-16,
+    "min_V_bI2_minus_V_neutral_over_vR4": 0.01160709,
+    "min_Q4_global14_rational_pivot": 0.0269456,
+    "min_gamma_SOS_S202_floor_outward": 0.003261,
+    "minV_14_KKT_floor_outward": 0.001771,
+    "min_lam_SM_floor_outward": 0.00294,
+    "tau_p_range_yr": [
+      2.4480263e+36,
+      4.7115211e+36
+    ],
+    "tau_p_over_SK_range": [
+      102.00109,
+      196.31338
+    ],
+    "tau_p_over_HyperK_range": [
+      31.384952,
+      60.404117
+    ]
+  },
+  "unified_real_data_confrontation": [
+    {
+      "sector": "EW / Higgs mass & stability (PDG 2024; U(1)_B-symmetric 203sc sector)",
+      "experiment": "M_h = 125.20 +/- 0.11 GeV, m_t = 172.57 +/- 0.29 GeV, alpha_s = 0.1180 +/- 0.0009",
+      "prediction": "7/7 one-at-a-time retuned PDG +/-1sig (fitted Xi* in [0.2526, 0.8349] < 11/6, exact-rational 4x4 certified unique strict global 14D neutral Delta_R^0 min with m^2_++/v_R^2 in [0.1418, 0.2064], m^2_perp/v_R^2 in [0.0466, 0.2352], Q4_piv >= 0.02694): block-PD SOS est(S^202) >= +0.003261 (3 slices), exact KKT14 >= +0.001771, min lam_SM >= +0.00294",
+      "status": "Fitted Xi* + exact global 14D min + SOS/KKT"
+    },
+    {
+      "sector": "3-Gen Quarks, CKM & Charged Leptons (Huang & Zhou 2020 Tables 2-3 / PDG 2024; PQ-10F)",
+      "experiment": "6 quark masses, 4 CKM parameters, 3 charged-lepton masses",
+      "prediction": "Non-PQ-Yukawa algebraic inversion (tan_beta=3.5): mass/J rel err <= 1.72e-13, end-to-end mixing abs err <= 1.00e-15, 400-pt sampled max sv = 1.237 < 3.545",
+      "status": "Exact algebraic reconstruction (perturbative)"
+    },
+    {
+      "sector": "Neutrinos & Sum of Masses (NuFIT 6.0 IC24 w/ SK / Planck / DESI 2024; PQ-10F)",
+      "experiment": "NuFIT 6.0 IC24 NO (2 dm^2 + 4 PMNS); Planck <0.12 eV; DESI 2024 <0.072 eV (>=0 prior)",
+      "prediction": "Casas-Ibarra Type-I seesaw (chosen m_1=2.0 meV): sum m_nu = 0.0611 eV (<0.072 eV); y_nu/y_t(M_I) = 5.263e-03 (CG@M_C cancellation 72.9x)",
+      "status": "Reconstructed (DESI-safe; chosen m_1)"
+    },
+    {
+      "sector": "Baryon Asymmetry (Planck 2018; PQ-10F unflavored rate model)",
+      "experiment": "eta_B = (6.12 +/- 0.04)e-10",
+      "prediction": "Hierarchical upper-envelope run disfavored (21.0x DI x 1.92x WR = 40.2x low); signed quasi-degenerate N1~N2 (M1=6.0e7 GeV, fitted delta=1.18e-04) gives exact +6.12e-10",
+      "status": "Fitted delta_res (unflavored model)"
+    },
+    {
+      "sector": "Strong CP & QCD Axion (SN 1987A / GHz-band haloscopes / IAXO; PQ-10F)",
+      "experiment": "f_a >= 4e8 GeV (SN 1987A); Omega_a h^2 <= 0.12",
+      "prediction": "1-Weyl 10_F KSVZ-GUT (N_DW=1, E/N=8/3, -I_4=(-1)^{3(B-L)} stable 10_F): locked v_R gives f_a=6.50e+09 GeV (16.25x SN87A, m_a=0.876 meV, below nominal IAXO, low-T_RH<=5e7 GeV compatible w/ z0=1.2 lepto); decoupled v_sig=9e11 gives 100% DM (PDG Eq. 90.22 harmonic) at 6.32 ueV (1.53 GHz, directly above ADMX 2021/2025; T_RH~1e9 GeV < M_10F/45)",
+      "status": "Consistent (SN 1987A safe; low-T_RH branch)"
+    },
+    {
+      "sector": "Proton Decay p -> e+ pi0 (Super-K / Hyper-K; calibrated extrapolation)",
+      "experiment": "tau_p > 2.4e34 yr (Super-K 90% CL); Hyper-K 1-tank 10-yr ~ 7.8e34 yr",
+      "prediction": "Calibrated M_X^4/g_X^4 scaling: D1 = 3.23e+36 yr (134.4x SK, 41.3x HK10); 7/7 PDG [102.0, 196.4]x SK ([31.3, 60.5]x HK10); PQ-10F 322.0x SK",
+      "status": "Safe beyond Super-K & 10-yr Hyper-K"
+    },
+    {
+      "sector": "Short-Range Gravity / Ghost-Freedom (Lee et al. 2020 Eot-Wash)",
+      "experiment": "Yukawa lambda < 38.6 um (95% CL -> 5.112e-3 eV characteristic scale)",
+      "prediction": "Flat-background BGKM-WH spin-2 (+1/2, -1/6): winding=1.000000000000, GR conserved-source exchange, erf core; GUT M_X / Lambda_EotWash length ratio = 3.59e+27x",
+      "status": "Pass (flat quadratic; non-pert. open)"
+    }
+  ],
+  "uv_completeness_scorecard_p14_p15_p16": [
+    {
+      "item": "1. Fuzzy Horizon & Covariant Spin-2 Quadratic Action",
+      "paper14": "Scalar 2D->4D only (no spin-2)",
+      "paper15": "Scalar WH master eq (no spin-2 / fuzzy horizon)",
+      "paper16": "CLOSED (flat quadratic / scalar bridge): BGKM-WH (+1/2,-1/6, GR exchange, winding=1) + (1+1)xS^2_N scalar d_s=2->3.99974->2 + shifted scalar KK l=0..9",
+      "status": "Closed (flat quad./scalar)"
+    },
+    {
+      "item": "2. Ghost-Free Entire Action (Order <= 1)",
+      "paper14": "Polynomial T_6 (4 complex ghosts)",
+      "paper15": "Scalar f_WH(z)=z exp(a z/t2) + HMC",
+      "paper16": "CLOSED (quadratic): Extended to covariant flat-background spin-2 BGKM-WH + shifted scalar KK l=0..9 (all winding=1.000000000000)",
+      "status": "Closed (quadratic)"
+    },
+    {
+      "item": "3. Dynamical Pati-Salam Breaking Scale M_C",
+      "paper14": "Imposed EFT cutoff (no Higgs)",
+      "paper15": "Imposed M_C (188 scalars lack G_3221 singlet)",
+      "paper16": "CLOSED (dynamical): Real H_15(15,1,1)_R (203 sc., 55=43+12 quartics), Li (1974) global T^15 vacuum verified at matched M_C quartics, 2-loop pure-gauge unif (No-Go-A cut 9.365; sampled safe [9.40,9.45])",
+      "status": "Closed (dynamical)"
+    },
+    {
+      "item": "4. Equivariant Block-PD SOS, Exact KKT & Full 14x14 Neutral Vacuum (No-Go C)",
+      "paper14": "Empirical 188-sc L-BFGS-B upper bound only",
+      "paper15": "Exact KKT on S^13; L-BFGS-B on S^187 (No-Go C c3>0 saddle)",
+      "paper16": "ADDRESSED (evaluated slices, U(1)_B sector): Exposes minimal-CCvS No-Go C double tachyon (c3>0 & m^2_perp<0) on G1/G3/G4 and resolves it on D1-D3 & 7/7 PDG via three positive-semidefinite SOS UV terms in the 55-coupling basis (holo-1R, BD-perp, BB) with exact-rational 4x4 Sylvester-minor proof of unique strict global 14D neutral Delta_R^0 minimality (m^2_++>0, m^2_perp>0, Q_glob>0), exact-rational block-PD SOS (200-pt map <=1.28e-14) on S^187/S^202, plus exact S^13 & M_I-slice S^15 KKT",
+      "status": "Exact global 14D min + SOS/KKT"
+    },
+    {
+      "item": "5. Strong CP Problem & Peccei-Quinn Axion",
+      "paper14": "Unaddressed",
+      "paper15": "Bidoublet U(1)_B symmetry only (no axion field)",
+      "paper16": "CLOSED (anomaly-free, low-T_RH stable-relic branch): Constructive universal 1-bi no-go & 2-bi DFSZ-I scanned M_I 3-gen seesaw tension (sigma_max(M_D)~1.961 GeV, f_R3~3.71); 1-Weyl SO(10) 10_F KSVZ-GUT (N_DW=1, E/N=8/3, threshold-matched unif; -I_4-stable low-T_RH branch, PDG Eq. 90.22 DM at 9e11 GeV / 6.32 ueV)",
+      "status": "Closed (KSVZ-GUT)"
+    },
+    {
+      "item": "6. Full 3-Generation Non-PQ-Yukawa Flavor & CG y_nu/y_t Suppression",
+      "paper14": "1-generation (3rd gen only)",
+      "paper15": "1-generation (3rd gen only)",
+      "paper16": "CLOSED (PQ-10F gauge-Yukawa benchmark): Exact 19-obs + m_1 end-to-end algebraic inversion (mass err 1.72e-13), MV-verified 1-loop matrix RGEs (400-pt sampled max sv 1.237 < 3.545), CG@M_C cancellation 72.9x",
+      "status": "Closed (3-gen flavor)"
+    },
+    {
+      "item": "7. Thermal Leptogenesis with W_R Scattering",
+      "paper14": "Not evaluated",
+      "paper15": "Untested (M_R3 only)",
+      "paper16": "CLOSED (PQ-10F unflavored rate model): Hierarchical upper-envelope run disfavored (40.2x low); signed quasi-degenerate N1~N2 (delta=1.18e-04) matches exact Planck +6.12e-10",
+      "status": "Closed (quasi-degen.)"
+    },
+    {
+      "item": "8. Non-Perturbative 4D Matrix-Geometry Continuum Limit & Spin-2 Graviton",
+      "paper14": "4D N=8..15 HMC (first-order barrier)",
+      "paper15": "96-chain N=8..15 HMC + deformed WH HMC",
+      "paper16": "OPEN: Non-perturbative dynamical emergence of massless spin-2 graviton, curved tensor KK modes, & continuum limit beyond finite-N HMC",
+      "status": "Open (next frontier)"
+    },
+    {
+      "item": "9. All-Loop Unitarity, Exact Symbolic SOS Map & Combined Non-U(1)_B + sigma + 10_F SOS/Vacuum",
+      "paper14": "Open",
+      "paper15": "Open",
+      "paper16": "OPEN: Non-perturbative Cutkosky/Anselmi unitarity, exact symbolic Gram-map & interval ODE enclosures, and full non-U(1)_B (bidoublet-phase-breaking) + sigma + 10_F quartic SOS plus vacuum charge preservation & orthogonal-bidoublet positivity on PQ-10F",
+      "status": "Open (next frontier)"
+    },
+    {
+      "item": "10. Dynamical Origin of M_I/M_C Hierarchy, PQ Quality & Flavor/delta_res",
+      "paper14": "Open",
+      "paper15": "Open",
+      "paper16": "OPEN: Natural radiative/flavor-symmetry origin for v_EW << M_I << M_C, Planck-scale PQ quality (plus extra fields/(-1)^{3(B-L)} breaking if decaying 10_F desired), reheating-peak relic yield, flavored washout, and quasi-degenerate delta_res = 1.18e-04",
+      "status": "Open (model-building)"
+    }
+  ],
+  "all_assertions_passed": true
+}

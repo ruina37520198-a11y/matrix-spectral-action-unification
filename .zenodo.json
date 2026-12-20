@@ -1,0 +1,41 @@
+{
+  "title": "Matter-Coupled Barrett Matrix Geometries, Entire-Function Spectral Action, and Modular Pati-Salam Unification (Part II: Papers XI-XVII) and Deterministic Verification Suites",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-20",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "ruina37520198-a11y",
+      "affiliation": "Independent Researcher, Taiwan",
+      "orcid": "0009-0005-2916-6121"
+    }
+  ],
+  "description": "Initial public release of Part II (Papers XI-XVII, 157 pages total) of an arXiv-formatted mathematical physics preprint series and self-contained deterministic Python verification suites, continuing Part I (Papers I-X, doi:10.5281/zenodo.25288742). Contents: Paper XI (21 pp.) establishes product axioms for 14 Barrett matrix signatures tensored with the 96-dimensional KO-6 Pati-Salam triple, exact planar matter backreaction t_c(r), Gaussian scalar determinants, and periodic time-chain reflection positivity; Paper XII (22 pp.) proves the 3-tier chiral Weyl Pfaffian sign classification selecting 4D signatures (4,0)/(0,4), finite-N virial bounds (N_S <= 8 massless obstruction), and O(N_S) quartic mass-gap generation; Paper XIII (31 pp.) proves the 4/5/5 flat-spectrum obstruction classification, geometric Higgs fluctuation-dissipation theorem, Lambert-W spectral-dimension peak law, and Osterwalder-Schrader Hamiltonian reconstruction; Paper XIV (20 pp.) establishes multi-field double-trace fluctuation-dissipation, non-flat Duhamel R_Z law, untruncated 43-coupling 188-scalar Pati-Salam RGE obstructions (No-Go A and No-Go B), and magic-N 4D HMC; Paper XV (17 pp.) proves uniqueness of the order-<=1 single-zero Weierstrass-Hadamard entire scalar kernel f_WH(z)=z exp(sz) inside S[D,Psi]=Tr(D^2 exp(alpha D^2/Lambda^2))+(1/2)<J Psi,D Psi>, paired with divergence-free 4D HMC and two-stage 188->14->SM stabilization; Paper XVI (24 pp.) constructs postulated flat-background spin-2 graviton and fuzzy-horizon checks, dynamical real adjoint H15 breaking (203 scalars, 55 quartics), No-Go C and exact-rational Sylvester-minor block-PD SOS stability on S^202, KSVZ-GUT axion dichotomy, 19-observable flavor fits, and quasi-degenerate leptogenesis; and Flagship Paper XVII (22 pp.) synthesizes Papers I-XVI around four axioms, five modular pillars, six empirical channels, and an explicit scope and UV input ledger. Every manuscript compiles cleanly to arXiv pdfLaTeX standards (line 1 \\pdfoutput=1, pure 7-bit ASCII, Unix LF, zero overfull hboxes, structured abstracts < 1,920 characters), and every ancillary directory includes deterministic standalone Python scripts, JSON outputs, and SHA-256 checksums. Manuscripts are licensed under CC BY 4.0; ancillary verification code under papers/*/anc/ is licensed under the MIT License.",
+  "keywords": [
+    "quantum gravity",
+    "spectral action",
+    "noncommutative geometry",
+    "Barrett matrix geometry",
+    "random noncommutative geometry",
+    "chiral fermion Pfaffian",
+    "Osterwalder-Schrader reconstruction",
+    "Weierstrass-Hadamard entire function",
+    "Pati-Salam unification",
+    "sum-of-squares stability",
+    "KSVZ-GUT axion",
+    "leptogenesis",
+    "reproducible mathematical physics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25288742",
+      "relation": "continues",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Generative AI disclosure: Language models from OpenAI, Anthropic, and Google were used to assist with mathematical derivations, symbolic and numerical verification scripting, literature cross-checking, and manuscript preparation. Every numerical claim, symbolic identity, and certificate is independently reproducible via deterministic scripts in papers/*/anc/. The author assumes full responsibility for all content."
+}

@@ -1,0 +1,276 @@
+{
+  "schema_version": "paper14.script4.v1",
+  "experimental_inputs": {
+    "M_h_GeV": [
+      125.2,
+      0.11
+    ],
+    "m_t_GeV": [
+      172.57,
+      0.29
+    ],
+    "M_W_GeV": 80.3692,
+    "alpha_s_MZ": [
+      0.118,
+      0.0009
+    ],
+    "SuperK_tau_p_yr": 2.4e+34,
+    "NuFIT6_dm31_eV2": 0.002513,
+    "Planck_eta_B": 6.12e-10,
+    "Planck_sum_mnu_eV": 0.12
+  },
+  "appendix_A1_radial_nd1_PDG2024": {
+    "tan_beta_PDG2024_envelope": [
+      {
+        "tan_beta": 2.0,
+        "M_h_Xi0_cen_GeV": 127.74793,
+        "M_h_Xi0_mt_1sigma_GeV": [
+          127.17875,
+          128.31734
+        ],
+        "M_h_Xi0_as_1sigma_GeV": [
+          128.41248,
+          127.08654
+        ],
+        "Xi_star_cen": 0.43792036,
+        "Xi_star_1sigma_quad": 0.15214811,
+        "Xi_star_mt_band": [
+          0.34027931,
+          0.53549832
+        ],
+        "Xi_star_as_band": [
+          0.55393552,
+          0.32320611
+        ],
+        "Xi_star_mh_band": [
+          0.45554586,
+          0.42019514
+        ],
+        "all_1sigma_within_causal_11_6": true,
+        "dMh_dmt_GeV_per_GeV": 1.9630755,
+        "dXi_dmt_per_GeV": 0.33658451,
+        "dXi_das_per_0p001": -0.128183
+      },
+      {
+        "tan_beta": 2.2,
+        "M_h_Xi0_cen_GeV": 130.40482,
+        "M_h_Xi0_mt_1sigma_GeV": [
+          129.87115,
+          130.93903
+        ],
+        "M_h_Xi0_as_1sigma_GeV": [
+          131.02011,
+          129.79299
+        ],
+        "Xi_star_cen": 0.90748832,
+        "Xi_star_1sigma_quad": 0.14419373,
+        "Xi_star_mt_band": [
+          0.81509932,
+          0.99983247
+        ],
+        "Xi_star_as_band": [
+          1.017571,
+          0.79863851
+        ],
+        "Xi_star_mh_band": [
+          0.92409669,
+          0.89078708
+        ],
+        "all_1sigma_within_causal_11_6": true,
+        "dMh_dmt_GeV_per_GeV": 1.8411716,
+        "dXi_dmt_per_GeV": 0.31850544,
+        "dXi_das_per_0p001": -0.12162918
+      },
+      {
+        "tan_beta": 2.4,
+        "M_h_Xi0_cen_GeV": 132.59613,
+        "M_h_Xi0_mt_1sigma_GeV": [
+          132.09009,
+          133.10291
+        ],
+        "M_h_Xi0_as_1sigma_GeV": [
+          133.17332,
+          132.02256
+        ],
+        "Xi_star_cen": 1.3067535,
+        "Xi_star_1sigma_quad": 0.13782481,
+        "Xi_star_mt_band": [
+          1.2185758,
+          1.3948979
+        ],
+        "Xi_star_as_band": [
+          1.412093,
+          1.2025927
+        ],
+        "Xi_star_mh_band": [
+          1.3225438,
+          1.2908757
+        ],
+        "all_1sigma_within_causal_11_6": true,
+        "dMh_dmt_GeV_per_GeV": 1.7462392,
+        "dXi_dmt_per_GeV": 0.30400358,
+        "dXi_das_per_0p001": -0.11638905
+      }
+    ],
+    "causal_ceiling_11_6": 1.8333333
+  },
+  "appendix_A2_untruncated_68_seesaw_CW": {
+    "algebra_68_S_closure_err": 6.2216699e-15,
+    "algebra_68_G_closure_err": 1.6416525e-14,
+    "NuFIT6_m_nu3_min_NO_eV": 0.050129831,
+    "Planck_m_nu3_max_NO_eV": 0.05849481,
+    "rho_nu_star_and_seesaw_CW_tension": [
+      {
+        "Xi_label": "classical_0",
+        "Xi": 0.0,
+        "rho_nu_star_tb2": 0.80368363,
+        "rho_nu_star_1sigma_quad": 0.0037847788,
+        "rho_nu_star_tb5": 0.82137898,
+        "M_R3_req_TypeI_hier_m1eq0_GeV": 90283648000000.0,
+        "M_R3_req_TypeI_Planck_min_GeV": 77372745000000.0,
+        "M_R3_CW_ceiling_GeV": 5660535100000.0,
+        "M_R3_req_over_CW_hier_m1eq0": 15.949667,
+        "M_R3_req_over_CW_Planck_min": 13.668804,
+        "M_R3_req_over_CW": 15.949667,
+        "rho_nu_CW_max_at_MI_2p73e12": 0.20123769
+      },
+      {
+        "Xi_label": "HMC_N10_adj4800_UV2D",
+        "Xi": 0.49914,
+        "rho_nu_star_tb2": 0.79925112,
+        "rho_nu_star_1sigma_quad": 0.0039096025,
+        "rho_nu_star_tb5": 0.81854043,
+        "M_R3_req_TypeI_hier_m1eq0_GeV": 89290520000000.0,
+        "M_R3_req_TypeI_Planck_min_GeV": 76521639000000.0,
+        "M_R3_CW_ceiling_GeV": 5660535100000.0,
+        "M_R3_req_over_CW_hier_m1eq0": 15.774219,
+        "M_R3_req_over_CW_Planck_min": 13.518446,
+        "M_R3_req_over_CW": 15.774219,
+        "rho_nu_CW_max_at_MI_2p73e12": 0.20123769
+      },
+      {
+        "Xi_label": "HMC_N10_adj600",
+        "Xi": 0.69599,
+        "rho_nu_star_tb2": 0.79731329,
+        "rho_nu_star_1sigma_quad": 0.0039693441,
+        "rho_nu_star_tb5": 0.81733052,
+        "M_R3_req_TypeI_hier_m1eq0_GeV": 88858066000000.0,
+        "M_R3_req_TypeI_Planck_min_GeV": 76151027000000.0,
+        "M_R3_CW_ceiling_GeV": 5660535100000.0,
+        "M_R3_req_over_CW_hier_m1eq0": 15.697821,
+        "M_R3_req_over_CW_Planck_min": 13.452973,
+        "M_R3_req_over_CW": 15.697821,
+        "rho_nu_CW_max_at_MI_2p73e12": 0.20123769
+      },
+      {
+        "Xi_label": "HMC_N10_adj0_condensed",
+        "Xi": 1.0305,
+        "rho_nu_star_tb2": 0.79371545,
+        "rho_nu_star_1sigma_quad": 0.0040890086,
+        "rho_nu_star_tb5": 0.81513528,
+        "M_R3_req_TypeI_hier_m1eq0_GeV": 88057940000000.0,
+        "M_R3_req_TypeI_Planck_min_GeV": 75465322000000.0,
+        "M_R3_CW_ceiling_GeV": 5660535100000.0,
+        "M_R3_req_over_CW_hier_m1eq0": 15.556469,
+        "M_R3_req_over_CW_Planck_min": 13.331835,
+        "M_R3_req_over_CW": 15.556469,
+        "rho_nu_CW_max_at_MI_2p73e12": 0.20123769
+      },
+      {
+        "Xi_label": "causal_11_6",
+        "Xi": 1.8333333,
+        "rho_nu_star_tb2": 0.7828843,
+        "rho_nu_star_1sigma_quad": 0.0045233946,
+        "rho_nu_star_tb5": 0.80893727,
+        "M_R3_req_TypeI_hier_m1eq0_GeV": 85671035000000.0,
+        "M_R3_req_TypeI_Planck_min_GeV": 73419753000000.0,
+        "M_R3_CW_ceiling_GeV": 5660535100000.0,
+        "M_R3_req_over_CW_hier_m1eq0": 15.134795,
+        "M_R3_req_over_CW_Planck_min": 12.970462,
+        "M_R3_req_over_CW": 15.134795,
+        "rho_nu_CW_max_at_MI_2p73e12": 0.20123769
+      }
+    ]
+  },
+  "appendix_A3_20obs_scorecard_and_targets": {
+    "PDG2024_lam_SM_target_bands": {
+      "MI_2p73e12_WitAB": {
+        "M_I_GeV": 2730000000000.0,
+        "lam_SM_cen": -0.0061529994,
+        "lam_SM_1sigma_quad": 0.0028277445,
+        "lam_SM_mt_band": [
+          -0.0043266512,
+          -0.0079915876
+        ],
+        "lam_SM_as_band": [
+          -0.0082907766,
+          -0.0040443873
+        ],
+        "lam_SM_mh_band": [
+          -0.0065133115,
+          -0.0057915252
+        ]
+      },
+      "MI_2p15e12_WitC": {
+        "M_I_GeV": 2150000000000.0,
+        "lam_SM_cen": -0.0059026485,
+        "lam_SM_1sigma_quad": 0.0028178627,
+        "lam_SM_mt_band": [
+          -0.0040809465,
+          -0.007736654
+        ],
+        "lam_SM_as_band": [
+          -0.0080311081,
+          -0.0038032076
+        ],
+        "lam_SM_mh_band": [
+          -0.00626334,
+          -0.005540803
+        ]
+      }
+    },
+    "SuperK_tau_p_checks_yr": {
+      "SuperK_limit_yr": 2.4e+34,
+      "Regime_d_R5_WitAB_diag_yr": 4.2745092e+34,
+      "Regime_d_R3_WitC_diag_yr": 2.8728662e+34
+    },
+    "twenty_observable_scorecard": [
+      {
+        "regime": "1_radial_truncated_nd1_SO10",
+        "active_scalars": 10,
+        "M_h_125p20_pass": true,
+        "mechanism": "Barrett FD Xi* in [0.438, 1.307] < 11/6 (tan(beta)=2.0, 2.2 bands overlap pure-phase HMC Xi_pool in [0.50, 1.03], Xi_within in [0.45, 1.15]; tan(beta)=2.4 band starts at 1.169 > 1.150)",
+        "flavor_18_pass": false,
+        "full_rank_stability_pass": false,
+        "status_note": "Reproduces CCvS/Paper IX Remark 2.3; omits 58 Delta_R modes and Sigma(15,2,2)_C."
+      },
+      {
+        "regime": "2_untruncated_68scalar_Phi_DelR",
+        "active_scalars": 68,
+        "M_h_125p20_pass": true,
+        "mechanism": "Shifts exact M_h=125.20 locus to rho_nu* in [0.78, 0.80] (Xi in [0.50, 1.03]); uncancelled 1-gen Type-I seesaw M_R3_req/CW = 15.13x-15.95x (m_1=0 hierarchical) and >= 12.97x-13.66x (Planck Sum m_nu < 0.12 eV exact root)",
+        "flavor_18_pass": false,
+        "full_rank_stability_pass": false,
+        "status_note": "Rank-4 Delta_R I_4xI_2 crosses zero at 7.90e14 GeV (pure-60) / 8.22e14 GeV (68-scalar flow, Theorem 4.3 No-Go A); O(60) +delta_DT <= 5 fails on tested grid."
+      },
+      {
+        "regime": "3_untruncated_188scalar_minimal_a4_RZ1",
+        "active_scalars": 188,
+        "M_h_125p20_pass": false,
+        "mechanism": "180-component cross-portals drive lam_H(M_I) < 0 across all tested alpha in [17.9, 60] deg even at Xi = 0 (Theorem 4.4 No-Go B)",
+        "flavor_18_pass": "Inherited from Paper IX Witnesses A/B/C (not independently re-fitted in this script)",
+        "full_rank_stability_pass": false,
+        "status_note": "Fails M_h and colored minV across all tested minimal a_4 angles."
+      },
+      {
+        "regime": "4_untruncated_188scalar_nonflat_UV_RZ_lt_1",
+        "active_scalars": 188,
+        "M_h_125p20_pass": true,
+        "mechanism": "Phenomenological uniform non-flat R_Z < 1 (delta_DT=0) hits M_h=125.20 at R_Z*=0.1762 on retuned (22 deg, 0.78) in [0.15, 1.00] and at two physical (lam_s>0) crossings R_Z*=0.0990 and 0.1277 on the two-sum-rule root (17.913 deg, 0.70733) in [0.05, 1.00]",
+        "flavor_18_pass": "Untested at retuned (22 deg, 0.78) / 3rd-gen two-sum-rule projection (requires full 3-gen re-fit)",
+        "full_rank_stability_pass": false,
+        "status_note": "FAIL (No-Go B): light-Higgs crossing recovered via uniform R_Z < 1, while explicit colored instability witnesses remain negative (minV_188_colored <= -0.0193; -0.03881 at 0.1762, -0.04332 at 0.0990, -0.04149 at 0.1277) across all tested (R_Z, delta_DT) points."
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use these preprints or verification scripts in academic work, please cite this series."
+title: "Matter-Coupled Barrett Matrix Geometries, Entire-Function Spectral Action, and Modular Pati-Salam Unification (Part II: Papers XI-XVII)"
+type: software
+version: "1.0.0"
+date-released: "2026-12-20"
+license: MIT
+authors:
+  - alias: "ruina37520198-a11y"
+    affiliation: "Independent Researcher, Taiwan"
+    orcid: "https://orcid.org/0009-0005-2916-6121"
+keywords:
+  - quantum gravity
+  - spectral action
+  - noncommutative geometry
+  - Barrett matrix geometry
+  - random noncommutative geometry
+  - chiral fermion Pfaffian
+  - Osterwalder-Schrader reconstruction
+  - Weierstrass-Hadamard entire function
+  - Pati-Salam unification
+  - sum-of-squares stability
+  - KSVZ-GUT axion
+  - leptogenesis
+  - reproducible mathematical physics
+abstract: >-
+  Initial public release of Part II (Papers XI-XVII, 157 pages total) of an arXiv-formatted
+  mathematical physics preprint series and self-contained deterministic Python verification
+  suites. Building on Part I (Papers I-X, doi:10.5281/zenodo.25288742), Papers XI-XVII
+  develop matter-coupled Barrett matrix geometries tensored with the 96-dimensional
+  KO-dimension-6 Pati-Salam internal spectral triple: product spectral-triple axioms, planar
+  matter backreaction, Gaussian scalar determinants, and time-chain reflection positivity
+  (Paper XI); 3-tier chiral Weyl Pfaffian positivity, finite-N virial bounds, and interacting
+  scalar mass gaps (Paper XII); 4/5/5 flat-spectrum obstructions, geometric Higgs
+  fluctuation-dissipation, and Osterwalder-Schrader Hamiltonian reconstruction (Paper XIII);
+  multi-field double-trace fluctuation-dissipation, untruncated 43-coupling 188-scalar
+  Pati-Salam RGE obstructions (No-Go A and B), and magic-N 4D HMC (Paper XIV); the unique
+  order-<=1 single-zero Weierstrass-Hadamard entire spectral kernel and two-stage scalar
+  stabilization (Paper XV); postulated flat-background spin-2 graviton checks, dynamical
+  real adjoint H15 breaking, No-Go C, exact-rational Sylvester-minor block-PD SOS stability
+  on S^202, KSVZ-GUT axion dichotomy, 19-observable flavor fits, and quasi-degenerate
+  leptogenesis (Paper XVI); and the 22-page Flagship Paper XVII synthesizing Papers I-XVI
+  with explicit scope boundaries and UV input ledgers.

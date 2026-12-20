@@ -1,0 +1,567 @@
+\pdfoutput=1
+\ifdefined\XeTeXversion\pdfoutput=0\relax\fi
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\SM}{\mathrm{SM}}
+\newcommand{\PS}{\mathrm{PS}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\CP}{\mathbb{CP}}
+
+\newcommand{\AuthorName}{ruina37520198-a11y}
+\newcommand{\AuthorAffiliation}{Independent Researcher, Taiwan}
+
+\hypersetup{
+  pdftitle={Ultraviolet Dimensional Reduction, Double-Trace Higgs Fluctuation-Dissipation, and Exact 188-Scalar Pati-Salam Renormalization Obstructions in Barrett Matrix Geometries},
+  pdfauthor={ruina37520198-a11y}
+}
+
+\title{\large\bfseries Ultraviolet Dimensional Reduction, Double-Trace Higgs\\[3pt]
+Fluctuation-Dissipation, and Exact 188-Scalar Pati--Salam\\[3pt]
+Renormalization Obstructions in Barrett Matrix Geometries}
+
+\author{\normalsize \AuthorName\\[3pt]\small\emph{\AuthorAffiliation}\\[2pt]\small\href{https://orcid.org/0009-0005-2916-6121}{ORCID: 0009-0005-2916-6121}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\textbf{Inputs:} Continuing Papers~XI--XIII on 4D $(4,0)$ Barrett matrix geometries tensored with the $96$-dimensional KO-$6$ Pati--Salam triple $F$, we combine multi-field geometric integration, exact $384$-eigenvalue $(1,0)$ $N=2$ quadrature, full $43$-coupling $G_{422}$ two-loop RGEs, and magic-$N$ ($10,15,20$) traceless 4D HMC. \textbf{Results:} First, a multi-field fluctuation-dissipation theorem shows integrating out $D_M$ adds a universal $O(188)$-symmetric negative double-trace shift to the $U(1)_{\mathrm{PQ}}$ rank-$1$ aligned $U(4)_C$ single-trace potential, while Paper~IX Witness~A's two-sum-rule root ($17.913^\circ$, $f_R=0.70733$) matches the third $a_4$ amplitude within $0.86\%$ ($1.70\%$ trace residual). Second, a non-flat Duhamel weight law governs $R_Z=Z_g Z_4/Z_H^2$, bimodal coexistence potentials remain bounded below, and positive weight $\det(D_{\mathrm{tot}}^2+\mu_0^2\mathbf{1})^{1/4}$ stiffens the quartic at all four tested $\mu_0^2$. Third, closing the $43$-coupling CP-even $U(1)_{\mathrm{PQ}}\times U(1)_{\Delta_R}$ $G_{422}$ quartic RGEs ($188\times 188$ Hessian error $1.83\times 10^{-14}$) corrects truncated $68$-scalar benchmarks and proves two obstructions: (No-Go~A) minimal $a_4$ seesaw scalars cross zero in rank-$4$ color-breaking directions near $8\times 10^{14}\,\mathrm{GeV}$ (uncurable on the tested $O(60)$ grid for $R_Z\ge 0.25$); and (No-Go~B) $188$-scalar running drives the light-Higgs quartic negative at $R_Z=1$, crossing $M_h=125.20\,\mathrm{GeV}$ at $R_Z^*=0.1762$ (retuned) or $0.0990,0.1277$ (sum-rule root) with negative colored witnesses. Fourth, magic-$N$ HMC yields spectral-dimension peaks near $2$, bimodal coexistence at $c_{\mathrm{adj}}=1800$, and pure-phase susceptibility $<11/6$. \textbf{Limitations:} Obstructions hold on finite grids and pure-$a_4$ one-stage breaking, motivating Paper~XV's two-stage completion.
+\end{abstract}
+
+\noindent\textbf{Keywords:} random noncommutative geometry, Barrett matrix geometries, ultraviolet dimensional reduction, Higgs fluctuation-dissipation, Pati--Salam renormalization group, vacuum stability\\[3pt]
+\noindent\textbf{MSC 2020:} 58B34, 15B52, 81T17, 81T25
+
+\section{Introduction and scope}\label{sec:intro}
+
+Papers~XI--XIII~\cite{XI,XII,XIII} developed a non-perturbative random matrix-geometry framework (Part~II of this series) based on Barrett's finite real spectral triples~\cite{Barrett2015,BarrettGlaser2016} of signature $(p,q)$ tensored with the $96$-dimensional KO-dimension-$6$ three-generation Pati--Salam internal spectral triple $F$~\cite{ChamseddineConnesVanSuijlekom2013,VIII,IX}. Paper~XIII~\cite{XIII} established two closely linked structural results on four-dimensional $(4,0)\otimes F$ ensembles: first, pure quartic gravity admits reducible flat-spectrum vacua ($\Ecal=1$, $\dim\ker\Delta_D>1$) rather than continuum $4$-manifolds ($\Ecal_4=8/9$), so that adjoint commutator-determinant repulsion $-\frac{c_{\mathrm{adj}}}{2}\Tr\log(m_g^2+\Delta_D)$ is required to drive the ensemble away from flat crystals; second, integrating out $D_M$ around a single constant real Higgs modulus $\phi=v\one_N$ ($v>0$, certified sign-problem-free in Paper~XII~\cite{XII}) lowers the bosonic Higgs quartic coupling by the exact fluctuation-dissipation (FD) law $\lambda_{H,\mathrm{eff}}/\lambda_H^{\mathrm{cl}}=1-\Xi_{\mathrm{geom}}r(Y_F)$, where $\Xi_{\mathrm{geom}}=2g_4 N_F d_V N^2\Var_0(\tau_2)\ge 0$ obeys the $U(1)_{\mathrm{em}}$ gauge-holonomy ($\theta^4$) quartic Taylor ceiling $\Xi_{\mathrm{geom}}<11/6=1.8333$ in pure-phase low-field matching (the Euclidean quartic Taylor sign-change threshold of Paper~XIII Appendix~A.2, rather than a Lorentzian $S$-matrix causality proof).
+
+At the same time, Paper~IX~\cite{IX} demonstrated that matching all $18$ Standard Model (SM) fermion masses and mixings plus thermal leptogenesis and Super-Kamiokande proton-decay bounds in $G_{422}=SU(4)_C\times SU(2)_L\times SU(2)_R$ requires not only the minimal bidoublet $\Phi(1,2,2)_{\mathbb{C}}$ and seesaw multiplet $\Delta_R(\overline{10},1,3)_{\mathbb{C}}$ ($68$ real scalars), but also a light color-adjoint bidoublet $\Sigma(15,2,2)_{\mathbb{C}}$ ($120$ additional real scalars, totaling $188$ real scalars on $[M_I,M_X]$). While Paper~IX resolved the full $188$-scalar $48$-Weyl matrix Yukawa flow and Paper~X~\cite{X} established rigorous electroweak vacuum-stability bounds in the single-bidoublet portal benchmark, four foundational questions remained completely open:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\roman{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{How does Barrett geometric fluctuation-dissipation act on the full multi-field Pati--Salam scalar potential $(\Phi,\Sigma,\Delta_R)$, and do realistic flavor witnesses satisfy the overdetermined $a_4$ kinetic sum rules?} Theorem~\ref{thm:multifield} proves via block-trace algebra that, under exact common rank-$1$ third-generation flavor alignment in the $U(1)_{\mathrm{PQ}}$-preserving limit ($Y_2=S_2=0$) and canonical action-to-potential matching $g_4 d_V N^2=1/(16g_X^2)$, the classical single-trace $a_4$ potential collapses parameter-free into the unified $U(4)_C$ invariant $4g_X^2\Tr((B^\dagger B)^2)+16g_X^2\Tr(B^\dagger B\,\Delta_R^\dagger\Delta_R)+8g_X^2\Tr((\Delta_R^\dagger\Delta_R)^2)$ (with exact cross-term factor $16$ and rank-$1$ neutral portal $2g_X^2(H_1-\sqrt{3}H_{15})^2 S^2$), while integrating out $D_M$ adds a universal $O(188)$-symmetric negative double-trace shift $-\frac{g_X^2}{6}\Xi_{\mathrm{geom}}(\|\Phi\|_F^2+\|\Sigma\|_F^2+\|\Delta_R\|_F^2)^2=-\frac{g_X^2}{24}\Xi_{\mathrm{geom}}\|\phi\|_{188}^4$ (where $\|\cdot\|_F^2\equiv\Tr(\cdot^\dagger\cdot)=\frac{1}{2}\sum\phi_a^2$), whose rank-$1$ Schur shift is governed by the Matrix Determinant Lemma. On Paper~IX Witness~A (evolving under two-loop pure-gauge plus one-loop exact Machacek--Vaughn matrix Yukawa RGEs), the two-sum-rule root ($s_\Sigma=s_\Delta=1$) yields $(f_R\,\mathrm{factor}=0.70733,\ \alpha=17.913^\circ)$, landing the overdetermined third sum rule at $s_\Phi=1.00863$ ($|1-s_\Phi|=0.86\%$, quadratic trace residual $|s_\Phi^{-2}-1|=1.70\%$).
+  \item \emph{How do non-flat $(4,0)$ backgrounds, first-order phase coexistence, and dynamical chiral fermions modify the UV boundary condition?} Theorem~\ref{thm:nonflat} establishes the exact necessary-and-sufficient spectral-weight criterion for the non-flat cutoff ratio $\Rcal_Z(\psi)\equiv Z_g Z_4/Z_H(\psi)^2$ on nonzero-kinetic modes ($\Tr(K^2)>0$, nonzero denominators): strictly invariant ($\Rcal_Z\equiv 1$) on flat vacua ($f''(x_*)\neq 0$) or pure $T_4$ cutoffs, while on non-flat backgrounds $\Rcal_Z(T_6,\psi)<1\iff\Tr[(D_M^2-\tau_2\one)K^2]>0$ (satisfied on the tested benchmark modes and both basis summaries, with an explicit reversing counterexample mode verified). We further prove global boundedness-from-below of bimodal coexistence potentials even when the local quartic turns negative ($\Xi_{\mathrm{geom}}>1/r(Y_F)$), and show via exact full $384$-eigenvalue $12$-digit quadrature on $(1,0)$ $N=2$ that a prescribed positive determinant weight $\det(D_{\mathrm{tot}}^2+\mu_0^2\one)^{1/4}$ strictly \emph{increases} the effective Higgs quartic ($\Delta\lambda_{\mathrm{ferm}}>0$) at the four tested $\mu_0^2$ values (noting from Paper~XII Theorem~2.1(a) that $(1,0)\otimes F$ has $s_{\mathrm{tot}}=5$ and admits no Chamseddine--Connes Pfaffian).
+  \item \emph{Does the untruncated $68$-scalar or $188$-scalar Pati--Salam quartic RG flow reproduce $M_h=125.20\,\mathrm{GeV}$ with a globally stable scalar potential?} Deriving from scratch to machine precision the $43$-coupling CP-even $U(1)_{\mathrm{PQ}}\times U(1)_{\Delta_R}$-invariant Hermitian $G_{422}$ one-loop quartic RGE tensors ($S_{k,ij}$ and $G_{k,m}$, Theorem~\ref{thm:rge43}), we separate the tree-level $\sin^2\beta$ portal projection from the $60$-mode loop shift when lifting the $1$-mode radial truncation ($n_d=1$) of earlier literature~\cite{ChamseddineConnesVanSuijlekom2015,IX}, shifting the $68$-scalar $M_h=125.20\,\mathrm{GeV}$ locus to $\rho_\nu^*\in[0.783,0.804]$ (Theorem~\ref{thm:68corr}), and document two radiative obstructions: \textbf{No-Go Theorem~A} (Theorem~\ref{thm:nogoA}), showing radiative rank-$4$ color-breaking crossing in minimal $a_4$ $\Delta_R$ ($\mu_{\mathrm{cross}}=7.90\times 10^{14}\,\mathrm{GeV}$ pure-$60$, $8.22\times 10^{14}\,\mathrm{GeV}$ full $68$-scalar), uncurable in the $68$-scalar $\Phi\oplus\Delta_R$ potential across all $18$ tested $O(60)$ positive double-trace grid points up to $\delta_{\mathrm{DT}}=5.0$ for $\Rcal_Z\ge 0.25$, together with separate negative colored witnesses at $M_I$ in pure $120$-scalar $\Sigma$; and \textbf{No-Go Theorem~B} (Theorem~\ref{thm:nogoB}), showing radiative Higgs over-decompression across all tested angles $\alpha\in[17.9^\circ,60^\circ]$ in the full $188$-scalar model at $\Rcal_Z=1.00$, with light-Higgs crossing recovered at phenomenological uniform $\Rcal_Z^*=0.1762$ (retuned $(22^\circ,0.78)$ benchmark in $[0.15,1]$) or at two physical ($\lambda_s>0$) crossings $\Rcal_Z^*=0.0990, 0.1277$ (two-sum-rule root $(17.913^\circ,0.70733)$ in $[0.05,1]$) at $\delta_{\mathrm{DT}}=\Xi=0$, while explicit archived colored directions remain strictly negative.
+  \item \emph{Does strong adjoint repulsion at 4D magic fuzzy-manifold dimensions ($N=10,15,20$: $\CP^2_F$ and $S^4_F$) select an emergent 4D geometry or exhibit finite-$N$ Dirac spectral-dimension peaks near $2$, and does pure-phase $\Xi_{\mathrm{within}}$ obey the $11/6$ gauge-holonomy ($\theta^4$) quartic Taylor ceiling?} Section~\ref{sec:hmc} answers this non-perturbatively with multi-chain 4D $(4,0)$ HMC on traceless $\mathfrak{su}(N)^8$ at $N=10,15,20$: eliminating integer representation-size incompatibility for $\CP^2_F$ and $S^4_F$ yields finite-$N$ Dirac spectral-dimension peaks near $2$ ($1.98\to 1.93\to 1.91$) alongside closing rescaled Dirac gaps and $\Ecal\to 0.77$, together with sharp first-order coexistence evidence at $c_{\mathrm{adj}}=1800$, where pooled variance spikes while every pure-phase chain satisfies $\Xi_{\mathrm{within}}<11/6$.
+\end{enumerate}
+
+\paragraph{Scope and relation to Papers IX--XIII.}
+As Part~II, Paper~4, this work explicitly separates exact finite-$N$ Barrett matrix-geometry laws (Sections~\ref{sec:multifield}, \ref{sec:nonflat}, and~\ref{sec:hmc}) from perturbative continuum $G_{422}$ and SM renormalization-group matching (Section~\ref{sec:rge} and Appendix~\ref{app:pheno}). All continuum RGE predictions rely on the explicit UV-matching hypothesis that the finite-$N$ spectral-action effective potential evaluated at $M_X$ seeds the perturbative Machacek--Vaughn flow on $[M_I,M_X]$. Throughout, we report negative stability findings and truncation dependencies with full precision; no tuning or omission of scalar components is performed. Table~\ref{tab:roadmap} maps every theorem and section to its deterministic verification script in \texttt{anc/}.
+
+\begin{table}[t]
+\centering
+\caption{Roadmap of Paper~XIV: structural theorems, exact untruncated $68$/$188$-scalar Pati--Salam RGE obstructions, magic-$N$ ($N=10,15,20$) 4D HMC phase diagram, and real-data phenomenological confrontation (Appendix~\ref{app:pheno}), each verified by a standalone Python~3 script (NumPy/SciPy/SymPy) in \texttt{anc/}.}
+\label{tab:roadmap}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{2.5cm}p{5.3cm}p{5.0cm}p{1.6cm}@{}}
+\toprule
+Result & Core statement & Quantitative content & Script \\
+\midrule
+Thm.~\ref{thm:multifield} (Sec.~\ref{sec:multifield}) &
+Multi-field double-trace FD, unified $U(4)_C$ collapse (factor $16$), triple $a_4$ sum rule. &
+SymPy exact zero; portal $2g_X^2(H_1{-}\sqrt{3}H_{15})^2S^2$; Wit.~A root $\alpha=17.913^\circ\Rightarrow s_\Phi=1.0086$ ($0.86\%$). &
+Script~1 \\
+\addlinespace[2pt]
+Thm.~\ref{thm:nonflat} (Sec.~\ref{sec:nonflat}) &
+Non-flat $\Rcal_Z=Z_gZ_4/Z_H^2$ spectral-weight law + counterexample, bimodal stability, exact $384$-eig fermions. &
+Duhamel err $7.30{\times}10^{-8}$; bench.\ $0.4575<1<3.034$, cex $2.041/0.600$; $\Delta\lambda_{\mathrm{ferm}}>+1.33$. &
+Script~1 \\
+\addlinespace[2pt]
+Thm.~\ref{thm:rge43}--\ref{thm:68corr} (Sec.~\ref{sec:rge}) &
+$188$-scalar $43$-coupling RGE closure; $68$-scalar vs.\ $n_d=1$ correction. &
+$S_{k,ij}$ err $1.10{\times}10^{-13}$ ($16S$ near-int.), CW err $1.83{\times}10^{-14}$; $68$-sc shifts $125.2\,\mathrm{GeV}$ to $\rho_\nu^*\in[0.783,0.804]$. &
+Script~2 \\
+\addlinespace[2pt]
+Thm.~\ref{thm:nogoA}--\ref{thm:nogoB} (Sec.~\ref{sec:rge}) &
+No-Go~A ($\Delta_R$ rank-$4$ crossing, $\Sigma$ at $M_I$, $O(60)$ grid) and No-Go~B ($188$-sc Wit.~A--C). &
+$\Delta_R$ $\mu_{\mathrm{cross}}=7.90{\times}10^{14}$ ($8.22{\times}10^{14}$ $68$-sc), $\Sigma$ $<0$ at $M_I$; $188$-sc $\lambda_H<0$ at $\Rcal_Z=1$, $\Rcal_Z^*=0.1762$ and $0.0990,0.1277$. &
+Script~2 \\
+\addlinespace[2pt]
+Magic-$N$ HMC (Sec.~\ref{sec:hmc}) &
+4D $(4,0)$ $\mathfrak{su}(N)^8$ $N=10,15,20$ ($\CP^2_F/S^4_F$) peak $d_s^{D_M}\approx 2$, coexistence, pure-phase $\Xi<11/6$. &
+$d_{s,\max}^{D_M}=1.98\to 1.91$, $\Ecal\to 0.77$; $c_{\mathrm{adj}}=1800$ coexistence $\Xi_{\mathrm{pool}}\gg 11/6$ vs.\ non-crossing $\Xi_{\mathrm{within}}<11/6$; $0$ div. &
+Script~3 \\
+\addlinespace[2pt]
+Pheno.\ bridge (App.~\ref{app:pheno}) &
+PDG 2024 $\pm 1\sigma$ ($m_t,\alpha_s,M_h$), Super-K, NuFIT~6.0, Planck confrontation. &
+$n_d=1$: $\Xi^*\in[0.44,1.31]<11/6$; $68$-sc seesaw $15.13$--$15.95\times$ ($m_1{=}0$), $\ge 12.97$--$13.66\times$ (Planck). &
+Script~4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Multi-field double-trace Higgs fluctuation-dissipation and spectral sum rules}\label{sec:multifield}
+% ===========================================================================
+
+Consider the product Barrett spectral triple $(4,0)\otimes F$ of Papers~XI--XIII~\cite{XI,XII,XIII} with $D_{\mathrm{tot}}=D_M\otimes\one_{96}+\gamma_M\otimes D_F(\phi)$, where $\phi=(\Phi,\Sigma,\Delta_R)\in\mathbb{R}^{188}$ collects the $8$ real components of $\Phi(1,2,2)_{\mathbb{C}}$, the $120$ real components of $\Sigma(15,2,2)_{\mathbb{C}}$, and the $60$ real components of $\Delta_R(\overline{10},1,3)_{\mathbb{C}}$, and $D_F(\phi)=\bigl(\begin{smallmatrix}0&M_F(\phi)\\ M_F(\phi)^\dagger&0\end{smallmatrix}\bigr)$ acts on the $96$-dimensional three-generation Pati--Salam Hilbert space $\Hcal_F$ ($48$ Weyl fermions plus conjugates). Under the bosonic quartic spectral action $S_{\mathrm{bos}}(D_{\mathrm{tot}})=g_2\Tr(D_{\mathrm{tot}}^2)+g_4\Tr(D_{\mathrm{tot}}^4)$ ($g_4>0$), the cross-term $2g_4\Tr(D_M^2)\Tr_F(D_F(\phi)^2)$ couples the geometric second spectral moment $\tau_2\equiv\Tr(D_M^2)/(d_V N^2)$ linearly to the quadratic scalar trace $\Tr_F(D_F(\phi)^2)$.
+
+\begin{theorem}[Multi-field double-trace FD, unified U(4) collapse, and triple sum rule]\label{thm:multifield}
+Let $D_M$ be integrated out with respect to the zero-scalar partition function $Z_0=\int\dd D_M\,e^{-S_0(D_M)}$ on $(4,0)$ ($d_V=4, N_F=96$) around any spatially constant Pati--Salam scalar background $\phi=(\Phi,\Sigma,\Delta_R)\in\mathbb{R}^{188}$, with canonical gauge-kinetic matching fixing the matrix-action-to-potential normalization $g_4 d_V N^2 = 1/(16 g_X^2)$ and canonical real-scalar kinetic normalizations fixed by the $a_4$ heat-kernel trace $\mathcal{L}_{\mathrm{kin}}=\frac{1}{16g_X^2}\Tr_{96}(|\partial D_F|^2)=\frac{1}{2}\sum_{a=1}^{188}(\partial\phi_a)^2$ (equivalently $\|\Phi\|_F^2+\|\Sigma\|_F^2+\|\Delta_R\|_F^2=\frac{1}{2}\|\phi\|_{188}^2$, where $\|M\|_F^2\equiv\Tr(M^\dagger M)$).
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Exact multi-field double-trace FD law and Schur portal shift.} The effective quartic potential obtained from the cumulant expansion of $-\ln\langle\exp[-S_{\mathrm{int}}(D_M,\phi)]\rangle_0$ at $O(\phi^4)$ separates cleanly into the classical single-trace $a_4$ quartic plus a universal $O(188)$-symmetric negative double-trace shift:
+  \begin{equation}\label{eq:V4-fd}
+    V_4^{\mathrm{eff}}(\phi)
+    = \frac{1}{8g_X^2}\Tr_{48}\!\bigl((M_F^{\mathrm{spec}}(\phi)^\dagger M_F^{\mathrm{spec}}(\phi))^2\bigr)
+      - \frac{g_X^2}{24}\,\Xi_{\mathrm{geom}}\Bigl(\sum_{a=1}^{188}\phi_a^2\Bigr)^2,
+  \end{equation}
+  where $\Xi_{\mathrm{geom}}\equiv 2g_4 N_F d_V N^2\Var_0(\tau_2)\ge 0$ (invariant under constant matrix rescalings $D_M\mapsto\mu_D D_M$ with $g_4\mapsto\mu_D^{-4}g_4$, $g_2\mapsto\mu_D^{-2}g_2$, and $m_g^2\mapsto\mu_D^2 m_g^2$, under which $-\frac{c_{\mathrm{adj}}}{2}\Tr\log(m_g^2\one_{N^2}+\Delta_D[X])$ shifts only by the $X$-independent constant $-\frac{c_{\mathrm{adj}}}{2}N^2\ln\mu_D^2$ that cancels in expectations, transporting dimensionless $\Xi_{\mathrm{geom}}$ from the $g_4=1$ HMC normalization of Section~\ref{sec:hmc} to $g_4 d_V N^2=1/(16 g_X^2)$ at $M_X$) and the double-trace term equals $-\frac{g_X^2}{6}\Xi_{\mathrm{geom}}(\|\Phi\|_F^2+\|\Sigma\|_F^2+\|\Delta_R\|_F^2)^2$ in complex Frobenius norms. On any two-field radial slice with classical quartic matrix $M_0=g_4\bigl(\begin{smallmatrix}b_Y&e_{YR}\\ e_{YR}&d_R\end{smallmatrix}\bigr)$ ($\det M_0\neq 0$, $d_R>0$) and $\mathbf{u}=\sqrt{g_4/N_F}\,(a_Y,c_R)^T$, the rank-$1$ double-trace update $\Lambda_{\mathrm{eff}}=M_0-\Xi_{\mathrm{geom}}\mathbf{u}\mathbf{u}^T$ obeys the exact Matrix Determinant Lemma $\det\Lambda_{\mathrm{eff}}/\det M_0=1-\Xi_{\mathrm{geom}}r_{\mathrm{joint}}$ ($r_{\mathrm{joint}}\equiv\mathbf{u}^T M_0^{-1}\mathbf{u}$), yielding, provided $1-\Xi_{\mathrm{geom}}r_R>0$, the exact Schur-complement ratio $\lambda_{\SM}^{\mathrm{eff}}/\lambda_{\SM}^{\mathrm{cl}}=(1-\Xi_{\mathrm{geom}}r_{\mathrm{joint}})/(1-\Xi_{\mathrm{geom}}r_R)$ with $r_R\equiv c_R^2/(N_F d_R)$.
+  \item \emph{Exact kinetic orthogonality and parameter-free $U(4)_C$ collapse.} Across all $188$ real scalar components and arbitrary $3\times 3$ complex Yukawa/Majorana matrices $(Y_1,Y_2,S_1,S_2,f_R)$, the three Pati--Salam multiplets are strictly kinetically orthogonal ($\Tr_{48}(Y_\Phi^\dagger Y_\Sigma)=\Tr_{48}(Y_\Phi^\dagger Y_{\Delta_R})=\Tr_{48}(Y_\Sigma^\dagger Y_{\Delta_R})=0$), with canonical $a_4$ kinetic sum rules
+  \begin{equation}\label{eq:triple-sum-rule}
+    \Tr(Y_1^\dagger Y_1+Y_2^\dagger Y_2)=g_X^2,\qquad
+    \Tr(S_1^\dagger S_1+S_2^\dagger S_2)=4g_X^2,\qquad
+    \Tr(f_R^\dagger f_R)=8g_X^2.
+  \end{equation}
+  In the $U(1)_{\mathrm{PQ}}$-preserving single-channel limit ($Y_2=S_2=0$), the full $188\times 188$ real kinetic Gram matrix $2\operatorname{Re}\Tr_{48}(Y_a^\dagger Y_b)$ is strictly diagonal and positive definite (whereas non-aligned $Y_1=Y_2\neq 0$ produces a singular within-$\Phi$ Gram matrix). Under exact common rank-$1$ third-generation flavor alignment ($Y_1,S_1,f_R\propto e_{33}$, after field-rephasing $\Phi$ and $\Sigma$ so that the aligned rank-$1$ Yukawa eigenvalues are real and positive before defining the CP-even real slice $(H_1,H_{15})$ and mixing angle $\alpha$, so $\Tr[(Y_1^\dagger Y_1)^2]=(\Tr Y_1^\dagger Y_1)^2$ and likewise for $S_1,f_R$) satisfying~\eqref{eq:triple-sum-rule}, all Yukawa couplings cancel identically out of $V_4^{\mathrm{cl}}$, which collapses by block-trace algebra into the parameter-free unified $U(4)_C$ polynomial in the $8\times 8$ matrices $B\equiv\frac{1}{2}\one_4\otimes\Phi+\sum_{A=1}^{15}(\sqrt{2}T^A)\otimes\Sigma^A$ and $\Delta_R$ acting on $\mathbb{C}^4_C\otimes\mathbb{C}^2_{L/R}$:
+  \begin{equation}\label{eq:u4c-collapse}
+    V_4^{\mathrm{cl}}(\Phi,\Sigma,\Delta_R)
+    = 4g_X^2\Tr\bigl((B^\dagger B)^2\bigr)
+      + 16g_X^2\Tr\bigl(B^\dagger B\,\Delta_R^\dagger\Delta_R\bigr)
+      + 8g_X^2\Tr\bigl((\Delta_R^\dagger\Delta_R)^2\bigr),
+  \end{equation}
+  where the exact cross-term factor is $16$ (conditional on common rank-$1$ $U(1)_{\mathrm{PQ}}$ alignment, verified symbolically to zero residual). Restricted to the neutral CP-even slice $(H_1,H_{15},S)$ normalized by $\mathcal{L}_{\mathrm{kin}}=|\partial H_1|^2+|\partial H_{15}|^2+\frac{1}{2}(\partial S)^2$ (so $H_1=\phi_{H_1}/\sqrt{2}$, $H_{15}=\phi_{H_{15}}/\sqrt{2}$, $|\Delta_R^0|=S/\sqrt{2}$, and $\sum_a\phi_a^2=2H_1^2+2H_{15}^2+S^2$), the classical portal factors into an exact rank-$1$ perfect square:
+  \begin{equation}\label{eq:perfect-square-portal}
+    V_{\mathrm{portal}}^{\mathrm{cl}}(H_1,H_{15},S) = 2g_X^2\bigl(H_1-\sqrt{3}\,H_{15}\bigr)^2 S^2,
+  \end{equation}
+  which vanishes identically at the pure-quark doublet angle $\alpha=\arctan(H_{15}/H_1)=30^\circ$ ($\tan\alpha=1/\sqrt{3}$), while $V_4^{\mathrm{FD}} = -(g_X^2/6)\,\Xi_{\mathrm{geom}}\,(H_1^2 + H_{15}^2 + S^2/2)^2$ remains strictly isotropic.
+  \item \emph{Overdetermined $a_4$ kinetic sum-rule convergence on Witness~A (two-sum-rule root).} Evolving the third-generation Paper~IX Witness~A values at $M_I=2.73\times 10^{12}\,\mathrm{GeV}$ ($y_t=0.479098816$, $y_\nu=0.175703310$, $f_{R,3}=1.47484256$) upward to $M_X=6.8797\times 10^{15}\,\mathrm{GeV}$ under the exact two-loop pure-gauge (Yukawa-omitted) $G_{422}$ plus one-loop $188$-scalar Machacek--Vaughn matrix Yukawa RGE (synchronized to $16$ digits with Script~2), set $s_\Phi\equiv g_X/\|Y_1\|$, $s_\Sigma\equiv 2g_X/\|S_1\|$, and $s_\Delta\equiv \sqrt{8}\,g_X/\|f_R\|$ at $M_X$. Solving the two sum-rule equations $s_\Sigma=s_\Delta=1$ for $(f_R\,\mathrm{factor},\alpha)$ yields the two-sum-rule root $(0.70733,\ 17.913^\circ)$, at which the overdetermined third sum rule lands at $s_\Phi=1.00863$ ($|1-s_\Phi|=0.86\%$, quadratic trace residual $|s_\Phi^{-2}-1|=1.70\%$, within $0.14^\circ$ of the tree-level Witness~A angle $18.045^\circ$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(a) and~(b) are verified symbolically to exact zero residual by Script~1 (\texttt{verify\_double\_trace\_\allowbreak fd\_and\_\allowbreak nonflat\_RZ.py}): substituting $g_4 d_V N^2=1/(16g_X^2)$ and $\Tr_{96}(D_F(\phi)^2)=8g_X^2\sum_a\phi_a^2$ into the $O(\phi^4)$ cumulant of $V_{\mathrm{eff}}=-\ln\langle e^{-S_{\mathrm{int}}}\rangle_0$ (where the outer minus sign converts the positive variance $+\frac{1}{2}(2g_4 d_V N^2)^2\allowbreak\Var_0(\tau_2)\allowbreak(\Tr_{96}D_F^2)^2$ into a negative quartic shift) produces the exact coefficient $-\frac{g_X^2}{24}\Xi_{\mathrm{geom}}(\sum_a\phi_a^2)^2$ $= -\frac{g_X^2}{6}\Xi_{\mathrm{geom}}(\|\Phi\|_F^2+\|\Sigma\|_F^2+\|\Delta_R\|_F^2)^2$. For~(b), the color-singlet $\one_4$ and traceless $SU(4)_C$ generators $\sqrt{2}T^A$ satisfy $\Tr(\one_4\cdot\sqrt{2}T^A)=0$, while Dirac Yukawas connect $L\leftrightarrow R$ and Majorana $f_R$ connects $R\leftrightarrow R$, guaranteeing inter-multiplet kinetic orthogonality; in the $U(1)_{\mathrm{PQ}}$ limit ($Y_2=S_2=0$) the full $188\times 188$ real Gram matrix has off-diagonal max $<10^{-12}$ and strictly positive minimum eigenvalue (whereas real $Y_1=Y_2\neq 0$ makes $Y_{\Phi,0}=Y_{\Phi,6}$ and yields a singular Gram matrix). Writing $M_F^{\mathrm{spec}}$ in $(L,R)$ block form with $B=\frac{1}{2}\one_4\otimes\Phi+\allowbreak\sum_A(\sqrt{2}T^A)\otimes\Sigma^A$ yields the exact factor $16$ in~\eqref{eq:u4c-collapse} and the perfect square~\eqref{eq:perfect-square-portal} on $(H_1,H_{15},S)$. Part~(c) uses the exact Machacek--Vaughn two-loop pure-gauge matrix $B_2$ of Script~2 and direct $48$-Weyl Yukawa beta closure (verified to $<10^{-12}$), yielding $g_X=0.58535$, $Y_1(M_X)=0.58034$, $S_1(M_X)=1.17069$, $f_R(M_X)=1.65561$, and $(s_\Phi,s_\Sigma,s_\Delta)=(1.00863,\allowbreak 1.00000,\allowbreak 1.00000)$.
+\end{proof}
+
+\begin{remark}
+The $0.86\%$ $|1-s_\Phi|$ ($1.70\%$ quadratic trace residual) triple convergence in Theorem~\ref{thm:multifield}(c) is notable because all three normalization ratios depend nonlinearly on the coupled Yukawa RG evolution over nearly four orders of magnitude from $M_I$ to $M_X$, yet only two parameters ($f_R$-factor and $\alpha$) were adjusted. Notice also that the canonical angle $\alpha=17.913^\circ$ lies close to the pure-quark protected angle $\alpha=30^\circ$, where the classical portal~\eqref{eq:perfect-square-portal} is strongly suppressed relative to the naive $\alpha=0^\circ$ value.
+\end{remark}
+
+% ===========================================================================
+\section{Non-flat spectral-cutoff ratio, bimodal stability, and chiral fermion cumulants}\label{sec:nonflat}
+% ===========================================================================
+
+In flat continuum geometry, the $a_4$ heat-kernel coefficient multiplies gauge kinetic, scalar kinetic, and scalar quartic terms by the same spectral moment $f_0$, fixing the dimensionless ratio $\Rcal_Z\equiv Z_g Z_4 / Z_H^2 = 1$ identically. On a finite-$N$ non-flat Barrett background $D_M$ ($\Ecal(D_M)<1$) with general spectral cutoff $S_{\mathrm{spec}}=\Tr f(D_{\mathrm{tot}}^2)$, however, finite-difference divided differences of $f$ weight each scalar mode's kinetic operator $Z_H(\psi)$ differently from the zero-momentum quartic $Z_4$ and gauge kinetic $Z_g$, generating mode-dependent Duhamel ratios $\Rcal_Z(\psi)\neq 1$ (which qualitatively motivate, though do not uniquely derive, the phenomenological uniform UV boundary rescaling $V_4^{\mathrm{cl}}(M_X)\mapsto \Rcal_Z\,V_4^{\mathrm{cl}}(M_X)$ tested in Section~\ref{sec:rge}).
+
+\begin{theorem}[Non-flat cutoff-ratio spectral-weight law, bimodal stability, and determinant-weight stiffening]\label{thm:nonflat}
+Let $D_M$ be a Hermitian 4D $(4,0)$ Barrett Dirac operator with $D_M^2$ eigenvalues $\{\lambda_i^2\}$ ($i=1,\dots,d_V N^2$) and spectral efficiency $\Ecal(D_M)=\tau_2^2/\tau_4\in(0,1]$. For a smooth cutoff $f(x)$ and any Hermitian mode $\psi$ of $\Delta_D$ with nonzero kinetic perturbation $K\equiv\gamma_M[D_M,L_\psi]$ ($\Tr(K^2)>0$, excluding zero-kinetic modes such as $\psi\propto\one_N$) and nonzero denominators ($\mathrm{kin}_f(\psi)\neq 0$, $Z_4[f]\neq 0$), define the exact second-order Duhamel kinetic and constant-field quartic coefficients
+\begin{equation}\label{eq:duhamel-Z}
+\begin{aligned}
+  \mathrm{kin}_f(\psi) &= \frac{1}{2}\sum_{i,j} (f')^{[1]}(\lambda_i^2,\lambda_j^2)\,|\langle i|K|j\rangle|^2,\qquad
+  Z_4[f] = \frac{1}{2}\sum_i f''(\lambda_i^2),\\
+  \Rcal_Z(\psi) &\equiv \left(\frac{\mathrm{kin}_f(\psi)/\Tr(K^2)}{Z_4[f]/(d_V N^2)}\right)^{\!-2},
+\end{aligned}
+\end{equation}
+where $(f')^{[1]}(x,y)=(f'(x)-f'(y))/(x-y)$ (and $f''(x)$ for $x=y$), corresponding to $\Rcal_Z=Z_g Z_4/Z_H(\psi)^2$ under the commuting-gauge identification $Z_g=Z_4$.
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Exact Duhamel spectral-weight criterion on 4D $(4,0)$ backgrounds.}
+  \begin{itemize}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item For every mode $\psi$ with $\Tr(K^2)>0$, if $D_M$ is flat ($\Ecal=1$, $D_M^2=x_*\one$ with $f''(x_*)\neq 0$) \emph{or} $f(x)=x^2$ (pure $T_4$, verified by direct FD), then $\Rcal_Z(\psi)\equiv 1$ identically.
+    \item On non-flat 4D $(4,0)$ backgrounds ($\Ecal<1$), the sign of $\Rcal_Z(\psi)-1$ is mode-dependent and governed by the exact necessary-and-sufficient criterion: for $f_{T_6}(x)=x^3$, $\Rcal_Z(T_6,\psi)<1\iff\Tr[(D_M^2-\tau_2\one)K^2]>0$ (and for $f_{\exp}(x)=e^{-x/\tau_2}$, $\Rcal_Z(\exp,\psi)>1\iff \mathrm{kin}_{\exp}(\psi)/\Tr(K^2)<Z_4[\exp]/(d_V N^2)$). Both lowest-IR and highest-UV modes on the Table~\ref{tab:nonflat-ferm} non-flat benchmarks satisfy $\Rcal_Z(T_6)<1<\Rcal_Z(\exp)$ (e.g.\ $\Ecal=0.4998$: $0.9235/0.4575$ vs.\ $1.3602/3.0343$), as do both the inverse-square $\Tr(K_\alpha^2)$-weighted mean kinetic ratio $\Rcal_Z^{\mathrm{bar}}\equiv(\overline{Z_H/Z_g})^{-2}$ ($0.9015,0.6485,0.8417<1<1.1989,1.9547,1.2397$) and the direct $\Tr(K_\alpha^2)$-weighted mean $\langle\Rcal_Z\rangle_K$ ($0.9028,0.6615,0.9408<1<1.2007,1.9892,1.3867$), whereas modes localized on small-$D_M^2$ blocks reverse both inequalities (explicit counterexample: $H_1=L_1=\operatorname{diag}(1,-1,2,-2)$, $\Ecal=0.8475$, $\tau_2=10$, $\psi=(E_{12}+E_{21})/\sqrt{2}$ with $\lambda_\Delta=8$ gives $\Tr(D_M^2 K^2)/\Tr(K^2)=7<10$, $\Rcal_Z(T_6)=2.0408>1$, $\Rcal_Z(\exp)=0.5997<1$). All Duhamel formulas match direct finite differences of $\Tr f(D_M^2+\varepsilon K)$ to $\le 7.30\times 10^{-8}$.
+  \end{itemize}
+  \item \emph{Global stability of coexistence-driven negative local quartics.} When the $D_M$ distribution is bimodal so that $\Xi_{\mathrm{geom}}>1/r(Y_F)$ drives the local $u\equiv v^2\to 0$ effective quartic negative, the non-perturbative potential $V_{\mathrm{eff}}(u)=a_1 u+b_1 u^2-(d_V N^2)^{-1}\ln\langle e^{-2g_4 a_Y d_V N^2\tau_2 u}\rangle_0$ remains globally bounded below for all $u\ge 0$ because $+b_1 u^2$ dominates at large $u$. On the Witness~A bimodal benchmark ($\Xi_{\mathrm{geom}}=7.6057>1/r(Y_F)=7.3677$), the local ratio $-0.03231$ is confined to a shallow UV minimum $u_*=0.009809$ ($V_{\mathrm{eff}}'(u_*)=0$, $V_{\mathrm{eff}}(u_*)=-1.884\times 10^{-6}$), while $V_{\mathrm{eff}}(1)=+1.150$.
+  \item \emph{Exact $384$-eigenvalue positive determinant-weight stiffening.} Including a prescribed positive determinant weight $\det(D_{\mathrm{tot}}^2+\mu_0^2\one)^{\kappa_F/2}$ ($\kappa_F=1/2$, exponent $1/4$, matching the magnitude scaling of Paper~XII's $(4,0)$ Pfaffian while noting from Paper~XII Theorem~2.1(a) that $(1,0)\otimes F$ has $s_{\mathrm{tot}}=5$ and admits no Chamseddine--Connes Pfaffian; $u$-independent normalization factors cancel in $\langle\cdot\rangle$) on the exact full $4\times 96=384$-eigenvalue $(1,0)$ $N=2$ spectrum ($D_M^2=\operatorname{diag}(4x^2,4x^2,0,0)$, retaining both $D_M^2=0$ zero modes and all $80$ $x$-dependent spectator modes) at the four discrete scales $\mu_0^2\in\{0.01,0.05,0.25,1.00\}$ (two decades) yields the exact cumulant identity $\lambda_{\mathrm{tot}}=\lambda_{\mathrm{cl}}+\lambda_{\mathrm{var,B}}^{(\mathrm{rew})}+\lambda_{\mathrm{direct}}+\lambda_{\mathrm{var,F}}+\lambda_{\mathrm{cross}}$ (verified against finite differences to relative error $\le 7.68\times 10^{-7}$). Direct curvature $\lambda_{\mathrm{direct}}$ dominates $|\lambda_{\mathrm{var,F}}+\lambda_{\mathrm{cross}}|$ at every tested $\mu_0^2$, producing strict stiffening $\Delta\lambda_{\mathrm{ferm}}\in[+1.3324,+10001.75]>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All three parts are verified deterministically in Script~1 (\texttt{verify\_double\_trace\_\allowbreak fd\_and\_\allowbreak nonflat\_RZ.py}). For~(a), the second Fr\'echet derivative $\frac{1}{2}\partial_\varepsilon^2\Tr f(D_M^2+\varepsilon K)\big|_{\varepsilon=0}$ gives $\mathrm{kin}_f(\psi)$ in~\eqref{eq:duhamel-Z} and $\frac{1}{2}\partial_u^2\Tr f(D_M^2+u\one)\big|_{u=0}$ gives $Z_4[f]$; for $f_{T_6}(x)=x^3$, $\mathrm{kin}_{T_6}=3\Tr(D_M^2 K^2)$ and $Z_4[T_6]=3 d_V N^2\tau_2$, yielding $\Rcal_Z(T_6,\psi)=[\Tr(D_M^2 K^2)/(\tau_2\Tr K^2)]^{-2}$, whence the exact equivalence $\Rcal_Z(T_6,\psi)<1\iff\Tr[(D_M^2-\tau_2\one)K^2]>0$ and the explicit reversing mode in Table~\ref{tab:nonflat-ferm}. For~(b), the bimodal mixture gives $V_{\mathrm{eff}}(u)=a_1 u+b_1 u^2-d_V^{-1}N^{-2}\ln(p_1 e^{-\alpha_1 u}+p_2 e^{-\alpha_2 u})$, matching $1-\Xi_{\mathrm{geom}}r(Y_F)=-0.03231$ to $5.34\times 10^{-7}$ as $u\to 0$, with continuous minimization locating $u_*=0.009809$ ($|V'_{\mathrm{eff}}(u_*)|<10^{-7}$). For~(c), direct matrix diagonalization confirms $D_M^2=\operatorname{diag}(4x^2,4x^2,0,0)$ for $H=\operatorname{diag}(x,-x)$; integrating all $384$ eigenvalues of $D_{\mathrm{tot}}^2+\mu_0^2\one$ (including the $2\times 16$ active zero-$D_M^2$ modes and $2\times 80$ $x$-dependent spectators) via adaptive $12$-digit quadrature matches the analytic cumulant identity against direct finite differences across $\mu_0^2\in\{0.01,0.05,0.25,1.00\}$ to $2.29\times 10^{-8}$--$7.68\times 10^{-7}$ (Table~\ref{tab:nonflat-ferm}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact non-flat 4D $(4,0)$ Duhamel cutoff ratios $\Rcal_Z=Z_g Z_4/Z_H^2$ including the reversing counterexample mode and both basis summaries $\Rcal_Z^{\mathrm{bar}}\equiv(\overline{Z_H/Z_g})^{-2}$ / direct weighted mean $\langle\Rcal_Z\rangle_K$ (top, Script~1) and exact full $384$-eigenvalue $(1,0)$ $N=2$ prescribed positive determinant-weight cumulants ($\kappa_F/2=1/4$, analytic cumulants cross-checked vs.\ FD, bottom, Script~1).}
+\label{tab:nonflat-ferm}
+\footnotesize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\emph{Part A: Non-flat 4D $(4,0)$ Duhamel cutoff ratio $\Rcal_Z=Z_g Z_4/Z_H^2$ ($\max$ FD err $\le 7.30{\times}10^{-8}$)}} \\
+Background ($\Ecal$) & Mode & $\lambda_\Delta$ & $\Rcal_Z(T_4)$ & $\Rcal_Z(T_6)$ & $\Rcal_Z(\exp)$ & FD err \\
+\midrule
+Exact flat ($1.0000$) & IR / UV & $8.000$ & $1.0000$ & $1.0000$ & $1.0000$ & $1.80{\times}10^{-8}$ \\
+Near flat ($0.8235$) & IR / UV & $0.094 / 2.564$ & $1.0000$ & $0.9412 / 0.8221$ & $1.1151 / 1.3203$ & $7.30{\times}10^{-8}$ \\
+Non-flat ($0.4998$) & IR low & $2.2879$ & $1.0000$ & $0.9235$ & $1.3602$ & $2.78{\times}10^{-8}$ \\
+Non-flat ($0.4998$) & UV high & $9.7244$ & $1.0000$ & $0.4575$ & $3.0343$ & $3.05{\times}10^{-8}$ \\
+Diag.\ $(1,{-}1,2,{-}2)$ & Cex $E_{12}$ & $8.0000$ & $1.0000$ & $2.0408$ & $0.5997$ & $1.63{\times}10^{-8}$ \\
+$\Rcal_Z^{\mathrm{bar}}$ ($0.82/0.50/0.85$) & $(\overline{Z_H/Z_g})^{-2}$ & --- & $1.0000$ & $0.90/0.65/0.84$ & $1.20/1.95/1.24$ & --- \\
+$\langle\Rcal_Z\rangle_K$ ($0.82/0.50/0.85$) & $\Tr K^2$-wt & --- & $1.0000$ & $0.90/0.66/0.94$ & $1.20/1.99/1.39$ & --- \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Part B: Full $384$-eig.\ chiral fermion cumulants on $(1,0)$ $N=2$ ($\lambda_{\mathrm{cl}}=16.0$, $\lambda_{\mathrm{bos}}=14.6737$)}} \\
+$\mu_0^2$ & $\lambda_{\mathrm{tot}}$ & $\Delta\lambda_{\mathrm{ferm}}$ & $\lambda_{\mathrm{direct}}$ & $\lambda_{\mathrm{var,F}}$ & $\lambda_{\mathrm{cross}}$ & Rel.\ err \\
+\midrule
+$0.01$ & $10016.43$ & $+10001.75$ & $+10002.11$ & $-0.0736$ & $-0.5543$ & $5.07{\times}10^{-7}$ \\
+$0.05$ & $416.2751$ & $+401.6013$ & $+401.9255$ & $-0.0624$ & $-0.5154$ & $3.73{\times}10^{-8}$ \\
+$0.25$ & $31.7261$ & $+17.0523$ & $+17.2662$ & $-0.0289$ & $-0.3631$ & $2.29{\times}10^{-8}$ \\
+$1.00$ & $16.0061$ & $+1.3324$ & $+1.4011$ & $-0.0032$ & $-0.1268$ & $7.68{\times}10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Exact untruncated 68-scalar and 188-scalar Pati--Salam RGEs and two radiative obstructions}\label{sec:rge}
+% ===========================================================================
+
+Previous spectral-action Pati--Salam Higgs studies~\cite{ChamseddineConnesVanSuijlekom2015,IX,X} truncated the scalar quartic potential to $1$--$4$ couplings on a radial slice of $\Delta_R$ (and omitted the $120$-component color-adjoint bidoublet $\Sigma(15,2,2)_{\mathbb{C}}$ from the scalar beta functions). Because the Machacek--Vaughn one-loop quartic beta function~\cite{MachacekVaughn1985} contains the nonnegative scalar-loop trace $\frac{1}{2}\Tr_{188}(H_V(\phi)^2)\ge 0$ at every field point $\phi\in\mathbb{R}^{188}$, all light real scalar components circulating inside loops generate large coupled contributions across the full $G_{422}$ quartic basis. We now evaluate the closed $43$-coupling Hermitian quartic system directly without radial truncation.
+
+\begin{theorem}[188-scalar 43-coupling Pati--Salam one-loop quartic RGE closure]\label{thm:rge43}
+For the full flavor-matched Pati--Salam scalar sector $\Phi(1,2,2)_{\mathbb{C}}\oplus\Sigma(15,2,2)_{\mathbb{C}}\oplus\Delta_R(\overline{10},1,3)_{\mathbb{C}}$ ($188$ real scalars) coupled to $21$ $G_{422}$ gauge bosons and $48$ Weyl fermions under $U(1)_{\mathrm{PQ}}\times U(1)_{\Delta_R}$ symmetry ($q_{\mathrm{PQ}}(\Phi,\Sigma)=+1$, $q_{\mathrm{PQ}}(\Delta_R)=0$, restricting Yukawas to $(Y_1,S_1,f_R)$ with $Y_2=S_2=0$, and global $\Delta_R$-rephasing excluding the holomorphic $\epsilon\epsilon\Delta_R^4+\mathrm{h.c.}$ invariant, which vanishes at $M_X$ and is not generated at one loop), our $48$ candidate CP-even Hermitian $G_{422}$-invariant quartic contractions span a $K=43$-dimensional subspace partitioned by multiplet degree $(n_\Phi,n_\Sigma,n_\Delta)$ as
+\begin{equation}\label{eq:sector-counts}
+  2\,(\Phi^4) + 5\,(\Delta_R^4) + 2\,(\Phi^2\Delta_R^2) + 2\,(\Phi\Sigma\Delta_R^2)
+  + 6\,(\Phi^2\Sigma^2) + 4\,(\Phi\Sigma^3) + 8\,(\Sigma^2\Delta_R^2) + 14\,(\Sigma^4) = 43.
+\end{equation}
+Writing $V_4(\phi)=\sum_{k=1}^{43}c_k I_k(\phi)$, the one-loop Machacek--Vaughn / Coleman--Weinberg quartic RGE closes to machine precision inside this $43$-operator span:
+\begin{equation}\label{eq:rge43}
+  16\pi^2\,\frac{\dd c_k}{\dd t}
+  = \sum_{i,j=1}^{43} S_{k,ij}\,c_i c_j
+    + \sum_{m=1}^{6} G_{k,m}\,g_{(m)}^4
+    + \bigl(n_{\Phi,k}\gamma_\Phi + n_{\Sigma,k}\gamma_\Sigma + n_{\Delta,k}\gamma_\Delta\bigr) c_k
+    + F_k(Y_1,S_1,f_R),
+\end{equation}
+where $g_{(m)}^4=(g_4^4,g_L^4,g_R^4,g_4^2 g_L^2,g_4^2 g_R^2,g_L^2 g_R^2)$ and $\gamma_\Phi=4\Tr(Y_1^\dagger Y_1)-\frac{9}{4}(g_L^2+g_R^2)$, $\gamma_\Sigma=\Tr(S_1^\dagger S_1)-(12g_4^2+\frac{9}{4}g_L^2+\frac{9}{4}g_R^2)$, $\gamma_\Delta=\frac{1}{2}\Tr(f_R^\dagger f_R)-(\frac{27}{2}g_4^2+6g_R^2)$. Derived from scratch via exact analytical $188\times 188$ bilinear Hessians in pure NumPy (Script~2):
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item All $48$ candidate CP-even contractions are $G_{422}$-invariant to relative error $1.28\times 10^{-15}$ and span numerical rank $43$ with singular-value gap ratio $4.37\times 10^{-13}$.
+  \item Across all $43^2=1{,}849$ scalar-loop pairs, $S_{k,ij}$ closes to max relative error $1.10\times 10^{-13}$ (identically zero pairs have max absolute residual $2.16\times 10^{-14}$); all $3{,}854$ nonzero entries of $16\,S_{k,ij}$ agree with integers to $\le 5.78\times 10^{-10}$.
+  \item Across all $6$ gauge monomials, $G_{k,m}$ closes to $1.56\times 10^{-14}$; all $54$ nonzero entries of $8\,G_{k,m}$ agree with integers to $\le 2.11\times 10^{-11}$.
+  \item Restricting to pure $\Phi^4$ reproduces Paper~IX's scalar coefficients $(32,32,12)$ and $(0,24,16)$ together with gauge coefficients $(\frac{9}{8},\frac{9}{8},\frac{15}{4})$ in $\beta_{\lambda_1}$ and $-3\,g_L^2 g_R^2$ in $\beta_{\lambda_2}$ to $\le 2.01\times 10^{-12}$; evaluating~\eqref{eq:rge43} against the unreduced $188\times 188$ Hessian Coleman--Weinberg beta function across $5$ random points $\phi\in\mathbb{R}^{188}$ agrees to max relative error $1.83\times 10^{-14}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Constructing the $21$ real antisymmetric $188\times 188$ $G_{422}$ generators (exact quadratic Casimirs $C_2(\Phi)=(0,\frac{3}{4},\frac{3}{4})$, $C_2(\Sigma)=(4,\frac{3}{4},\frac{3}{4})$, $C_2(\Delta_R)=(\frac{9}{2},0,2)$ verified to $<10^{-13}$) and the exact analytical Kronecker-factored $188\times 188$ bilinear Hessians of all $48$ candidates on $56$ random points in $\mathbb{R}^{188}$, Script~2 solves the overdetermined Moore--Penrose system for $S_{k,ij}$ and $G_{k,m}$ deterministically in pure NumPy with zero autodiff libraries, establishing machine-precision closure (a)--(d) directly. Throughout Section~\ref{sec:rge}, Pati--Salam gauge running above $M_I$ uses the exact two-loop pure-gauge (Yukawa-omitted) $G_{422}$ matrix coupled to one-loop Yukawa betas (matching Papers~IX--XIII).
+\end{proof}
+
+\begin{theorem}[Untruncated 68-scalar versus radial-truncated literature correction]\label{thm:68corr}
+Restricting~\eqref{eq:rge43} to the $68$-scalar $\Phi\oplus\Delta_R$ subsector ($9$ Hermitian $U(1)_{\mathrm{PQ}}\times U(1)_{\Delta_R}$ quartics: $2\,\Phi^4+5\,\Delta_R^4+2\,\Phi^2\Delta_R^2$) on $[M_I,M_X]=[2.73\times 10^{12},7.37\times 10^{15}]\,\mathrm{GeV}$ (where $M_X=7.37\times 10^{15}\,\mathrm{GeV}$ comes from Paper~IX's single-bidoublet $68$-scalar gauge-running trajectory, distinct from Theorem~\ref{thm:multifield}(c)'s $6.8797\times 10^{15}\,\mathrm{GeV}$ from the full $188$-scalar two-loop pure-gauge trajectory) matched to the unified PDG~2024 / Buttazzo two-loop SM trajectory ($\lambda_{\SM}(M_I)=-0.006153$ for $M_h=125.20\,\mathrm{GeV}$~\cite{Buttazzo2013,IX,X}):
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item Under the $1$-mode radial truncation $n_d=1$ (Paper~IX Remark~2.3, UV portal $\lambda_p=4g_X^2$) at exact $SO(10)$ ($\rho_\nu\equiv y_\nu/y_t=1.00$), classical running ($\Xi_{\mathrm{geom}}=0$) predicts $M_h=127.75,130.40,132.60\,\mathrm{GeV}$ at $\tan\beta=2.0,2.2,2.4$, and double-trace Barrett FD~\eqref{eq:V4-fd} dials $M_h$ down to $125.20\,\mathrm{GeV}$ at $\Xi^*=0.4379,0.9075,1.3068<11/6$. Matching instead the $\sin^2\beta$-projected tree-level portal ($\lambda_p=4g_X^2\sin^2\beta$) within $n_d=1$ raises $M_h(\Xi=0)$ to $137.72,138.63,139.47\,\mathrm{GeV}$ ($\Xi^*=2.245,2.426,2.595$), isolating the tree-level $\sin^2\beta$ projection from the $60$-mode loop shift.
+  \item Lifting the truncation to all $60$ real components of $\Delta_R$ amplifies the positive $\Phi^2\Delta_R^2$ scalar-loop contribution to $\beta_{\lambda_H}$ by an order of magnitude. At exact $SO(10)$ ($\rho_\nu=1.00$, $\tan\beta=2.0$), even $\Xi_{\mathrm{geom}}=0$ drives the matched SM quartic far below target ($\lambda_H(M_I)=-0.05013$, $\lambda_{\SM}(M_I)=-0.19165$). Treating $\rho_\nu$ as a fixed-ratio phenomenological deformation on the unsplit $(y_4,f_R)$ trajectory, the exact $M_h=125.20\,\mathrm{GeV}$ locus shifts to $\rho_\nu^*\in[0.7829,0.8037]$ at $\tan\beta=2.0$ ($[0.8089,0.8214]$ at $\tan\beta=5.0$) across $\Xi_{\mathrm{geom}}\in[0,11/6]$; at fixed $(\tan\beta=2.0,\rho_\nu=0.80)$, $M_h$ falls smoothly from $125.97\,\mathrm{GeV}$ ($\Xi=0$) through $125.20\,\mathrm{GeV}$ at $\Xi^*=0.4197<11/6$ to $124.98\,\mathrm{GeV}$ ($\Xi=0.530$) and $123.92\,\mathrm{GeV}$ ($\Xi=1.023$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[No-Go Theorem A: radiative rank-4 color-breaking instability and multi-trace obstruction]\label{thm:nogoA}
+Under the one-loop $G_{422}$ quartic RGE~\eqref{eq:rge43} starting from the minimal $a_4$ single-trace boundary condition at $M_X$ ($\Xi_{\mathrm{geom}}=0$, $\Rcal_Z=1.00$):
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \emph{Pure $60$-scalar $\Delta_R(\overline{10},1,3)_{\mathbb{C}}$ instability.} Starting from the sole minimal $a_4$ coupling $\mathrm{Del4}_{11}(M_X)=8g_X^2$ (with $\mathrm{Del4}_{00}=\mathrm{Del4}_{02}=\mathrm{Del4}_{21}=\mathrm{Del4}_{12}=0$, evolved along the single-bidoublet $(g,f_R)$ trajectory), one-loop running drives $\mathrm{Del4}_{00}(M_I)=-0.19175$, $\mathrm{Del4}_{02}(M_I)=-0.39261$, and $\mathrm{Del4}_{12}(M_I)=-0.39054$ negative while $\mathrm{Del4}_{11}(M_I)=+1.50718$. Consequently, although the neutral rank-$1$ VEV direction $\Delta_R^0$ remains positive ($V(\hat\Delta_R^0;M_I)=+0.15131$, $\lambda_s(M_I)=+0.60525$), the full-rank color-symmetric unit direction $\hat\Delta_R\propto\one_4\otimes\one_2$ crosses zero at $\mu_{\mathrm{cross}}=7.898\times 10^{14}\,\mathrm{GeV}$ ($\Delta t=-2.233$ below $M_X$; on the coupled $68$-scalar $\rho_\nu=0.80,\Xi=0$ flow, $\mu_{\mathrm{cross}}=8.221\times 10^{14}\,\mathrm{GeV}$) and reaches $V(\one_4\otimes\one_2;M_I)=-0.11428<0$.
+  \item \emph{Pure $120$-scalar $\Sigma(15,2,2)_{\mathbb{C}}$ instability.} Similarly, evolving the $14$-invariant pure-$\Sigma$ subsector on the $188$-scalar gauge slopes with frozen $S_1=0.60$ from its canonical $a_4$ boundary yields $V(\hat\Sigma^{15}_u;M_I)=+0.00859>0$ ($\lambda_{\Sigma_{15}}=+0.03436$) along the neutral direction while sampled colored directions drop to $\min_{S^{119}}V_\Sigma(M_I)\le -0.0439<0$ (witness $-0.04394$, colored norm squared $0.93$).
+  \item \emph{Multi-trace $O(60)$ finite-grid exclusion.} Adding an $O(60)$-symmetric positive net double-trace coupling $+\delta_{\mathrm{DT}}g_X^2(\|\Phi\|_F^2+\|\Delta_R\|_F^2)^2$ at $M_X$ ($\delta_{\mathrm{DT}}=\kappa_{\mathrm{DT}}-\Xi_{\mathrm{geom}}/6$) fails to stabilize the $68$-scalar potential across all $18$ tested grid points with $\Rcal_Z\in\{1.00,0.50,0.25\}$ and $\delta_{\mathrm{DT}}\in\{0,0.5,1,2,3,5\}$ (each grid point is rigorously certified unstable by an archived explicit negative-value unit-sphere witness $\min_{S^{67}}V_{68}<0$, providing a finite-grid exclusion rather than an all-parameter analytic proof): the $60$-scalar infrared quasi-fixed point caps $\mathrm{Del4}_{00}(M_I)$ below the negative shift generated in $\mathrm{Del4}_{02}$ and $\mathrm{Del4}_{12}$ by $\mathrm{Del4}_{11}^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[No-Go Theorem B: full 188-scalar radiative over-decompression and non-flat crossing]\label{thm:nogoB}
+Integrating the untruncated $43$-coupling $188$-scalar RGE~\eqref{eq:rge43} on top of the two-loop pure-gauge $G_{422}$ and one-loop matrix Yukawa flow for Paper~IX Witnesses~A, B, and~C (exact $U(1)_{\mathrm{PQ}}$-aligned third-generation projections, boundary residuals $\le 1.09\times 10^{-14}$ and fermion-box residuals $\le 2.85\times 10^{-14}$):
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \emph{Minimal-$a_4$ over-decompression across tested angles.} At $\Rcal_Z=1.00$, the $180$-component cross-portals ($\mathrm{S2D2}_{\mathrm{C2R1}}=16g_X^2$, $\Phi\Sigma\Delta_R^2=8g_X^2$) boost $\beta_{\mathrm{scal}}(\Phi)$ by roughly $20\times$ relative to a single bidoublet, driving $\lambda_H(M_I)<0$ across all tested perturbative mixing angles---the two-sum-rule root $(\alpha=17.913^\circ,f_R\to 0.70733)$ as well as retuned $(22^\circ,0.78)$ and $\alpha\in\{35^\circ,45^\circ,55^\circ,60^\circ\}$ on Witness~A ($\lambda_H(M_I)<0$) and Witnesses~B ($-0.0875$) and~C ($-0.0954$) even at $\Xi_{\mathrm{geom}}=0$; raising $\Xi_{\mathrm{geom}}$ to $11/6$ triggers a finite-scale IR runaway ($\max_k|c_k|>50$) above $M_I$ at $\alpha=22^\circ,45^\circ,55^\circ$ ($\mu_{\mathrm{run}}=2.78$--$3.59\times 10^{12}\,\mathrm{GeV}$) and non-perturbative instability at $\alpha=35^\circ,60^\circ$.
+  \item \emph{Phenomenological uniform $\Rcal_Z<1$ light-Higgs rescue vs.\ explicit colored instability witnesses.} Suppressing the classical UV quartic uniformly by a phenomenological factor $\Rcal_Z<1$ (motivated qualitatively by Theorem~\ref{thm:nonflat}(a), not derived as a common $188$-field factor from a single $(4,0)$ background) lifts $\lambda_H(M_I)$ positive for $\Rcal_Z\le 0.25$ (with $\lambda_s(M_I)>0$ across the crossing region, turning negative $\lambda_s=-0.0351<0$ at $\Rcal_Z=0.05$ on the two-sum-rule root) and crosses $M_h=125.20\,\mathrm{GeV}$ at $\delta_{\mathrm{DT}}=\Xi=0$ for $\Rcal_Z^*=0.1762$ on the retuned near-sum-rule benchmark $(\alpha=22^\circ,f_R\to 0.78)$ in $[0.15,1.00]$ ($126.46\,\mathrm{GeV}$ at $\Rcal_Z=0.15$, $123.66\,\mathrm{GeV}$ at $\Rcal_Z=0.20$; also bracketed at $\Rcal_Z=0.25$ via $\delta_{\mathrm{DT}}\in[0,0.5]$), while a fine full-precision polynomial-residual scan $4\lambda_s(\lambda_H-\lambda_{\mathrm{target}})-\lambda_p^2=0$ over $[0.05,1.00]$ on the two-sum-rule root $(17.913^\circ,0.70733)$ locates two physical ($\lambda_s>0$) crossings at $\Rcal_Z^*=0.0990$ and $0.1277$. Nevertheless, across all $22$ tested grid points in $(\Rcal_Z,\delta_{\mathrm{DT}})$ and at all three crossing roots, explicit archived colored-direction witnesses rigorously prove non-positivity at every scanned point ($\min_{S^{187}}V_{188,\mathrm{col}}\le -0.0193$: worst witness $-0.01937$, and at $\Rcal_Z^*=0.1762$, $0.0990$, and $0.1277$, the rank-$4$ $\Delta_R$ witness $\one_4\otimes\one_2$ at $M_I$ gives $-0.03881$, $-0.04332$, and $-0.04149$, respectively; outside this $22$-point grid, global exclusion is not claimed).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Theorems~\ref{thm:68corr}, \ref{thm:nogoA}, and~\ref{thm:nogoB} are verified by adaptive stiff integration (\texttt{Radau}, $\mathrm{rtol}\le 10^{-9}$, $\mathrm{atol}\le 10^{-11}$, checking solver convergence and endpoint arrival) of the $9$-, $5$-, $14$-, and $43$-coupling RGE systems in Script~2 (\texttt{verify\_untruncated\_\allowbreak 68\_and\_188\_\allowbreak patisalam\_rge.py}), scanning $403$ unit directions on $S^{67}$, $300$ on $S^{119}$, and $491$ on $S^{187}$ across $10$ log-spaced scales on $[M_I,M_X]$ (giving sampled upper bounds on continuous sphere minima, with explicit colored-sector witnesses archived at every point), summarized in Table~\ref{tab:rge-summary}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Selected untruncated Pati--Salam RGE benchmarks from Script~2: radial $n_d=1$ vs.\ $68$-scalar $9$-invariant flow (top), pure $60$-scalar $\Delta_R$ and $120$-scalar $\Sigma$ instabilities (middle; $\lambda_s,\lambda_H$ normalized at $\|\phi\|=\sqrt{2}$, $\min V$ on the unit sphere $\|\hat\phi\|=1$), and full $188$-scalar $43$-coupling Witness~A--C over-decompression and uniform $\Rcal_Z$ crossings (bottom, with $\min V$ showing the sampled upper bound and colored witness at $\Rcal_Z^*$).}
+\label{tab:rge-summary}
+\footnotesize
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model / Benchmark & Param. & $\lambda_H(M_I)$ & $\lambda_p(M_I)$ & $\lambda_s(M_I)$ & $\lambda_{\SM}$ & $M_h$ (GeV) & $\min V(\hat\phi)$ \\
+\midrule
+$n_d{=}1$ ($\rho_\nu{=}1,t_\beta{=}2$) & $\Xi^*{=}0.438$ & --- & --- & --- & $-0.0062$ & $125.20$ & $>0$ ($1$D) \\
+$68$-sc ($\rho_\nu{=}1,t_\beta{=}2$) & $\Xi{=}0.000$ & $-0.0501$ & $+0.5683$ & $+0.5706$ & $-0.1916$ & --- & $\le -0.1225$ \\
+$68$-sc ($\rho_\nu{=}0.8,t_\beta{=}2$) & $\Xi{=}0.000$ & $+0.0562$ & $+0.3757$ & $+0.5900$ & $-0.0036$ & $125.97$ & $\le -0.1181$ \\
+$68$-sc ($\rho_\nu{=}0.8,t_\beta{=}2$) & $\Xi{=}0.530$ & $+0.0503$ & $+0.3647$ & $+0.5813$ & $-0.0069$ & $124.98$ & $\le -0.1221$ \\
+$68$-sc ($\rho_\nu{=}0.8,t_\beta{=}2$) & $\Xi{=}1.023$ & $+0.0441$ & $+0.3528$ & $+0.5719$ & $-0.0103$ & $123.92$ & $\le -0.1263$ \\
+\midrule
+Pure $60$-sc $\Delta_R$ & $\mu_c{=}7.9{\times}10^{14}$ & --- & --- & $+0.6053$ & --- & --- & $\le -0.1142$ \\
+Pure $120$-sc $\Sigma$ & $S_1{=}0.60$ & $+0.0344$ & --- & --- & --- & --- & $\le -0.0439$ \\
+\midrule
+$188$-sc Wit.~A ($22^\circ,0.78$) & $\Rcal_Z{=}1.00$ & $-0.0331$ & $-0.6100$ & $-0.7296$ & --- & --- & $\le -0.1823$ \\
+$188$-sc Wit.~A ($45^\circ,1.00$) & $\Rcal_Z{=}1.00$ & $-0.0892$ & $-0.3233$ & $+0.0567$ & $-0.5501$ & --- & $\le -0.0606$ \\
+$188$-sc Wit.~B ($45^\circ,1.00$) & $\Rcal_Z{=}1.00$ & $-0.0875$ & $-0.3092$ & $+0.1018$ & $-0.3222$ & --- & $\le -0.0599$ \\
+$188$-sc Wit.~C ($45^\circ,1.00$) & $\Rcal_Z{=}1.00$ & $-0.0954$ & $-0.3076$ & $+0.1422$ & $-0.2617$ & --- & $\le -0.0655$ \\
+$188$-sc Wit.~A ($22^\circ,0.78$) & $\Rcal_Z{=}0.25$ & $+0.0147$ & $-0.1420$ & $+0.1241$ & $-0.0260$ & $118.56$ & $\le -0.0386$ \\
+$188$-sc Wit.~A ($22^\circ,0.78$) & $\Rcal_Z^*{=}0.1762$ & $+0.0156$ & $-0.1111$ & $+0.1416$ & $-0.0062$ & $125.20$ & $\le -0.0388$ \\
+$188$-sc 2-SR root ($17.9^\circ$) & $\Rcal_Z^*{=}0.0990$ & $+0.0143$ & $-0.0650$ & $+0.0518$ & $-0.0062$ & $125.20$ & $\le -0.0433$ \\
+$188$-sc 2-SR root ($17.9^\circ$) & $\Rcal_Z^*{=}0.1277$ & $+0.0143$ & $-0.0767$ & $+0.0718$ & $-0.0062$ & $125.20$ & $\le -0.0414$ \\
+$188$-sc Wit.~A ($22^\circ,0.78$) & $\Rcal_Z{=}0.15$ & $+0.0158$ & $-0.1000$ & $+0.1409$ & $-0.0020$ & $126.46$ & $\le -0.0391$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Magic-dimension 4D HMC: finite-$N$ Dirac spectral-dimension peaks near $2$, first-order coexistence, and pure-phase susceptibility closure}\label{sec:hmc}
+% ===========================================================================
+
+To test whether the non-flat strong-repulsion phase of 4D $(4,0)$ Barrett matrix geometries selects a four-dimensional fuzzy manifold or exhibits finite-$N$ Dirac spectral-dimension peaks near $2$---and whether geometric susceptibility $\Xi_{\mathrm{geom}}$ remains below the $U(1)_{\mathrm{em}}$ gauge-holonomy ($\theta^4$) quartic Taylor ceiling $11/6=1.8333$ in every stable phase---we perform multi-chain sign-free CPU HMC simulations at the exact four-dimensional \emph{magic matrix dimensions}: $N=10$ (simultaneously a magic dimension of fuzzy $\CP^2_F$ and fuzzy $S^4_F$), $N=15$ ($\CP^2_F$), and $N=20$ ($S^4_F$). Choosing magic dimensions eliminates integer representation-theoretic frustration as a confound.
+
+Our ensemble action is defined on the traceless Hermitian domain $(H_1,\dots,H_4,\allowbreak L_1,\dots,L_4)\in\mathfrak{su}(N)^8$ ($8(N^2-1)$ real integration degrees of freedom, an ensemble domain restriction removing non-zero-mode trace shifts $H_a\mapsto H_a+\alpha_a\one_N$ alongside the true commutator zero modes $L_b\mapsto L_b+\beta_b\one_N$):
+\begin{equation}\label{eq:hmc-action}
+  S[X] = N_F\bigl(g_2\Tr(D_M^2) + g_4\Tr(D_M^4)\bigr)
+         - \frac{c_{\mathrm{adj}}}{2}\Tr\log\bigl(m_g^2\one_{N^2}+\Delta_D[X]\bigr),
+\end{equation}
+with $N_F=96$, $g_2=-1.0$, $g_4=1.0$, $m_g^2=0.05$, and adjoint repulsion $c_{\mathrm{adj}}\in[0,4800]$ (note that constant rescaling $X\mapsto\mu_D X$ leaves expectations invariant when $g_2\mapsto\mu_D^{-2}g_2$, $g_4\mapsto\mu_D^{-4}g_4$, and $m_g^2\mapsto\mu_D^2 m_g^2$, shifting $-\frac{c_{\mathrm{adj}}}{2}\Tr\log$ only by an $X$-independent constant). Using our exact $O(N^3)$ closed-form 4D $(4,0)$ gravity evaluator coupled to a BLAS/LAPACK \texttt{zpotrf}+\texttt{zpotri} exact Hermitian Cholesky $\Delta_D$ gradient (verified in Script~3 at $N=2,3,4$ against brute-force $4N^2\times 4N^2$ \texttt{eigvalsh} action to $\le 2.40\times 10^{-15}$ and central finite-difference gradients at $\varepsilon=10^{-5}$ to $\le 4.93\times 10^{-9}$), we run four independent chains (two cold-started, two hot-started) at every $(N,c_{\mathrm{adj}})$ point and record row-mean and per-chain acceptance rates, divergence count, pooled and per-chain virial conservation $|z_{\mathrm{vir}}|$ for $8(N^2-1)$ degrees of freedom, split-$\widehat{R}_{\tau_2}$~\cite{Gelman2013,Vehtari2021}, unsplit pooled Geyer IPS effective sample size (capped at $M\cdot n$, using standard $(0,1),(2,3),\dots$ lag pairing~\cite{Geyer1992,Vehtari2021}), spectral efficiency $\Ecal=\langle\tau_2\rangle^2/\langle\tau_4\rangle$, Dirac gap ratio $\min(D_M^2)/\tau_2$, pooled $16$-block jackknife $\Xi_{\mathrm{pool}}\pm\mathrm{SE}$ (retaining all draws via \texttt{array\_split}), within-chain susceptibility $\Xi_{\mathrm{within}}$, non-circular ordered contiguous-dwell $\tau_2(t)$ crossing counts, Dirac finite-$N$ peak spectral dimension $d_{s,\max}^{D_M}$ (with peak scale $\sigma_*$ and six-point $\sigma$ profile archiving exact evaluated grid values $\sigma_{\mathrm{eval}}$) and Weyl slope $d_{\mathrm{Weyl}}^{D_M}$, and scalar commutator-Laplacian peak spectral dimension $d_{s,\max}^{\Delta_D}$.
+
+Table~\ref{tab:hmc-magicN} reports the complete $17$-point ($68$-chain) Magic-$N$ HMC dataset produced deterministically by Script~3 (\texttt{verify\_magicN\_uv2d\_and\_coexistence.py}). Every single one of the $68$ chains runs with \textbf{zero leapfrog divergences} ($0/68$), high Metropolis acceptance (row-mean $0.872$--$0.993$; per-chain $0.854$--$0.996$), and virial conservation matching the $8(N^2-1)$-DOF expectation (pooled $|z_{\mathrm{vir}}|\le 1.50$ across all $17$ rows, maximum $1.496$; per-chain $|z_{\mathrm{vir}}|\le 2.85$ across all $68$ chains). Three sharp non-perturbative conclusions emerge directly from Table~\ref{tab:hmc-magicN}:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\arabic{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Finite-$N$ Dirac spectral-dimension peaks near $2$ with closing gaps free of geometric frustration.} Across all three four-dimensional magic dimensions ($N=10$ for $\CP^2_F/S^4_F$, $N=15$ for $\CP^2_F$, and $N=20$ for $S^4_F$), strong adjoint repulsion ($c_{\mathrm{adj}}=4800$) converges cleanly ($\widehat{R}_{\tau_2}=1.029, 1.039, 1.024$; unsplit pooled Geyer IPS ESS $44.1, 88.8, 217.9$) to a nearly gapless phase where the rescaled Dirac gap closes rapidly ($\min(D_M^2)/\tau_2=0.0008\to 0.0002\to 0.0001$), spectral efficiency stabilizes at $\Ecal=0.7726\to 0.7672\to 0.7664$, and the finite-$N$ peak of $d_s^{D_M}(\sigma)$ over $\sigma\in[0.02,80]$ settles near two:
+  \[
+  \begin{aligned}
+    d_{s,\max}^{D_M}(c_{\mathrm{adj}}{=}4800)
+    &= 1.98\ (N{=}10,\ \sigma_*{=}2.63) \;\to\; 1.93\ (N{=}15,\ \sigma_*{=}2.45) \\
+    &\to\; 1.91\ (N{=}20,\ \sigma_*{=}2.45),
+  \end{aligned}
+  \]
+  with Weyl slope $d_{\mathrm{Weyl}}^{D_M}=2.53\to 2.43\to 2.44$ (full six-point $d_s(\sigma_{\mathrm{eval}})$ profiles archived in Script~3; for any finite-$N$ spectrum normalized by $\tau_2$, $d_s(\sigma)=2\sigma+O(\sigma^2)$ as $\sigma\to 0$, so these values represent finite-$N$ peaks near $2$ alongside closing rescaled gaps rather than an extrapolated $N\to\infty$ continuum UV plateau), while the scalar commutator Laplacian simultaneously exhibits $d_{s,\max}^{\Delta_D}=3.51\to 4.17\to 4.67$. Because $N=10,15,20$ eliminate integer representation-theoretic obstruction to $\CP^2_F$ and $S^4_F$, this rules out integer representation-size incompatibility for $\CP^2_F$ and $S^4_F$ as the cause of the low-dimensional Dirac regime, echoing the qualitative phenomenology of Causal Dynamical Triangulations~\cite{AmbjornJurkiewiczLoll2005} and Asymptotic Safety~\cite{LauscherReuter2005}.
+  \item \emph{Finite-size first-order coexistence evidence around $c_{\mathrm{adj}}=1800$.} Between the condensed/intermediate regime and the strong-repulsion regime, six rows show both chain non-mixing ($\widehat{R}_{\tau_2}\ge 1.10$) and strong post-Otsu two-branch separation (Ashman's $D\in[6.33,21.19]\gg 2.65$, strictly above the unimodal Gaussian split baseline $D_{\mathcal{N}(0,1)}=2\sqrt{2/\pi}/\sqrt{1-2/\pi}\approx 2.647$ and Script~3's $D>4.0$ gate; all $11$ pure-phase rows independently verify $D<3.5$; Table~\ref{tab:hmc-coex}). At $N=10$, finite-size metastability spans $c_{\mathrm{adj}}\in\{1200,1800,2400\}$ ($\widehat{R}_{\tau_2}\in[6.70,7.68]$); across the sampled couplings at $N=15,20$, the lower coexistence edge shifts upward (by $N=20$, $c_{\mathrm{adj}}=1200$ is pure-phase converged with $\widehat{R}_{\tau_2}=1.0009$ and $\Xi_{\mathrm{pool}}=0.636\pm 0.018$, while $(N=20,c_{\mathrm{adj}}=2400)$ was not simulated), and at $c_{\mathrm{adj}}=1800$ the seeded-occupancy pooled susceptibility grows strongly with matrix size:
+  \[
+    \Xi_{\mathrm{pool}}(1800)
+    = 29.49{\pm}0.18\ (N{=}10)\to 63.46{\pm}0.50\ (N{=}15)\to 99.82{\pm}8.33\ (N{=}20).
+  \]
+  Because only $0,0,1$ of the $24$ coexistence chains undergo an ordered Otsu-midpoint crossing at $N=10,15,20$ respectively (and $0/24$ coexistence chains exhibit deep-core-to-deep-core tunneling outside the $\pm 15\%\Delta\tau_2$ corridor, while all $44$ pure-phase chains verify unimodality $D<3.5$ with $\Xi_{\mathrm{within}}\le 1.150<11/6$), $\Xi_{\mathrm{pool}}$ reflects seeded branch occupancy rather than equilibrated Boltzmann weights, providing finite-size coexistence evidence with an $N$-stable order-parameter branch separation $\Delta\tau_2\approx 0.035$--$0.039$ (the conjugate observable to $c_{\mathrm{adj}}$ in~\eqref{eq:hmc-action} being $-\frac{1}{2}\Tr\log(m_g^2\one_{N^2}+\Delta_D)$). Specifically, ordered contiguous-dwell detection ($\ge 20$ consecutive draws on each side of the centered Otsu midpoint) identifies a single sustained post-burn-in midpoint crossing in chain~$0$ (cold) at $(N=20,c_{\mathrm{adj}}=1800)$ at post-burn-in step $319$ (\texttt{low\_to\_high}: $217$ contiguous draws below threshold starting near $\tau_2\approx 1.1555$ drifting monotonically onto $1081$ contiguous draws above threshold settling on the high branch $1.1792$, raising its unconditioned variance to $\Xi_{\mathrm{within}}=24.77$), demonstrating directly that the low-side barrier corridor and high free-energy branch are dynamically connected by HMC trajectories.
+  \item \emph{Pure-phase gauge-holonomy ($\theta^4$) quartic Taylor closure ($\Xi<11/6$) everywhere.} Across all $11$ pure-phase converged points ($44$ chains, $\widehat{R}_{\tau_2}\in[1.0004,1.0387]$, all verifying post-Otsu $D<3.5$) spanning $N=10,15,20$ from the condensed phase ($c_{\mathrm{adj}}=0$) through intermediate couplings ($c_{\mathrm{adj}}=300,600,1200$) to strong repulsion ($c_{\mathrm{adj}}=4800$), both the pooled susceptibility $\Xi_{\mathrm{pool}}\in[0.499,1.031]$ and every individual chain's $\Xi_{\mathrm{within}}\in[0.455,1.150]$ sit strictly below the pure-phase local $U(1)_{\mathrm{em}}$ gauge-holonomy ($\theta^4$) quartic Taylor ceiling $11/6=1.8333$. Inside the $6$ coexistence rows, all $23/24$ chains with no detected midpoint crossing obey $\Xi_{\mathrm{within}}\in[0.430,0.725]<11/6$ ($0.430$--$1.150$ across all $44$ pure-phase plus $23$ non-crossing coexistence chains). In Table~\ref{tab:hmc-coex}, all five non-crossing coexistence rows obey $\Xi_{\mathrm{br,raw}}\le 0.730<11/6$ even without trimming. At $(N=20,c_{\mathrm{adj}}=1800)$, the single crossing chain inflates both untrimmed Otsu branches above $11/6$ ($\Xi_{\mathrm{br,raw}}=6.109\pm 5.715$ and $4.381\pm 3.113$ via contiguous $16$-block centered-Otsu-refit jackknife); trimming the $\pm 15\%\Delta\tau_2$ barrier corridor drops the pooled branch \emph{point estimates} below $11/6$ ($1.386\pm 0.993$, $n{=}2849$, and $1.808\pm 1.027$, $n{=}2458$), though neither $10\%$ trimming ($3.216\pm 2.869$, $2.215\pm 1.328$) nor the $15\%$ $1\text{-SE}$ upper intervals stay below $11/6$ (sensitivity across $10\%/15\%/20\%$ half-bands archived in Script~3), while the three non-crossing chains sit cleanly at $\Xi_{\mathrm{within}}=0.500, 0.549, 0.655<11/6$. Whenever inter-branch variance drives $\Xi_{\mathrm{pool}}>11/6$, Theorem~\ref{thm:nonflat}(b) guarantees that the non-perturbative scalar potential $V_{\mathrm{eff}}(u)$ itself remains globally bounded below at large $u$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Complete Magic-$N$ ($N=10,15,20$) 4D $(4,0)$ traceless $\mathfrak{su}(N)^8$ CPU HMC phase diagram ($17$ points $\times$ $4$ chains $=68$ chains; zero divergences across all $68$ chains; row-mean Acc $0.872$--$0.993$, per-chain $0.854$--$0.996$; pooled $|z_{\mathrm{vir}}|\le 1.50$, per-chain $\le 2.85$; Script~3). Asterisks ($^*$) denote bimodal coexistence rows ($\widehat{R}_{\tau_2}\ge 1.10$, Ashman $D\ge 6.33$, Table~\ref{tab:hmc-coex}); all $11$ pure-phase rows obey $\Xi_{\mathrm{pool}},\Xi_{\mathrm{w,max}}<11/6=1.8333$. Dagger ($^\dagger$): chain~$0$ at $(20,1800)$ undergoes a non-circularly detected $\tau_2(t)$ branch transition while the $3$ non-transitioning chains obey $\Xi_{\mathrm{within}}\le 0.655$.}
+\label{tab:hmc-magicN}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Run ($N,c_{\mathrm{adj}}$) & Acc & $\widehat{R}_{\tau_2}$ & $|z_{\mathrm{vir}}|$ & $\tau_2$ & $\Ecal$ & $\frac{\min D_M^2}{\tau_2}$ & $\Xi_{\mathrm{pool}}{\pm}\mathrm{SE}$ & $\Xi_{\mathrm{w,max}}$ & $d_{s,\max}^{D_M}$ & $d_{s,\max}^{\Delta_D}$ \\
+\midrule
+$N{=}10$, $0$ & $0.882$ & $1.0004$ & $0.20$ & $0.4927$ & $0.9652$ & $0.6476$ & $1.030{\pm}0.024$ & $1.067$ & $98.40$ & $3.08$ \\
+$N{=}10$, $300$ & $0.937$ & $1.0038$ & $0.02$ & $0.6971$ & $0.9324$ & $0.4980$ & $0.856{\pm}0.021$ & $0.885$ & $72.52$ & $2.53$ \\
+$N{=}10$, $600$ & $0.959$ & $1.0029$ & $1.50$ & $0.8066$ & $0.8554$ & $0.0964$ & $0.696{\pm}0.019$ & $0.726$ & $13.40$ & $3.14$ \\
+$N{=}10$, $1200^*$ & $0.982$ & $6.7003$ & $0.12$ & $1.0067$ & $0.8245$ & $0.0543$ & $24.68{\pm}7.64$ & $0.685$ & $5.38$ & $3.21$ \\
+$N{=}10$, $1800^*$ & $0.975$ & $7.6748$ & $0.51$ & $1.1631$ & $0.8052$ & $0.0314$ & $29.49{\pm}0.18$ & $0.634$ & $2.58$ & $3.25$ \\
+$N{=}10$, $2400^*$ & $0.980$ & $6.7613$ & $0.41$ & $1.3019$ & $0.7978$ & $0.0201$ & $23.46{\pm}0.23$ & $0.696$ & $2.31$ & $3.35$ \\
+$N{=}10$, $4800$ & $0.982$ & $1.0290$ & $0.53$ & $1.7239$ & $0.7726$ & $0.0008$ & $0.499{\pm}0.012$ & $0.500$ & $1.98$ & $3.51$ \\
+\midrule
+$N{=}15$, $0$ & $0.878$ & $1.0035$ & $0.12$ & $0.4880$ & $0.9557$ & $0.4588$ & $1.007{\pm}0.031$ & $1.079$ & $31.71$ & $3.71$ \\
+$N{=}15$, $600$ & $0.957$ & $1.0004$ & $0.86$ & $0.8063$ & $0.8531$ & $0.0072$ & $0.660{\pm}0.015$ & $0.691$ & $3.10$ & $3.80$ \\
+$N{=}15$, $1800^*$ & $0.967$ & $11.467$ & $0.36$ & $1.1612$ & $0.8006$ & $0.0020$ & $63.46{\pm}0.50$ & $0.620$ & $2.31$ & $3.92$ \\
+$N{=}15$, $2400^*$ & $0.985$ & $3.2928$ & $0.41$ & $1.2855$ & $0.7779$ & $0.0003$ & $5.33{\pm}1.58$ & $0.725$ & $2.05$ & $4.02$ \\
+$N{=}15$, $4800$ & $0.993$ & $1.0387$ & $0.44$ & $1.7208$ & $0.7672$ & $0.0002$ & $0.530{\pm}0.025$ & $0.580$ & $1.93$ & $4.17$ \\
+\midrule
+$N{=}20$, $0$ & $0.872$ & $1.0062$ & $1.10$ & $0.4925$ & $0.9645$ & $0.6256$ & $0.981{\pm}0.071$ & $1.150$ & $97.76$ & $4.36$ \\
+$N{=}20$, $600$ & $0.978$ & $1.0021$ & $0.20$ & $0.8062$ & $0.8526$ & $0.0198$ & $0.684{\pm}0.015$ & $0.700$ & $3.08$ & $4.32$ \\
+$N{=}20$, $1200$ & $0.971$ & $1.0009$ & $0.51$ & $1.0162$ & $0.8348$ & $0.0116$ & $0.636{\pm}0.018$ & $0.662$ & $2.73$ & $4.41$ \\
+$N{=}20$, $1800^*$ & $0.981$ & $5.4769$ & $0.43$ & $1.1588$ & $0.7971$ & $0.0015$ & $99.82{\pm}8.33$ & $24.77^\dagger$ & $2.26$ & $4.43$ \\
+$N{=}20$, $4800$ & $0.993$ & $1.0242$ & $1.37$ & $1.7209$ & $0.7664$ & $0.0001$ & $0.504{\pm}0.016$ & $0.508$ & $1.91$ & $4.67$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Deterministic centered-plateau Otsu two-branch decomposition of all six bimodal coexistence rows ($\widehat{R}_{\tau_2}\ge 1.10$, post-Otsu Ashman's $D\in[6.33,21.19]\gg 2.647$ unimodal Gaussian split baseline, Script~3). Both untrimmed ($\Xi_{\mathrm{br}}^{\mathrm{raw}}$) and $\pm 15\%\Delta\tau_2$ corridor-trimmed ($\Xi_{\mathrm{br}}^{\mathrm{pure}}$) branch pairs (low, high) are reported alongside non-crossing-chain maxima $\Xi_{\mathrm{w,nt}}^{\max}$ and ordered contiguous-dwell Otsu-midpoint crossing counts (Tr., assessed across all $24$ coexistence chains: $1/24$ midpoint crossing, $0/24$ deep-core tunnels). At $(20,1800)$, contiguous $16$-block centered-Otsu-refit jackknife SEs are $\pm 5.715/\pm 3.113$ (untrimmed) and $\pm 0.993/\pm 1.027$ ($15\%$-trimmed, $n{=}2849/2458$; $10/15/20\%$ trim sensitivity in Script~3).}
+\label{tab:hmc-coex}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Run ($N,c_{\mathrm{adj}}$) & $\tau_{2,\mathrm{lo}}$ & $\tau_{2,\mathrm{hi}}$ & $\Delta\tau_2$ & $D$ & $\Xi_{\mathrm{br}}^{\mathrm{raw}}$ (lo, hi) & $\Xi_{\mathrm{br}}^{\mathrm{pure}}$ (lo, hi) & $\Xi_{\mathrm{w,nt}}^{\max}$ & Tr. \\
+\midrule
+$N{=}10$, $1200$ & $0.9761$ & $1.0169$ & $0.0409$ & $14.67$ & $(0.534, 0.658)$ & $(0.534, 0.658)$ & $0.685$ & $0/4$ \\
+$N{=}10$, $1800$ & $1.1437$ & $1.1825$ & $0.0388$ & $14.21$ & $(0.512, 0.633)$ & $(0.512, 0.633)$ & $0.634$ & $0/4$ \\
+$N{=}10$, $2400$ & $1.2846$ & $1.3191$ & $0.0345$ & $12.48$ & $(0.501, 0.674)$ & $(0.501, 0.674)$ & $0.696$ & $0/4$ \\
+$N{=}15$, $1800$ & $1.1421$ & $1.1802$ & $0.0382$ & $21.19$ & $(0.506, 0.615)$ & $(0.506, 0.615)$ & $0.620$ & $0/4$ \\
+$N{=}15$, $2400$ & $1.2825$ & $1.2946$ & $0.0121$ & $6.33$ & $(0.531, 0.730)$ & $(0.496, 0.672)$ & $0.725$ & $0/4$ \\
+$N{=}20$, $1800$ & $1.1428$ & $1.1780$ & $0.0352$ & $8.52$ & $(6.109, 4.381)$ & $(1.386, 1.808)$ & $0.655$ & $1/4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Discussion and open gates}\label{sec:discussion}
+% ===========================================================================
+
+Paper~XIV completes a full quantitative bridge between non-perturbative four-dimensional $(4,0)$ Barrett matrix geometries and the physical $188$-real-scalar Pati--Salam renormalization group, revealing both striking successes and two sharp, machine-verified obstructions:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\arabic{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Closed three-way loop in the pure phases:} Magic-$N$ ($N=10,15,20$) traceless $\mathfrak{su}(N)^8$ HMC rules out integer representation-size incompatibility for $\CP^2_F$ and $S^4_F$ as the cause of the strong-repulsion regime and establishes finite-$N$ Dirac spectral-dimension peaks near two ($d_{s,\max}^{D_M}=1.98\to 1.93\to 1.91$ with closing rescaled gaps and $\Ecal\to 0.77$), echoing Causal Dynamical Triangulations~\cite{AmbjornJurkiewiczLoll2005} and Asymptotic Safety~\cite{LauscherReuter2005}, while the scalar commutator Laplacian simultaneously exhibits $d_{s,\max}^{\Delta_D}\approx 3.5$--$4.7$. Across the bimodal coexistence regime around $c_{\mathrm{adj}}=1800$ (post-Otsu Ashman $D\in[6.33,21.19]\gg 2.65$ unimodal Gaussian split baseline), the giant seeded-occupancy susceptibility spike is inter-phase ($\Xi_{\mathrm{pool}}=29.5\to 63.5\to 99.8\gg 11/6$), whereas all $11$ converged pure phases satisfy $\Xi_{\mathrm{pool}}\in[0.50,1.03]$ and $\Xi_{\mathrm{within}}\in[0.45,1.15]<11/6=1.8333$---overlapping the pure-phase holonomy-bounded decompression window for $\tan\beta=2.0,2.2$ in the radial-truncated spectral Higgs benchmark.
+  \item \emph{Exact radiative obstructions in the untruncated $68$/$188$-scalar potential:} Lifting radial truncations uncovers No-Go~A (radiative rank-$4$ color-breaking instability of minimal $a_4$ $\Delta_R$ at $7.90\times 10^{14}\,\mathrm{GeV}$ pure-$60$ / $8.22\times 10^{14}\,\mathrm{GeV}$ full $68$-scalar, uncurable in the $68$-scalar $\Phi\oplus\Delta_R$ potential across all $18$ tested $O(60)$-symmetric positive double-trace grid points up to $\delta_{\mathrm{DT}}=5.0$ for $\Rcal_Z\ge 0.25$, alongside separate negative colored witnesses at $M_I$ in pure $120$-scalar $\Sigma$) and No-Go~B (universal minimal-$a_4$ Higgs over-decompression in the full $188$-scalar model across all tested angles $\alpha\in[17.9^\circ,60^\circ]$ on Witnesses~A--C).
+  \item \emph{Remaining open UV gates:} While a phenomenological uniform non-flat cutoff factor $\Rcal_Z^*=0.1762$ (retuned $(22^\circ,0.78)$ benchmark in $[0.15,1.00]$) or $\Rcal_Z^*\in\{0.0990,0.1277\}$ (two-sum-rule root $(17.913^\circ,0.70733)$ in $[0.05,1.00]$) at $\delta_{\mathrm{DT}}=\Xi=0$ restores the light-Higgs crossing $M_h=125.20\,\mathrm{GeV}$, two coupled open gates remain for a completely stable $20$-observable UV-finite Pati--Salam spectral geometry: (a) stabilizing or decoupling the heavy colored components of $\Delta_R$ and $\Sigma$ above $M_I$ (for instance via heavy threshold decoupling of the colored $\Sigma$/$\Delta_R$ modes or non-minimal $SU(4)_C$-splitting invariants, resolving the negative colored witnesses at every tested point), and (b) revalidating full three-generation $18$-observable flavor and thermal leptogenesis at the stabilized non-flat benchmark (currently inherited from Paper~IX Witness~A and untested under the retuned third-generation projection).
+\end{enumerate}
+
+% ===========================================================================
+\appendix
+\section{Real-data phenomenological confrontation}\label{app:pheno}
+% ===========================================================================
+
+Following the permanent Part~II protocol introduced in Paper~XIII Appendix~A, we confront the theorems of Sections~\ref{sec:multifield}--\ref{sec:hmc} directly against current experimental datasets: PDG~2024 electroweak and QCD inputs ($M_h=125.20\pm 0.11\,\mathrm{GeV}$, $m_t=172.57\pm 0.29\,\mathrm{GeV}$, $M_W=80.3692\,\mathrm{GeV}$, $\alpha_s(M_Z)=0.1180\pm 0.0009$, $v_{\mathrm{EW}}=246.22\,\mathrm{GeV}$~\cite{PDG2024}), Super-Kamiokande ($\tau(p\to e^+\pi^0)>2.4\times 10^{34}\,\mathrm{yr}$~\cite{SuperK2020}), NuFIT~6.0 Normal Ordering ($\Delta m_{31}^2=2.513\times 10^{-3}\,\mathrm{eV}^2\implies m_{\nu 3}\ge 0.05013\,\mathrm{eV}$~\cite{NuFIT6}), and Planck~2018 ($\eta_B=(6.12\pm 0.04)\times 10^{-10}$, $\sum m_\nu<0.12\,\mathrm{eV}$, which solved directly with NuFIT~6.0 splittings $\Delta m_{21}^2=7.49\times 10^{-5}\,\mathrm{eV}^2$ and $\Delta m_{31}^2=2.513\times 10^{-3}\,\mathrm{eV}^2$ yields $m_{\nu 3}<0.058495\,\mathrm{eV}$ in Normal Ordering~\cite{Planck2018}). All numbers below are verified independently by Script~4 (\texttt{verify\_pheno\_\allowbreak higgs125\_\allowbreak and\_stability\_bounds.py}).
+
+\subsection{Radial-truncated double-trace FD versus PDG 2024 uncertainties}\label{app:nd1}
+
+Propagating one-input-at-a-time $\pm 1\sigma$ PDG~2024 variations in $(m_t,\alpha_s,M_h)$ (holding $M_W$ fixed) through the Buttazzo~et~al.~\cite{Buttazzo2013} NNLO matching plus two-loop SM and $n_d=1$ Pati--Salam RGE at exact $SO(10)$ ($\rho_\nu=1.00$, $M_I=2.73\times 10^{12}\,\mathrm{GeV}$, $M_X=7.37\times 10^{15}\,\mathrm{GeV}$) yields the tight holonomy-bounded decompression window in Table~\ref{tab:app-pheno}(A):
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item At $\tan\beta=2.0, 2.2, 2.4$, classical matching ($\Xi=0$) yields $M_h=127.75$, $130.40$, and $132.60\,\mathrm{GeV}$ with top-mass sensitivity $\partial M_h/\partial m_t=+1.96, +1.84, +1.75\,\mathrm{GeV}/\mathrm{GeV}$.
+  \item Double-trace Barrett FD achieves $M_h=125.20\pm 0.11\,\mathrm{GeV}$ at $\Xi^*=0.438\pm 0.152$, $0.907\pm 0.144$, and $1.307\pm 0.138$ (quadrature of the one-at-a-time $m_t,\alpha_s,M_h$ $\pm 1\sigma$ shifts; sensitivities $\partial\Xi^*/\partial m_t=+0.30$--$0.34\,\mathrm{GeV}^{-1}$, $\partial\Xi^*/\partial\alpha_s=-0.12$--$0.13$ per $10^{-3}$). Every $1\sigma$ band sits strictly inside the $U(1)_{\mathrm{em}}$ gauge-holonomy ($\theta^4$) quartic Taylor ceiling $11/6=1.8333$; the $\tan\beta=2.0$ and $2.2$ bands overlap our pure-phase Magic-$N$ HMC susceptibility window ($\Xi_{\mathrm{pool}}\in[0.50,1.03]$, $\Xi_{\mathrm{within}}\in[0.45,1.15]$), whereas the $\tan\beta=2.4$ $1\sigma$ band $[1.169,1.445]$ sits above $\Xi_{\mathrm{within,max}}=1.150$ while remaining below $11/6$.
+\end{itemize}
+
+\subsection{Untruncated 68-scalar seesaw-CW tension and 20-observable scorecard}\label{app:68-20obs}
+
+Deriving the $68$-scalar $9$-invariant RGE tensors independently from scratch in Script~4 (closure $6.22\times 10^{-15}$ in $S^{(9)}$ and $1.64\times 10^{-14}$ in $G^{(9)}$), Table~\ref{tab:app-pheno}(B) evaluates the exact $M_h=125.20\,\mathrm{GeV}$ Yukawa ratio $\rho_\nu^*(\Xi)$ (varying $m_t,\alpha_s$ one-at-a-time at fixed $M_W,M_h$) across five Script~3 $N=10$ HMC-informed susceptibility anchors ($\Xi=0,0.499,0.696,1.030,11/6$):
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item Across all five anchors, $\rho_\nu^*(\tan\beta=2.0)=0.7829$--$0.8037\pm 0.004$ ($\rho_\nu^*(\tan\beta=5.0)=0.8089$--$0.8214$).
+  \item Confronting $\rho_\nu^*$ with NuFIT~6.0 in an uncancelled $1$-generation Type-I seesaw ($M_{R,3}=m_{D,3}^2/m_{\nu 3}$, which decreases as $m_{\nu 3}$ increases) requires $M_{R,3}^{\mathrm{req}}=(8.57$--$9.03)\times 10^{13}\,\mathrm{GeV}$ in the hierarchical limit $m_1=0$ ($m_{\nu 3}=0.05013\,\mathrm{eV}$), exceeding the exact $9$-vector Coleman--Weinberg stability ceiling $M_{R,3}^{\mathrm{CW}}(M_I=2.73\times 10^{12}\,\mathrm{GeV})=5.661\times 10^{12}\,\mathrm{GeV}$ by $15.13\times$--$15.95\times$. Allowing the largest Planck~2018 Normal-Ordering neutrino mass ($\sum m_\nu<0.12\,\mathrm{eV}\implies m_{\nu 3}<0.058495\,\mathrm{eV}$ from the exact NuFIT~6.0 mass-sum root) lowers the minimum required $M_{R,3}$ to $(7.34$--$7.74)\times 10^{13}\,\mathrm{GeV}$, still yielding a strict downward-rounded lower bound $M_{R,3}^{\mathrm{req}}/M_{R,3}^{\mathrm{CW}}\ge 12.97\times$--$13.66\times$ (exact values $12.970\times$--$13.669\times$; corresponding to $\rho_\nu^*/\rho_\nu^{\mathrm{CW,max}}\approx 4.0\times$ in Yukawa, or roughly $2.2\times$ above Paper~IX Witness~A's $y_{\nu,3}/y_t=0.367$ which already carries a $3.74\times$ seesaw cancellation).
+\end{itemize}
+
+Finally, Table~\ref{tab:app-pheno}(C) reports the exact PDG~2024 target windows $\lambda_{\SM}(2.73\times 10^{12}\,\mathrm{GeV})=-0.006153\pm 0.002828$ (Witnesses~A/B, diagonal Regime~(d) $R_{\mathrm{thr}}=5$ lifetime $\tau_p=4.275\times 10^{34}\,\mathrm{yr}>$ Super-K) and $\lambda_{\SM}(2.15\times 10^{12}\,\mathrm{GeV})=-0.005903\pm 0.002818$ (Witness~C, $R_{\mathrm{thr}}=3$ lifetime $\tau_p=2.873\times 10^{34}\,\mathrm{yr}>$ Super-K), summarizing the honest four-regime $20$-observable status matrix.
+
+\begin{table}[t]
+\centering
+\caption{Appendix~\ref{app:pheno} real-data confrontation against PDG~2024, Super-K, NuFIT~6.0, and Planck~2018 (Script~4). Top: radial $n_d=1$ $\Xi^*$ one-at-a-time $\pm 1\sigma$ quadrature envelope vs.\ $\Xi_{\max}=11/6$. Middle: untruncated $68$-scalar $\rho_\nu^*(\Xi)$ on Script~3 $N=10$ anchors and uncancelled $1$-gen.\ Type-I seesaw ratio $M_{R,3}^{\mathrm{req}}/M_{R,3}^{\mathrm{CW}}$ for hierarchical $m_1=0$ (Planck-allowed NO exact-root lower bound $\ge 12.97\times$--$13.66\times$). Bottom: four-regime $20$-observable status matrix.}
+\label{tab:app-pheno}
+\footnotesize
+\setlength{\tabcolsep}{1.3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\emph{(A) Radial $n_d=1$ ($\rho_\nu=1.00$) PDG~2024 $\pm 1\sigma$ envelope ($\Xi_{\max}=11/6=1.8333$)}} \\
+$\tan\beta$ & $M_h(\Xi{=}0)$ & $\Xi^*$ (cen) & $\pm 1\sigma_{\mathrm{quad}}$ & $\Xi^*(m_t\pm 1\sigma)$ & $\Xi^*(\alpha_s\pm 1\sigma)$ & $<11/6$ \\
+\midrule
+$2.0$ & $127.75\,\mathrm{GeV}$ & $0.4379$ & $\pm 0.1521$ & $[0.340,0.535]$ & $[0.554,0.323]$ & Pass \\
+$2.2$ & $130.40\,\mathrm{GeV}$ & $0.9075$ & $\pm 0.1442$ & $[0.815,1.000]$ & $[1.018,0.799]$ & Pass \\
+$2.4$ & $132.60\,\mathrm{GeV}$ & $1.3068$ & $\pm 0.1378$ & $[1.219,1.395]$ & $[1.412,1.203]$ & Pass \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{(B) Untruncated $68$-scalar $\rho_\nu^*(\Xi)$ vs.\ Type-I seesaw CW ceiling ($5.661{\times}10^{12}\,\mathrm{GeV}$)}} \\
+HMC anchor & $\Xi$ & $\rho_\nu^*(t_\beta{=}2)$ & $\pm 1\sigma_{\mathrm{quad}}$ & $\rho_\nu^*(t_\beta{=}5)$ & $M_{R,3}^{\mathrm{req}}$ ($m_1{=}0$) & Req./CW ($m_1{=}0$/Pl.) \\
+\midrule
+Classical & $0.000$ & $0.8037$ & $\pm 0.0038$ & $0.8214$ & $9.028{\times}10^{13}$ & $15.95{\times}$ / $13.67{\times}$ \\
+$N{=}10$, $4800$ & $0.499$ & $0.7993$ & $\pm 0.0039$ & $0.8185$ & $8.929{\times}10^{13}$ & $15.77{\times}$ / $13.52{\times}$ \\
+$N{=}10$, $600$ & $0.696$ & $0.7973$ & $\pm 0.0040$ & $0.8173$ & $8.886{\times}10^{13}$ & $15.70{\times}$ / $13.45{\times}$ \\
+$N{=}10$, $0$ & $1.030$ & $0.7937$ & $\pm 0.0041$ & $0.8151$ & $8.806{\times}10^{13}$ & $15.56{\times}$ / $13.33{\times}$ \\
+Quartic max & $1.833$ & $0.7829$ & $\pm 0.0045$ & $0.8089$ & $8.567{\times}10^{13}$ & $15.13{\times}$ / $12.97{\times}$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{(C) Four-regime $20$-observable + stability scorecard ($18$ flv.\ + $\eta_B$ + $M_h$; SK $\tau_p$ \& $\min V>0$)}} \\
+Regime & Scalars & $18$ flv. & $\eta_B$/SK & $M_h{=}125.2$ & $\min V{>}0$ & Mechanism / block \\
+\midrule
+1. Radial $n_d{=}1$ & $10$ & No & --- & Yes & No (trunc.) & FD $\Xi^*\in[0.44,1.31]$ \\
+2. Untrunc.\ $68$-sc & $68$ & No & No (CW) & Yes & No ($8.2{\times}10^{14}$) & $\rho_\nu^*\approx 0.80$; No-Go~A \\
+3. $188$-sc $\Rcal_Z{=}1$ & $188$ & Yes$^\dagger$ & Yes$^\dagger$ & No & No & Wit.~A--C; No-Go~B \\
+4. $188$-sc $\Rcal_Z{<}1$ & $188$ & Untest.$^\ddagger$ & Untest.$^\ddagger$ & Yes & FAIL (No-Go~B) & $\Rcal_Z^*{=}0.176$; $0.099,0.128$ \\
+\bottomrule
+\multicolumn{7}{@{}p{14.2cm}@{}}{\scriptsize $^\dagger$Inherited from Paper~IX Witnesses~A--C (diagonal Super-K $\tau_p$ re-checked in Script~4). $^\ddagger$Untested at retuned $(22^\circ,0.78)$/3rd-gen proj.}
+\end{tabular}
+\end{table}
+
+\section*{Reproducibility and ancillary material}
+
+All results in Paper~XIV are reproduced deterministically by four standalone Python~3 scripts in \texttt{anc/} (pure 7-bit ASCII, LF line endings; single-threaded BLAS enforced internally, \texttt{PYTHONHASHSEED=0} set externally; reference environment Python~3.12, NumPy, SciPy, SymPy):
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item Theorems~\ref{thm:multifield} and~\ref{thm:nonflat}:\\
+  \texttt{verify\_double\_trace\_fd\_and\_nonflat\_RZ.py}\\
+  $\to$ \texttt{double\_trace\_fd\_and\_nonflat\_RZ\_results.json};
+  \item Theorems~\ref{thm:rge43}--\ref{thm:nogoB}:\\
+  \texttt{verify\_untruncated\_68\_and\_188\_patisalam\_rge.py}\\
+  $\to$ \texttt{untruncated\_68\_and\_188\_patisalam\_rge\_results.json};
+  \item Section~\ref{sec:hmc} Magic-$N$ HMC suite:\\
+  \texttt{verify\_magicN\_uv2d\_and\_coexistence.py}\\
+  $\to$ \texttt{magicN\_uv2d\_and\_coexistence\_results.json};
+  \item Appendix~\ref{app:pheno} real-data confrontation:\\
+  \texttt{verify\_pheno\_higgs125\_and\_stability\_bounds.py}\\
+  $\to$ \texttt{pheno\_higgs125\_and\_stability\_bounds\_results.json},
+\end{itemize}
+with SHA-256 digests recorded in \texttt{anc/SHA256SUMS.txt}.
+
+\paragraph{Disclosure.}
+Generative AI disclosure. The author used language models from OpenAI (Generative Pre-trained Transformer), Anthropic (Claude) and Google (Gemini) to assist with mathematical derivations, symbolic and numerical verification scripting, literature cross-checking, manuscript preparation, translation and language editing. The ancillary material provides deterministic symbolic checks and numerical or arbitrary-precision evaluations of the reported identities and benchmarks. The author assumes full responsibility for the entire content, accuracy and integrity of the manuscript. Generative AI tools are not listed as authors.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt plus 0.5pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{VIII} \AuthorName, \emph{Unified Fuzzy-Horizon Spectral Geometry, Exact Nonlinear Einstein-Frame Focusing, and Nonlocal Resummed Spectral-Action Gravity Bounds}, companion preprint~VIII (2026), Part~I archive \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{IX} \AuthorName, \emph{Mixed-Order Top-Down Pati--Salam Renormalization, Coleman--Weinberg Stability, Flavor-Matrix Proton Decay, and Thermal Leptogenesis in $\mathbf{10}_{\mathbb{C}}\oplus\overline{\mathbf{126}}_{\mathbb{C}}\oplus\mathbf{120}_H$ $SO(10)$}, companion preprint~IX (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{X} \AuthorName, \emph{Electroweak Vacuum Metastability Bounds, Conformal Reheating Safety, Beyond-$a_4$ Spectral Inflation Obstructions, and Multi-Messenger Cosmology of Fuzzy Pati--Salam Models}, companion preprint~X (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{XI} \AuthorName, \emph{Matter-Coupled Barrett Matrix Geometries: Internal Spectra, Scalar Determinants, and Reflection Positivity}, companion preprint~XI (2026), \href{https://github.com/ruina37520198-a11y/matrix-spectral-action-unification}{GitHub archive}.
+\bibitem{XII} \AuthorName, \emph{Chiral Fermion Pfaffians, Interacting Scalar Backreaction, and Stability Selection in Matter-Coupled Barrett Matrix Geometries}, companion preprint~XII (2026), \href{https://github.com/ruina37520198-a11y/matrix-spectral-action-unification}{GitHub archive}.
+\bibitem{XIII} \AuthorName, \emph{Flat-Spectrum Obstructions, Geometric Higgs Fluctuation-Dissipation, and Osterwalder--Schrader Reconstruction in Matter-Coupled Barrett Matrix Geometries}, companion preprint~XIII (2026), \href{https://github.com/ruina37520198-a11y/matrix-spectral-action-unification}{GitHub archive}.
+\bibitem{AmbjornJurkiewiczLoll2005} J.~Ambj\o rn, J.~Jurkiewicz, and R.~Loll, \emph{Spectral dimension of the universe}, Phys.\ Rev.\ Lett.\ \textbf{95} (2005) 171301, \href{https://arxiv.org/abs/hep-th/0505113}{hep-th/0505113}.
+\bibitem{Barrett2015} J.~W.~Barrett, \emph{Matrix geometries and fuzzy spaces as finite spectral triples}, J.\ Math.\ Phys.\ \textbf{56} (2015) 082301, \href{https://arxiv.org/abs/1502.05383}{arXiv:1502.05383}.
+\bibitem{BarrettGlaser2016} J.~W.~Barrett and L.~Glaser, \emph{Monte Carlo simulations of random non-commutative geometries}, J.\ Phys.\ A \textbf{49} (2016) 245001, \href{https://arxiv.org/abs/1510.01377}{arXiv:1510.01377}.
+\bibitem{Buttazzo2013} D.~Buttazzo, G.~Degrassi, P.~P.~Giardino, G.~F.~Giudice, F.~Sala, A.~Salvio, and A.~Strumia, \emph{Investigating the near-criticality of the Higgs boson}, JHEP \textbf{12} (2013) 089, \href{https://arxiv.org/abs/1307.3536}{arXiv:1307.3536}.
+\bibitem{ChamseddineConnesVanSuijlekom2013} A.~H.~Chamseddine, A.~Connes, and W.~D.~van Suijlekom, \emph{Beyond the spectral standard model: emergence of Pati--Salam unification}, JHEP \textbf{11} (2013) 132, \href{https://arxiv.org/abs/1304.8050}{arXiv:1304.8050}.
+\bibitem{ChamseddineConnesVanSuijlekom2015} A.~H.~Chamseddine, A.~Connes, and W.~D.~van Suijlekom, \emph{Grand unification in the spectral Pati--Salam model}, JHEP \textbf{11} (2015) 011, \href{https://arxiv.org/abs/1507.08161}{arXiv:1507.08161}.
+\bibitem{Gelman2013} A.~Gelman, J.~B.~Carlin, H.~S.~Stern, D.~B.~Dunson, A.~Vehtari, and D.~B.~Rubin, \emph{Bayesian Data Analysis}, 3rd ed., CRC Press, Boca Raton (2013).
+\bibitem{Geyer1992} C.~J.~Geyer, \emph{Practical Markov chain Monte Carlo}, Statist.\ Sci.\ \textbf{7} (1992) 473--483.
+\bibitem{LauscherReuter2005} O.~Lauscher and M.~Reuter, \emph{Fractal spacetime structure in asymptotically safe gravity}, JHEP \textbf{10} (2005) 050, \href{https://arxiv.org/abs/hep-th/0508202}{hep-th/0508202}.
+\bibitem{MachacekVaughn1985} M.~E.~Machacek and M.~T.~Vaughn, \emph{Two-loop renormalization group equations in a general quantum field theory. III. Scalar quartic couplings}, Nucl.\ Phys.\ B \textbf{249} (1985) 70--92.
+\bibitem{NuFIT6} I.~Esteban, M.~C.~Gonzalez-Garcia, M.~Maltoni, I.~Martinez-Soler, J.~P.~Pinheiro, and T.~Schwetz, \emph{NuFit-6.0: updated global analysis of three-flavor neutrino oscillations}, JHEP \textbf{12} (2024) 216, \href{https://arxiv.org/abs/2410.05380}{arXiv:2410.05380}.
+\bibitem{PDG2024} Particle Data Group (S.~Navas et al.), \emph{Review of Particle Physics}, Phys.\ Rev.\ D \textbf{110} (2024) 030001.
+\bibitem{Planck2018} Planck Collaboration (N.~Aghanim et al.), \emph{Planck 2018 results. VI. Cosmological parameters}, Astron.\ Astrophys.\ \textbf{641} (2020) A6, \href{https://arxiv.org/abs/1807.06209}{arXiv:1807.06209}.
+\bibitem{SuperK2020} Super-Kamiokande Collaboration (A.~Takenaka et al.), \emph{Search for proton decay via $p\to e^+\pi^0$ and $p\to \mu^+\pi^0$ with an enlarged fiducial volume in Super-Kamiokande I--IV}, Phys.\ Rev.\ D \textbf{102} (2020) 112011, \href{https://arxiv.org/abs/2010.16098}{arXiv:2010.16098}.
+\bibitem{Vehtari2021} A.~Vehtari, A.~Gelman, D.~Simpson, B.~Carpenter, and P.-C.~B\"urkner, \emph{Rank-normalization, folding, and localization: an improved $\widehat{R}$ for assessing convergence of MCMC}, Bayesian Anal.\ \textbf{16} (2021) 667--718, \href{https://arxiv.org/abs/1903.08008}{arXiv:1903.08008}.
+
+\end{thebibliography}
+\end{document}

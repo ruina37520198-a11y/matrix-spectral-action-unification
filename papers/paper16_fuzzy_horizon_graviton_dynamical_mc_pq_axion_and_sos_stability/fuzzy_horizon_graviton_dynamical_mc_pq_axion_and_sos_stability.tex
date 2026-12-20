@@ -1,0 +1,556 @@
+\pdfoutput=1
+\ifdefined\XeTeXversion\pdfoutput=0\relax\fi
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SM}{\mathrm{SM}}
+\newcommand{\PS}{\mathrm{PS}}
+\newcommand{\Rcal}{\mathcal{R}}
+
+\newcommand{\AuthorName}{ruina37520198-a11y}
+\newcommand{\AuthorAffiliation}{Independent Researcher, Taiwan}
+
+\hypersetup{
+  pdftitle={Fuzzy-Horizon Spin-2 Graviton, Dynamical H15 Breaking, Peccei-Quinn Axion Dichotomy, Three-Generation Leptogenesis, and Equivariant SOS Stability},
+  pdfauthor={ruina37520198-a11y}
+}
+
+\title{\large\bfseries Fuzzy-Horizon Spin-2 Graviton, Dynamical H15 Breaking,\\[3pt]
+Peccei--Quinn Axion Dichotomy,\\[3pt]
+Three-Generation Leptogenesis, and Equivariant SOS Stability}
+
+\author{\normalsize \AuthorName\\[3pt]\small\emph{\AuthorAffiliation}\\[2pt]\small\href{https://orcid.org/0009-0005-2916-6121}{ORCID: 0009-0005-2916-6121}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\textbf{Inputs:} Building on Paper~XV's Weierstrass--Hadamard entire spectral action and two-stage Pati--Salam EFT, we address four frontiers modularly via deterministic Python~3 checks (NumPy/SciPy/SymPy): flat-space spin-$2$ gravity on fuzzy horizons, dynamical $H_{15}$ breaking at $M_C$, equivariant sum-of-squares (SOS) stability on $S^{187}/S^{202}$, and flavor, axion, and $W_R$ leptogenesis. \textbf{Results:} First, the postulated kernel $F_{\mathrm{WH}}(-\Box)=(-\Box)e^{-a\Box}$ fixes nonlocal Weyl and Ricci terms $(+\frac{1}{2},-\frac{1}{6})$ with massless GR exchange, winding $1.000000000000$, $\mathrm{erf}$ core ($3.59\times 10^{27}\times$ below $38.6\,\mu\mathrm{m}$), and $(1+1)\times S^2_N$ scalar flow $d_s: 2\to 3.99974\,(N=200)\to 2$ plus shifted KK kernels ($\ell=0\dots 9$). Second, real $H_{15}(\mathbf{15},\mathbf{1},\mathbf{1})_{\mathbb{R}}$ ($203$ scalars, $55$ quartics) breaks $G_{422}\to G_{3221}$ uniquely along $T^{15}$ and unifies at two loops (D1: $M_I=2.82\times 10^9$, $M_C=7.22\times 10^{15}$, $M_X=1.84\times 10^{16}\,\mathrm{GeV}$, $\tau_p=134.4\times$ Super-K, $\min\lambda_{\mathrm{SM}}=+0.00494$). Third, exposing a minimal-CCvS $\Delta_R^{++}$ saddle (No-Go~C) and adding positive SOS UV terms yields tachyon-free $14\times 14$ $\Delta_R^0$ minima with block-PD rational-Sylvester SOS margins on $S^{202}$ (D1--D3, $7/7$ PDG $\pm 1\sigma$) and exact KKT on $S^{13}/S^{15}$. Fourth, on a PQ-$10_F$ benchmark ($\log_{10}M_I=9.40$), after a $1$-bidoublet DFSZ--CKM no-go, one Weyl $\mathbf{10}_F$ gives a KSVZ-GUT axion ($N_{\mathrm{DW}}=1$, $E/N=8/3$, $f_a=6.50\times 10^9\,\mathrm{GeV}$), $19$-observable flavor ($\max\sigma=1.237$), and $\eta_B=+6.12\times 10^{-10}$. \textbf{Limitations:} Stability (D1--D3) and flavor/axion (PQ-$10_F$) use separate benchmarks (unified in Paper~XVIII); the flat graviton ansatz is superseded by Paper~XX.
+\end{abstract}
+
+\noindent\textbf{Keywords:} nonlocal ghost-free gravity, fuzzy sphere, Pati--Salam unification, real adjoint Higgs, sum-of-squares stability, KSVZ-GUT axion, three-generation Yukawa RGE, quasi-degenerate leptogenesis\\[3pt]
+\noindent\textbf{MSC 2020:} 58B34, 81T17, 83C45, 81V22, 90C22
+
+\section{Introduction and roadmap}\label{sec:intro}
+
+In companion Paper~XV~\cite{XV} we established that imposing finite-$N$ Euclidean convergence and complex-plane pole-freedom among order-$\le 1$ entire functions selects the Weierstrass--Hadamard (WH) spectral action $S[D,\Psi]=\Tr(D^2 e^{\alpha D^2/\Lambda^2})+\frac{1}{2}\langle J\Psi,D\Psi\rangle$ up to $(\alpha,\Lambda)$, and we showed that decoupling the $166$ colored states plus $8$ heavy color-singlet bidoublet states at an intermediate color-breaking scale $M_C\sim 3\times 10^{15}\,\mathrm{GeV}$ cures both single-stage $188$-scalar radiative obstructions (No-Go~A and No-Go~B) uncovered in Paper~XIV~\cite{XIV}. At the same time, Paper~XV delineated four technical frontiers that remained open:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\roman{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Flat-background spin-$2$ gravity and fuzzy-horizon bridge.} Paper~XV proved complex-plane pole-freedom only for the scalar kernel $f_{\mathrm{WH}}(z)=z\,e^{s z}$ and did not construct the covariant linearized spin-$2$ gravitational action or connect it back to the Berezin--Toeplitz fuzzy-horizon regulator $S^2_N$ of Papers~I--VIII~\cite{II,VIII,Madore1992}.
+  \item \emph{Dynamical $SU(4)_C\to SU(3)_c\times U(1)_{B-L}$ breaking.} None of the $188$ matter-coupled scalars $\Phi(\mathbf{1},\mathbf{2},\mathbf{2})\oplus\Sigma(\mathbf{15},\mathbf{2},\mathbf{2})\oplus\Delta_R(\overline{\mathbf{10}},\mathbf{1},\mathbf{3})$~\cite{ChamseddineConnesVanSuijlekom2013} contains a $G_{3221}=SU(3)_c\times SU(2)_L\times SU(2)_R\times U(1)_{B-L}$ singlet; hence $M_C$ was imposed as an external effective-field-theory threshold in Paper~XV rather than generated dynamically.
+  \item \emph{Sum-of-squares quartic stability on $S^{187}$ and $S^{202}$.} While Paper~XV certified exact-rational $15$-face KKT positivity on $S^{13}$ at evaluated scales on $[M_I,M_C]$, positivity of the high-scale $188$-scalar potential on $[M_C,M_X]$ rested on empirical L-BFGS-B sampling, which gives only an upper bound on $\min V_4$.
+  \item \emph{Strong CP axion, full three-generation flavor, and $W_R$-included leptogenesis.} Paper~XV used a third-generation $U(1)_{\mathrm{PQ}}$ truncation without an explicit axion sector, without CKM/PMNS mixing, without showing how $y_\nu$ drops from $SU(4)_C$ symmetry ($y_\nu=y_t$ in $\Phi$) to $M_I$, and without testing thermal leptogenesis against $W_R$-mediated scattering at $M_I\sim 2.5\times 10^9\,\mathrm{GeV}$.
+\end{enumerate}
+
+The present preprint addresses all four technical frontiers modularly in Sections~\ref{sec:grav}--\ref{sec:pq_flavor_lepto} and confronts the framework against PDG~2024~\cite{PDG2024}, Huang \& Zhou~2020~\cite{HuangZhou2020}, NuFIT~6.0~\cite{NuFIT6}, Planck~2018~\cite{Planck2018}, DESI~2024~\cite{DESI2024}, Super-Kamiokande~\cite{SuperK2020}, Hyper-Kamiokande~\cite{HyperK2018}, SN~1987A/ADMX/IAXO/MADMAX~\cite{ADMX,ADMX2025,IAXO,MADMAX}, and Lee et al.~2020~\cite{Lee2020} in Appendix~\ref{app:pheno}. Crucially, we maintain explicit modular separation of benchmarks: Section~\ref{sec:h15_sos} (\texttt{D1}--\texttt{D3} and the $7$-point PDG scan) analyzes the bidoublet-phase-symmetric $U(1)_B$ $203$-scalar quartic potential with rank-$1$ third-generation Yukawas and $\tan\beta=1.12$ (assuming a soft dimension-$2$ $U(1)_B$-breaking bidoublet mass term $m_{12}^2\operatorname{Re}\Tr(\tilde B^\dagger B)$ to select the single mixed light SM doublet $h=\sin\beta\,\phi_1+\cos\beta\,\tilde\phi_2$ without altering dimension-$4$ quartic RGEs, and treating the low-energy physical SM $\lambda_{\SM}(M_I)$ curve with $m_b\ll m_t$ as an externally imposed matching boundary, without $\sigma$ or $\mathbf{10}_F$), whereas Section~\ref{sec:pq_flavor_lepto} solves Theorem~\ref{thm:pq_dichotomy}(c) and Propositions~\ref{prop:flavor_3gen}--\ref{prop:lepto_wr} on \emph{one} internally consistent gauge-Yukawa benchmark, \texttt{PQ-$10_F$} ($\log_{10}M_I=9.40$, $1$-Weyl $\mathbf{10}_F$ active above $M_I$, $\tan\beta=3.5$, where $B_{\mathrm{light}}$ is neutral under KSVZ $U(1)_{\mathrm{PQ}}$ and simultaneous $(Y,\tilde Y)$ break only $U(1)_B$). Combining the $55$-coupling block-PD SOS engine and full $14\times 14$ vacuum stability analysis with $U(1)_B$-breaking quartics (such as $\operatorname{Re}[(\det B)^2]$ generated radiatively when $\tilde Y\neq 0$) and $(\sigma,\mathbf{10}_F)$ (including vacuum charge preservation and orthogonal-bidoublet positivity on \texttt{PQ-$10_F$} at $\tan\beta=3.5$, $\sigma_{\max}f_R(M_I)=1.088$) is tracked explicitly as an open frontier alongside continuum spin-$2$ emergence, all-loop unitarity~\cite{Anselmi2017}, an exact symbolic Gram-to-invariant map and validated continuous-interval ODE enclosures, and a dynamical origin for the scale hierarchy and $\delta_{\mathrm{res}}$ (Items~8--10 of Appendix~\ref{app:pheno}). Four deterministic Python~3 scripts (NumPy/SciPy/SymPy) in \texttt{anc/} verify every reported calculation (Script~1 standalone; Scripts~3 and~4 import exact RGE/SOS helpers from Script~2 and cross-verify prerequisite JSON outputs).
+
+\section{Covariant BGKM--WH spin-2 graviton and fuzzy-horizon bridge}\label{sec:grav}
+
+We first extend Paper~XV's scalar WH kernel $F_{\mathrm{WH}}(z) = z\,e^{\alpha z}$ to linearized four-dimensional gravity on flat Minkowski space $\eta_{\mu\nu}=\mathrm{diag}(-1,+1,+1,+1)$ and connect it to the transverse Berezin--Toeplitz fuzzy-horizon product geometry $\mathcal{M}_{1+1}\times S^2_N$ of Papers~I--VIII~\cite{II,VIII,Madore1992}.
+
+\subsection{Flat-background nonlocal quadratic spin-2 action and massless GR exchange}
+
+Consider metric perturbations $g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}$ with overall Einstein--Hilbert sign convention $\mathcal{L}_{\mathrm{EH}}=+\frac{M_{\mathrm{Pl,red}}^2}{2}R$ and the complete orthogonal set of four-dimensional Barnes--Rivers spin-projector operators $\{P^{(2)}, P^{(1)}, P^{(0-s)}, P^{(0-w)}\}$ constructed from $\theta_{\mu\nu}=\eta_{\mu\nu}-k_\mu k_\nu/k^2$ and $\omega_{\mu\nu}=k_\mu k_\nu/k^2$~\cite{Rivers1964,Barnes1965,Stelle1977,BGKM2012,BKM2013,Modesto2012}. Using the Weyl tensor $C_{\mu\nu\rho\sigma}$ and Ricci scalar $R$, define the covariant entire-function nonlocal quadratic gravitational basis with a single UV scale $a=\alpha/\Lambda^2>0$ ($\ell_{\mathrm{WH}}=\sqrt{a}$):
+\begin{equation}\label{eq:bgkm_wh_p16}
+\mathcal{L}_{\mathrm{WH}} \;=\; \frac{M_{\mathrm{Pl,red}}^2}{2}\!\left[R + c_W\,C_{\mu\nu\rho\sigma}\,\frac{e^{-a\Box}-1}{\Box}\,C^{\mu\nu\rho\sigma} + c_R\,R\,\frac{e^{-a\Box}-1}{\Box}\,R\right].
+\end{equation}
+
+\begin{theorem}[Flat-background BGKM--WH spin-2 matching, GR exchange, and nonsingular core]\label{thm:bgkm_wh}
+For the quadratic action~\eqref{eq:bgkm_wh_p16} on flat Minkowski space in mostly-plus signature $(-+++)$:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Exact Barnes--Rivers projection and basis-unique coefficients.} Expanding to $\mathcal{O}(h^2)$ in momentum space ($\Box\to -k^2$) gives $\mathcal{L}_{\mathrm{EH}}^{(2)} = -\frac{1}{4}k^2(P^{(2)}-2P^{(0-s)})$, $(C^2)^{(2)} = \frac{1}{2}k^4 P^{(2)}$, and $(R^2)^{(2)} = 3k^4 P^{(0-s)}$ (exact symbolic residuals $0$ in SymPy; generic-$k$ tensor verification residuals $8.88\times 10^{-16}$ and $4.44\times 10^{-16}$; exact linearized diffeomorphism invariance $k^\mu\mathcal{O}_{\mu\nu\rho\sigma}=0$). Requiring the bare $k^2$ terms to combine into a single overall entire factor $e^{a k^2}$ multiplying the Einstein--Hilbert operator uniquely fixes the coefficients within the displayed $(C\mathcal{F}C, R\mathcal{F}R)$ quadratic basis (modulo total derivatives, $4\mathrm{D}$ Gauss--Bonnet identities, and $\mathcal{O}(R^3)$ completions):
+  \begin{equation}\label{eq:cW_cR}
+  c_W \;=\; +\frac{1}{2}, \qquad c_R \;=\; -\frac{1}{6},
+  \qquad
+  \mathcal{O}_{\mathrm{WH}}(k) \;=\; -\frac{1}{4}k^2\,e^{a k^2}\bigl(P^{(2)}-2P^{(0-s)}\bigr).
+  \end{equation}
+  \item \emph{Massless GR conserved-source exchange and unit complex winding.} Inverting Eq.~\eqref{eq:cW_cR} on the transverse gauge-invariant sector gives the conserved-source propagator $\Pi_{\mathrm{WH}}^{\mathrm{cons}}(k) = (-4/M_{\mathrm{Pl,red}}^2)\,e^{-a k^2}k^{-2}(P^{(2)}-\frac{1}{2}P^{(0-s)})$. Saturating $\Pi_{\mathrm{WH}}^{\mathrm{cons}}(k)$ between conserved stress-energy sources $k^\mu T_{\mu\nu}=0$ reproduces the exact massless GR tensor structure $e^{-a k^2}k^{-2}(T_{\mu\nu}T^{\mu\nu}-\frac{1}{2}T^2)$ (relative numerical verification error $2.99\times 10^{-15}$, without introducing a massive Fierz--Pauli vDVZ mismatch). Evaluating the 4096-point Argument-Principle contour integral $\frac{1}{2\pi i}\oint_{|z|=R}(F'/F)\,\dd z$ for $F_{\mathrm{WH}}(z)=z\,e^{s z}$ at $s=0.5$ gives exact winding $1.000000000000$ at both $R=20$ and $R=50$ (sole simple pole at $k^2=0$, zero real or complex ghost poles), in contrast to the shifted exponential $F_{\exp}(z)=e^{s z}-1$ whose winding at $R=20$ is $3.000000000000$ due to complex Lee--Wick zeros at $z=\pm 4\pi i$.
+  \item \emph{Nonsingular static Newtonian core and characteristic length-scale comparison.} Direct static Fourier inversion of $e^{-a\mathbf{k}^2}/\mathbf{k}^2$ yields the nonsingular error-function potential
+  \begin{equation}\label{eq:erf_p16}
+  V_{\mathrm{WH}}(r) \;=\; -\frac{G_N M}{r}\,\operatorname{erf}\!\left(\frac{r}{2\sqrt{a}}\right),
+  \qquad
+  \lim_{r\to 0}V_{\mathrm{WH}}(r) \;=\; -\frac{G_N M}{\sqrt{\pi a}} \;\approx\; -0.56419\,\frac{G_N M}{\sqrt{a}},
+  \end{equation}
+  matching direct numerical Fourier quadrature across $r/\ell_{\mathrm{WH}}\in[0.02,10]$ to maximum relative error $2.64\times 10^{-16}$. The E\"ot-Wash torsion-balance $95\%$ CL Yukawa bound $\lambda<38.6\,\mu\mathrm{m}$~\cite{Lee2020} corresponds to the characteristic energy scale $\hbar c/\lambda = 5.1121\times 10^{-3}\,\mathrm{eV}$; identifying $\Lambda/\sqrt{\alpha}\sim M_X(\mathrm{D1}) = 1.837\times 10^{16}\,\mathrm{GeV}$ gives a characteristic length-scale ratio of $3.593\times 10^{27}\times$ (explicitly a scale comparison rather than a direct apparatus torque likelihood recast for the $-\operatorname{erfc}(r/2\sqrt{a})$ modification).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $(e^{-a\Box}-1)/\Box$ maps to $F_k=(e^{a k^2}-1)/(-k^2)$ in momentum space, Eq.~\eqref{eq:bgkm_wh_p16} contributes $-c_W\cdot\frac{1}{2}k^2(e^{a k^2}-1)P^{(2)} - c_R\cdot 3k^2(e^{a k^2}-1)P^{(0-s)}$ to the quadratic kinetic operator. Matching the coefficient of $P^{(2)}$ to $-\frac{1}{4}k^2 e^{a k^2}$ forces $-\frac{1}{4}-\frac{1}{2}c_W(e^{a k^2}-1)=-\frac{1}{4}e^{a k^2}$, hence $c_W=+\frac{1}{2}$; matching $P^{(0-s)}$ to $+\frac{1}{2}k^2 e^{a k^2}$ forces $+\frac{1}{2}-3c_R(e^{a k^2}-1)=+\frac{1}{2}e^{a k^2}$, hence $c_R=-\frac{1}{6}$. Completeness ($P^{(2)}+P^{(1)}+P^{(0-s)}+P^{(0-w)}=\one$, trace multiplicities $5,3,1,1$) and orthogonality yield the exact conserved-source contraction. Finally, $\frac{2}{\pi r}\int_0^\infty k^{-1}e^{-a k^2}\sin(kr)\,\dd k = r^{-1}\operatorname{erf}(r/(2\sqrt{a}))$, and every step is verified in Script~1 (\texttt{verify\_fuzzy\_horizon\_wh\_graviton\_and\_uv2d.py}).
+\end{proof}
+
+\subsection{Fuzzy-horizon scalar spectral flow and shifted KK kernel checks}
+
+To link Theorem~\ref{thm:bgkm_wh} to Part~I's causal-diamond Berezin--Toeplitz fuzzy horizon~\mbox{\cite{II,VIII,Madore1992}}, consider the product geometry $\mathcal{M}_{1+1}\times S^2_N$, where $S^2_N$ is the $N\times N$ fuzzy two-sphere of radius $r_0$ carrying the ordinary truncated angular Laplacian $\Delta_{S^2_N}$ with exact eigenvalues $\ell(\ell+1)/r_0^2$ and degeneracies $2\ell+1$ for $\ell=0,1,\dots,N-1$.
+
+\begin{theorem}[Scalar fuzzy-horizon spectral flow, shifted KK WH kernels, and heat-trace convergence]\label{thm:fuzzy_bridge}
+On the product geometry $\mathcal{M}_{1+1}\times S^2_N$:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Scalar $2\mathrm{D}\to 4\mathrm{D}\text{ plateau}\to 2\mathrm{D}$ spectral-dimension flow.} The Hilbert space dimension $\sum_{\ell=0}^{N-1}(2\ell+1)=N^2$ and mean Laplacian eigenvalue $\langle\Delta_{S^2_N}\rangle=(N^2-1)/(2 r_0^2)$ (verified symbolically in SymPy; $r_0=1$ in numerical evaluations below) imply that the ordinary scalar factorized heat trace $P_N(\sigma)=(4\pi\sigma)^{-1}\sum_{\ell=0}^{N-1}(2\ell+1)e^{-\sigma\ell(\ell+1)/r_0^2}$ (independent of $F_{\mathrm{WH}}$) has spectral dimension $d_s(\sigma)=-2\,\dd\ln P_N/\dd\ln\sigma$ obeying the exact UV expansion
+  \begin{equation}\label{eq:ds_uv}
+  d_s(\sigma) \;=\; 2 + \frac{\sigma(N^2-1)}{r_0^2} + \mathcal{O}(\sigma^2)
+  \qquad (\sigma \ll r_0^2/N^2).
+  \end{equation}
+  As $\sigma$ increases into the macroscopic regime $r_0^2/N^2\ll\sigma\ll r_0^2$, $d_s(\sigma)$ develops a four-dimensional intermediate plateau whose numerically optimized 1D peak approaches $4$ monotonically with $N$ ($3.94200$ at $N=10$ to $3.99974$ at $N=200$, spanning $3.512$ decades above $3.8$ by direct root finding; Table~\ref{tab:grav_fuzzy}) before returning smoothly to $2.000$ in the deep IR $\sigma\gg r_0^2$.
+  \item \emph{Shifted scalarized KK kernel pole-freedom and longitudinal area-density heat trace.} Inserting the fuzzy-sphere scalar mass shift $\mu_\ell^2=\ell(\ell+1)/r_0^2$ into the flat WH kernel yields the shifted scalarized Kaluza--Klein factor $F_{\mathrm{WH}}(z+\mu_\ell^2)=(z+\mu_\ell^2)e^{s(z+\mu_\ell^2)}$; direct 4096-point contour integration verifies exact winding $1.000000000000$ (sole physical pole at $z=-\mu_\ell^2$ with unit residue) for all $10$ levels $\ell=0,1,\dots,9$ at $N=10$ (whereas curved-background tensor harmonics and massive KK Fierz--Pauli/St\"uckelberg modes are not constructed here). Furthermore, defining the angular sum $S_N(\beta_r)=\sum_{\ell=0}^{N-1}(2\ell+1)e^{-\beta_r\ell(\ell+1)}$ and the heat trace per unit longitudinal area $I_N^{\mathrm{area}}(\beta_r)=(4\pi\beta_r)^{-1}S_N(\beta_r)$ at $\beta_r=0.01$, finite-$N$ truncation converges exponentially to the converged $N=500$ reference values $S_{500}=100.3340$ and $I_{500}^{\mathrm{area}}=798.4326$ (matching the asymptotic Euler--Maclaurin expansion to relative difference $1.27\times 10^{-8}$), reaching relative difference $\Delta I_N/I_{500}=1.33\times 10^{-11}$ at $N=50$ and $0.0$ (double precision) at both $N=100$ and $N=200$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Verified flat-background BGKM--WH Newtonian potential profile and $(1+1)\times S^2_N$ scalar fuzzy-horizon $2\mathrm{D}\to 4\mathrm{D}\text{ plateau}\to 2\mathrm{D}$ flow plus heat-trace convergence against the $N=500$ reference sum (Script~1, \texttt{fuzzy\_horizon\_wh\_graviton\_results.json}). Plateau widths above $3.8$ are computed via direct root crossings.}
+\label{tab:grav_fuzzy}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+\multicolumn{9}{@{}l}{\emph{(A) Scalar $\mathcal{M}_{1+1}\times S^2_N$ spectral flow ($r_0=1$, 1D-optimized peaks) and trace ($\beta_r=0.01$)}} \\
+$N$ & $\dim S^2_N$ & $\langle\ell(\ell{+}1)\rangle$ & $d_s(10^{-7})$ & $d_s^{\mathrm{peak}}$ & $\sigma_{\mathrm{peak}}$ & Dec.\ $\ge 3.8$ & $d_s(31.6)$ & $\Delta I_N/I_{500}$ \\
+\midrule
+$10$  & $100$    & $49.5$    & $2.00001$ & $3.94200$ & $7.53{\times}10^{-2}$ & $0.890$ & $2.000$ & $3.67{\times}10^{-1}$ \\
+$15$  & $225$    & $112.0$   & $2.00002$ & $3.97143$ & $3.78{\times}10^{-2}$ & $1.254$ & $2.000$ & $1.05{\times}10^{-1}$ \\
+$20$  & $400$    & $199.5$   & $2.00004$ & $3.98284$ & $2.29{\times}10^{-2}$ & $1.507$ & $2.000$ & $1.82{\times}10^{-2}$ \\
+$50$  & $2500$   & $1249.5$  & $2.00025$ & $3.99671$ & $4.50{\times}10^{-3}$ & $2.307$ & $2.000$ & $1.33{\times}10^{-11}$ \\
+$100$ & $10000$  & $4999.5$  & $2.00100$ & $3.99908$ & $1.28{\times}10^{-3}$ & $2.909$ & $2.000$ & $0.0$ \\
+$200$ & $40000$  & $19999.5$ & $2.00400$ & $3.99974$ & $3.57{\times}10^{-4}$ & $3.512$ & $2.000$ & $0.0$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{(B) Static BGKM--WH Newtonian potential $V_{\mathrm{WH}}(r)/(G_N M \ell_{\mathrm{WH}}^{-1}) = -(\ell_{\mathrm{WH}}/r)\operatorname{erf}(r/(2\ell_{\mathrm{WH}}))$}} \\
+$r/\ell_{\mathrm{WH}}$ & $0.02$ & $0.5$ & $1.0$ & $2.0$ & $4.0$ & $10.0$ & \multicolumn{2}{c}{Max quad.\ rel.\ err.} \\
+\midrule
+$V_{\mathrm{WH}}$ & $-0.564171$ & $-0.552653$ & $-0.520500$ & $-0.421350$ & $-0.248831$ & $-0.100000$ & \multicolumn{2}{c}{$2.635{\times}10^{-16}$} \\
+$\operatorname{erfc}$ dev. & $0.98872$ & $0.72367$ & $0.47950$ & $0.15730$ & $4.68{\times}10^{-3}$ & $1.54{\times}10^{-12}$ & \multicolumn{2}{c}{($r\to 0$: $-0.56419$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Explicit non-perturbative scope boundary]
+Theorems~\ref{thm:bgkm_wh} and~\ref{thm:fuzzy_bridge} construct the flat-background quadratic continuum nonlocal curvature action sharing the entire-function kernel of Paper~XV's master action alongside the scalar product-geometry heat-trace bridge on $\mathcal{M}_{1+1}\times S^2_N$ and shifted scalarized KK kernel checks. Deriving Eq.~\eqref{eq:bgkm_wh_p16} and curved-background tensor KK modes directly from a non-perturbative large-$N$ continuum limit of the finite-$N$ Barrett matrix integral---and establishing all-loop Cutkosky/Anselmi unitarity~\cite{Anselmi2017} beyond tree-level pole-freedom---remains an explicit open frontier (Items~8--9 of Appendix~\ref{app:pheno}). In the $a_4$-consistent continuum spectral-action hierarchy developed subsequently in companion Paper~XX~\cite{XX}, the postulated flat-space graviton ansatz~\eqref{eq:bgkm_wh_p16} and its static $\operatorname{erf}$ potential~\eqref{eq:erf_p16} are superseded by a Clifford-graded Tomboulis--Kuz'min completion whose Weyl sign matches the standard decaying-cutoff $a_4$ trace and omits the $R^2$ term.
+\end{remark}
+
+\section{Dynamical H15 breaking, 203-scalar RGE, and SOS stability}\label{sec:h15_sos}
+
+We now address Frontiers~(ii) and~(iii) within the bidoublet-phase-symmetric $U(1)_B$ scalar sector: replacing Paper~XV's imposed EFT threshold $M_C$ by an explicit renormalizable real adjoint Higgs, constructing the $203$-scalar $55$-coupling quartic RGE algebra, and upgrading high-scale stability on $S^{187}$ and $S^{202}$ from empirical L-BFGS-B sampling to equivariant block-PD exact-rational Sylvester-minor sum-of-squares (SOS) decompositions (with numerical physical-quartic positivity margins) at evaluated RG slices.
+
+\subsection{Dynamical real adjoint Higgs H15 and two-loop 203-scalar unification}
+
+Under $G_{422}=SU(4)_C\times SU(2)_L\times SU(2)_R\to G_{3221}=SU(3)_c\times SU(2)_L\times SU(2)_R\times U(1)_{B-L}$ with fundamental branching $\mathbf{4}=\mathbf{3}_{+1/3}\oplus\mathbf{1}_{-1}$, the $188$ matter-coupled real scalars of Papers~XIV--XV~\cite{ChamseddineConnesVanSuijlekom2013,XIV,XV} decompose as
+\begin{align}
+\Phi(\mathbf{1},\mathbf{2},\mathbf{2}) &\;\to\; (\mathbf{1},\mathbf{2},\mathbf{2},0), \nonumber\\
+\Sigma(\mathbf{15},\mathbf{2},\mathbf{2}) &\;\to\; (\mathbf{1},\mathbf{2},\mathbf{2},0)\oplus(\mathbf{8},\mathbf{2},\mathbf{2},0)\oplus(\mathbf{3},\mathbf{2},\mathbf{2},+4/3)\oplus(\overline{\mathbf{3}},\mathbf{2},\mathbf{2},-4/3), \nonumber\\
+\Delta_R(\overline{\mathbf{10}},\mathbf{1},\mathbf{3}) &\;\to\; (\mathbf{1},\mathbf{1},\mathbf{3},+2)\oplus(\overline{\mathbf{3}},\mathbf{1},\mathbf{3},+2/3)\oplus(\overline{\mathbf{6}},\mathbf{1},\mathbf{3},-2/3),
+\end{align}
+where $\Delta_R^0(\mathbf{1},\mathbf{1},\mathbf{3},+2)$ carries $B-L=+2$ so that $L_R^T C f_R \Delta_R^0 L_R$ is strictly gauge-invariant. None of these $188$ scalars contains a $G_{3221}$ singlet $(\mathbf{1},\mathbf{1},\mathbf{1},0)$. The minimal representation preserving $SU(2)_L\times SU(2)_R$ while breaking $SU(4)_C\to SU(3)_c\times U(1)_{B-L}$ is a single real traceless Hermitian adjoint Higgs $H_{15}\in(\mathbf{15},\mathbf{1},\mathbf{1})_{\mathbb{R}}$ ($15$ real degrees of freedom) with canonical Lorentzian $(-+++)$ kinetic term $-\frac{1}{2}\Tr[(\mathcal{D}_\mu H_{15})(\mathcal{D}^\mu H_{15})]$, bringing the $G_{422}$ UV scalar count to $188+15=203$ real scalars.
+
+\begin{theorem}[Dynamical H15 global vacuum, 55-coupling RGE algebra, and two-loop unification]\label{thm:h15_203}
+Augmenting the $G_{422}$ scalar sector with $H_{15}(\mathbf{15},\mathbf{1},\mathbf{1})_{\mathbb{R}}$ yields:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Unique global $G_{3221}$ vacuum modulo $SU(4)_C$ and $203\to 14$ decoupling.} Consider the renormalizable pure-adjoint potential (neglecting scalar portals to $\Phi,\Sigma,\Delta_R$):
+  \begin{equation}\label{eq:V_H15}
+  V(H_{15}) \;=\; -\frac{\mu_H^2}{2}\Tr(H_{15}^2) + \frac{\kappa_3}{3}\Tr(H_{15}^3) + \lambda_{H1}\bigl(\Tr H_{15}^2\bigr)^2 + \lambda_{H2}\Tr(H_{15}^4).
+  \end{equation}
+  Extending Li's orbit-space classification of $SU(4)$ adjoint extrema~\cite{Li1974} to include the cubic $\kappa_3\Tr(H_{15}^3)$ term (whose stationarity equation makes all eigenvalues roots of a single cubic), any stationary point has eigenvalues in one of four strata: $(4)$, $(3,1)$, $(2,2)$, or $(2,1,1)$. For the reference quartics $\lambda_{H1}=0.06$, $\lambda_{H2}=0.04$, and $\kappa_3/v_C=0.50$ ($\mu_H^2/v_C^2=0.0446582$), Vieta's cubic root relations eliminate the $(2,1,1)$ stratum ($u^2_{(2,1,1)}=-17.020<0$), proving that $\langle H_{15}\rangle = v_C\sqrt{2}\,T^{15} = v_C\,\mathrm{diag}(1,1,1,-3)/(2\sqrt{3})$ is the \emph{unique global minimum modulo $SU(4)_C$ conjugation}: $V_{G_{3221}^+}/v_C^4 = -0.0352208 < V_{SU(2)^2\times U(1)}/v_C^4 = -0.0017807 < V_{G_{3221}^-}/v_C^4 = -0.0001425 < V_0 = 0$. The exact analytic $15\times 15$ Hessian matches closed-form masses to $2.22\times 10^{-16}$ and verifies $6$ zero-mass Goldstone modes (eaten by the $X_\mu(\mathbf{3},\mathbf{1},\mathbf{1},+4/3)+\mathrm{c.c.}$ leptoquarks), $1$ positive radial singlet ($m_{\mathrm{rad}}^2/v_C^2=0.377992$), and one color octet of $8$ real components ($m_{\mathrm{oct}}^2/v_C^2=0.524017$, degeneracy spread $0.0$). Crucially, Script~2 repeats the identical Li~(1974) orbit-space proof and analytic $15\times 15$ Hessian check both at the UV input $(0.15,0.10)$ ($u^2_{(2,1,1)}=-2.394<0$, $m_{\mathrm{rad}}^2/v_C^2=1.3780$, $m_{\mathrm{oct}}^2/v_C^2=0.4440$) and directly at the \emph{RG-evolved matched-$M_C$ quartics} of Benchmarks~\texttt{D1}--\texttt{D3}: \texttt{D1} $(0.05288,0.04031)$ ($\mu_H^2/v_C^2=0.01689$, $u^2_{(2,1,1)}=-16.549<0$, $V_{G_{3221}^+}/v_C^4=-0.028280 < V_{SU(2)^2\times U(1)}=-2.83\times 10^{-4}$, $m_{\mathrm{rad}}^2/v_C^2=0.3225$, $m_{\mathrm{oct}}^2/v_C^2=0.5236$), \texttt{D2} $(0.05416,0.04028)$ ($\mu_H^2/v_C^2=0.02195$, $u^2_{(2,1,1)}=-16.613<0$, $m_{\mathrm{rad}}^2/v_C^2=0.3326$, $m_{\mathrm{oct}}^2/v_C^2=0.5236$), and \texttt{D3} $(0.11670,0.09656)$ ($\mu_H^2/v_C^2=0.4035$, $u^2_{(2,1,1)}=-2.555<0$, $V_{G_{3221}^+}/v_C^4=-0.12492 < V_{SU(2)^2\times U(1)}=-0.07223$, $m_{\mathrm{rad}}^2/v_C^2=1.0956$, $m_{\mathrm{oct}}^2/v_C^2=0.4486$). Under the threshold assumption that the $166$ colored states in $(\Sigma,\Delta_R)$ and the $8$-real-component heavy bidoublet $B_{\mathrm{heavy}}$ acquire positive $\mathcal{O}(M_C^2)$ masses (and neglecting tree-level radial-trilinear quartic shifts $-J^2/(2 m_{\mathrm{rad}}^2)$ at $M_C$), decoupling $6+9+166+8=189$ heavy states leaves $14$ light $G_{3221}$ scalars ($B_{\mathrm{light}}(\mathbf{1},\mathbf{2},\mathbf{2},0)\oplus\Delta_R^0(\mathbf{1},\mathbf{1},\mathbf{3},+2)$).
+  \item \emph{$55$-coupling ($43+12$) quartic RGE algebra.} Under $G_{422}\times U(1)_B\times U(1)_{\Delta_R}$ and CP invariance, adding $H_{15}$ expands the Hermitian quartic basis from $43$ (Papers~XIV--XV) to $55=43+12$ linearly independent invariants (adding $2$ pure-$H_{15}$ quartics, $1$ $\Phi$--$H_{15}$ portal, $5$ $\Sigma$--$H_{15}$ invariants, $3$ $\Delta_R$--$H_{15}$ invariants, and $1$ mixed $H_{15}\Phi\Sigma$ bilinear coupling; Gram-rank $55$ verified on the $55$ selected invariants). Numerical verification confirms: random-probe analytic $203\times 203$ Hessians match fourth-order Richardson finite differences to $4.12\times 10^{-11}$; $G_{422}$ gauge invariance holds to $2.30\times 10^{-15}$ (and conjugate $14$-scalar $G_{3221}$ invariance to $6.66\times 10^{-16}$, emitted directly in JSON~2); the one-loop scalar-scalar tensor $S_{55}$ closes via pseudoinverse to $1.03\times 10^{-14}$ with $16\,S_{kij}$ integrality residual $3.31\times 10^{-11}$; the gauge-scalar tensor $G_{55}$ closes to $8.45\times 10^{-15}$; and a single-point $203\times 203$ Coleman--Weinberg trace $\Tr(H^2)$ matches the $55$-coupling beta function to $3.21\times 10^{-16}$.
+  \item \emph{Two-loop pure-gauge unification and No-Go-A-safe boundaries.} Real $H_{15}$ shifts the $SU(4)_C$ beta coefficients on $[M_C,M_X]$ by $\Delta b_4=+2/3$ ($b_4=-7/3\to -5/3$) and $\Delta B_{2,44}=+112/3$ (using the Buttazzo et al.~\cite{Buttazzo2013} Eq.~(55) NNLO SM matching formulae and Machacek--Vaughn~\cite{MachacekVaughn1984} two-loop pure-gauge RGEs above $M_I$). Pure-gauge two-loop unification holds across $\log_{10}(M_I/\mathrm{GeV})\in[9.15,9.45]$ (outward-rounded intervals $M_C\in[2.41\times 10^{13},7.22\times 10^{15}]\,\mathrm{GeV}$, $M_X\in[1.83\times 10^{16},8.59\times 10^{16}]\,\mathrm{GeV}$). Solving the exact pure-gauge No-Go~A threshold crossings gives rounded cuts $\log_{10}(M_I/\mathrm{GeV}) > 9.365$ ($9.364826$) for Paper~XIV's pure-$60$-scalar floor $M_C > 7.90\times 10^{14}\,\mathrm{GeV}$ and $> 9.367$ ($9.366668$) for the coupled-$68$-scalar floor $M_C > 8.22\times 10^{14}\,\mathrm{GeV}$; on the sampled safe subwindow $\log_{10}(M_I/\mathrm{GeV})\in[9.40,9.45]$, we obtain outward-rounded $M_C\in[1.77\times 10^{15},7.22\times 10^{15}]\,\mathrm{GeV}$, $M_X\in[1.83\times 10^{16},2.64\times 10^{16}]\,\mathrm{GeV}$, $\min\lambda_{\SM}\in[+0.00494,+0.00522]$, and calibrated dimension-$6$ scaling proton lifetime $\tau(p\to e^+\pi^0)\in[134.3,530.3]\times$ Super-K (normalized via Paper~X/XIV $M_X^4/g_X^4$ scaling without mediator/flavor threshold uncertainties).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Schur--Wedderburn equivariant block-PD SOS and rational verification}
+
+In multi-hundred-scalar potentials, numerical minimization on $S^{187}$ or $S^{202}$ provides only an \emph{upper} bound $\min_{S^{n-1}} V_4 \le V_{\mathrm{sampled}}$. To construct symmetry-adapted sum-of-squares (SOS) positivity margins $\gamma_{\mathrm{SOS}} > 0$ at evaluated RG slices, we exploit the $G_{422}\times U(1)_B\times U(1)_{\Delta_R}$ symmetry of $V_4$ via Schur--Wedderburn block-diagonal decomposition~\cite{GatermannParrilo2004}.
+
+Specifically, let $V_4(\phi) - \gamma\|\phi\|^4$ be decomposed over quadratic monomial vectors $\mathbf{m}_b(\phi)$ transforming in covariant symmetry-adapted channels $b=1,\dots,B$ of $G_{422}\times U(1)_B\times U(1)_{\Delta_R}$ (primarily irreducible representations, some overlapping such as \texttt{PhiDel\_0} and \texttt{PhiDel\_R} while forming a valid positive-semidefinite SOS ansatz, alongside the reducible covariant channels \texttt{mix\_HS\_0}, \texttt{mix\_HD\_0}, and \texttt{H\_sym\_pp} on $S^{202}$, and including identically zero holomorphic cross-channels \texttt{holo\_SA}/\texttt{holo\_AS} in the allocated channel count):
+\begin{equation}\label{eq:sos_decomp}
+V_4(\phi) - \gamma\|\phi\|^4 \;=\; \sum_{b=1}^{B} \Tr\!\Bigl(\mathbf{m}_b(\phi)^\dagger\,Q^{(b)}\,\mathbf{m}_b(\phi)\Bigr) + R_\epsilon(\phi),
+\end{equation}
+where each Gram matrix $Q^{(b)}$ is real symmetric (sizes $1\times 1$ up to $5\times 5$), spanning $s$-channel holomorphic bilinears, irrep-orthogonal traceless $t$-channel Hermitian bilinears, and $H_{15}$ channels ($H_{15}H_{15}$ and mixed $H_{15}\Phi, H_{15}\Sigma, H_{15}\Delta_R$). On $S^{202}$, projecting the mixed channel $H_{15}\otimes\Sigma\in\mathbf{15}\otimes\mathbf{15}$ orthogonally onto the reducible $224$-dimensional traceless complement $\mathbf{15}\otimes\mathbf{15}=\mathbf{1}\oplus\mathbf{224}$ (with Casimir singlet weight $\frac{1}{15}\|\Tr(H_{15}\Sigma)\|^2$) prevents a fixed-zero $1\times 1$ Gram block at $M_X$. This yields:
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item on $S^{187}$: $B=51$ allocated blocks, $103$ Gram variables, numerical least-squares Gram-map residual $1.16\times 10^{-14}$ (verified on $200$ independent out-of-sample unit-sphere points to $1.28\times 10^{-14}$);
+  \item on $S^{202}$: $B=59$ allocated blocks, $124$ Gram variables (max block dimension $5$), numerical Gram-map residual $4.01\times 10^{-15}$ ($200$-point out-of-sample residual $3.79\times 10^{-15}$).
+\end{itemize}
+
+Once a smoothed L-BFGS-B solver finds floating-point Gram matrices $Q^{(b)}\succ 0$ at an evaluated RG slice $\mu$, Script~2 executes a hybrid rational/numerical verification procedure:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\arabic{enumi})}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item Round every entry of $Q^{(b)}$ to an exact rational $Q^{(b)}_{\mathbb{Q}}$ with maximum denominator $10^8$ (Python \texttt{limit\_denominator}).
+  \item Perform exact-rational Sylvester-minor $LDL^\top$ factorization in arbitrary-precision \texttt{fractions.Fraction} arithmetic on every block $Q^{(b)}_{\mathbb{Q}}$ and assert that every rational pivot $d_{b,i}\in\mathbb{Q}$ is strictly positive ($d_{b,i}>0$), certifying strict positive definiteness $Q^{(b)}_{\mathbb{Q}}\succ 0$ with zero floating-point rounding error.
+  \item Evaluate the floating-point coefficient discrepancy $\Delta c$ against the least-squares Gram-to-invariant linear map and compute the numerical residual estimate $\varepsilon_{\mathrm{poly}}=4(\|\Delta c\|_1+10^{-11})$ (where the basis-invariant ceiling $\sup_{S^{n-1}}|I_k|\le 4$ follows analytically from degree-$4$ trace contractions normalized on the real unit sphere $\|\phi\|=1$ and is cross-checked across $500$ random sphere points), reporting the numerical positivity margin $\gamma_{\mathrm{SOS}} \equiv \gamma - \varepsilon_{\mathrm{poly}} > 0$ (outward-rounded downward in all lower-bound columns below).
+\end{enumerate}
+We emphasize two explicit scope boundaries: (i) exact-rational certification applies strictly to block positive definiteness $Q^{(b)}_{\mathbb{Q}}\succ 0$, the simplicial KKT lower bounds on $S^{13}/S^{15}$, and the fixed-$M_I$-slice $4\times 4$ global-vacuum matrix $\mathbf{Q}_{\mathrm{glob}}\succ 0$ of Theorem~\ref{thm:sos_cert}; because the Gram-to-invariant coordinate map (verified to $\le 1.28\times 10^{-14}$ on $200$ out-of-sample sphere points) and the per-slice polynomial discrepancy $\varepsilon_{\mathrm{poly}}$ remain numerical, $\gamma_{\mathrm{SOS}}$ is a \emph{numerical positivity estimate} for the physical quartic $V_4$ on $S^{187}/S^{202}$ rather than a uniform polynomial certificate; and (ii) stability is evaluated at discrete RG slices rather than via validated continuous-interval ODE enclosures.
+
+\paragraph{Explicit $M_X$ UV boundary condition and normalization conventions.}
+In Script~2, all dynamical-$H_{15}$ benchmarks (\texttt{D1}--\texttt{D3} and the $7$-point PDG scan) initialize the $203$-scalar quartic potential at $M_X$ as
+\begin{equation}\label{eq:p16_uv_bc}
+V_4^{\mathrm{eff}}(M_X) \;=\; \frac{\Rcal_Z}{8 g_X^2}\Tr_{48}\!\bigl[(M_F^{\mathrm{spec}\dagger}M_F^{\mathrm{spec}})^2\bigr] - \frac{\Xi^* g_X^2}{24}\|\phi_{203}\|^4 + V_{H_{15}}(M_X) + \Delta V_{\mathrm{SOS}}(M_X),
+\end{equation}
+with three conventions disclosed explicitly for cross-paper comparison: (i) Eq.~\eqref{eq:p16_uv_bc} uses the one-term $\Rcal_Z$ convention scaling only the single-trace term while leaving $-\frac{\Xi^* g_X^2}{24}\|\phi_{203}\|^4$ unscaled, so Paper~XIII's Euclidean $U(1)_{\mathrm{em}}$ gauge-holonomy ($\theta^4$) quartic Taylor ceiling reads $\Xi^*<\frac{11}{6}\Rcal_Z$ ($1.228$ at $\Rcal_Z=0.67$, $1.833$ at $\Rcal_Z=1.00$, satisfied by every point below with $\max\Xi^*=0.8349$; companion Paper~XVIII~\cite{XVIII} subsequently restores canonical two-term $\Rcal_Z$ factorization, under which Paper~XVI's $\Xi^*$ rescales to $\Xi^*/\Rcal_Z$, and replaces the single-mode $N=4$ toy value $\Rcal_Z=0.67$ by $\mathcal{O}(1)$ equilibrated ensemble averages); (ii) the universal double-trace shift $-\frac{\Xi^* g_X^2}{24}\|\phi_{203}\|^4$ is applied across all $203$ real scalars including the external $H_{15}$ multiplet (beyond minimal $96$-dim CCvS inner fluctuations, matching Paper~XVIII's $205$-scalar convention); and (iii) $V_{\mathrm{cl}}(M_X)$ uses Paper~XIV's $a_4$-sum-rule-normalized single-trace Yukawa directions whereas the evolved benchmark Yukawas (both in \texttt{D1}--\texttt{D3} and in Section~\ref{sec:pq_flavor_lepto}'s three-generation \texttt{PQ-$10_F$} flow, e.g.\ $\sigma_{\max}(Y_1(M_X))=1.2143$ vs.\ $g_X=0.5461$) are treated as unconstrained EFT magnitudes rather than constrained to satisfy Paper~XIV Eq.~(2.2).
+
+\begin{theorem}[No-Go C diagnosis, full 14x14 tachyon-free neutral vacuum, block-PD SOS on S187/S202, and exact KKT on S13]\label{thm:sos_cert}
+At $(B_{\mathrm{light}}=0,\;D_0=\mathrm{diag}(v_R/\sqrt{2},0))$ with canonical quadratic potential $V_2(B,D)=-\mu_D^2\Tr(D^\dagger D)+m_B^2\Tr(B^\dagger B)+m_{12}^2\operatorname{Re}\Tr(\tilde B^\dagger B)$ (where $\operatorname{Re}\Tr(\tilde B^\dagger B)$ is $G_{3221}$-invariant and softly breaks only $U(1)_B$ at dimension~$2$ without altering dimension-$4$ RGEs; matrix identity verified to $2.22\times 10^{-16}$), the $14\times 14$ real scalar Hessian block-diagonalizes cleanly between the $6$-component triplet and $8$-component bidoublet (cross-block $=0$). On the triplet block, the stationary neutral rank-$1$ solution $\mu_D^2=(c_2+c_3)v_R^2$ ($\|p_D\|=v_R$, $\Tr D^\dagger D=v_R^2/2$) has exact eigenvalues $0$ ($3$ eaten Goldstones), $m_{\mathrm{rad}}^2/v_R^2=2(c_2+c_3)$, and $m_{\Delta_R^{\pm\pm}}^2/v_R^2=-c_3$ ($2$ doubly charged modes); neutral $\Delta_R^0$ is the strict global minimum of $V(D)$ ($V_{\mathrm{rank1}}<V_{\mathrm{rank2}}$) if and only if $c_2+c_3>0$ and $c_3<0$. On the bidoublet block, because $c_5\Tr(B^\dagger B D_0^\dagger D_0)$ splits $\mathcal{M}_{11}^2-\mathcal{M}_{22}^2=+\frac{1}{2}c_5 v_R^2$, selecting the light SM doublet $h=\sin\beta\,\phi_1+\cos\beta\,\tilde\phi_2$ as the EW-tuned zero mode ($m_h^2=0$ at $\mathcal{O}(v_R^2)$) uniquely fixes $m_{12}^2/v_R^2=-c_5\sin\beta\cos\beta/(2\cos 2\beta)$ and $m_B^2/v_R^2=c_5\sin^2\beta/(2\cos 2\beta)-c_4/2$, giving $4$ real massless light-Higgs modes and $4$ degenerate orthogonal heavy-doublet modes with exact mass-squared
+\begin{equation}\label{eq:m_perp_exact}
+\frac{m_\perp^2}{v_R^2} \;=\; \frac{c_5(M_I)}{2\cos 2\beta},
+\end{equation}
+so that for $\cos 2\beta\neq 0$, strictly positive $m_\perp^2>0$ holds if and only if $\operatorname{sgn}(c_5(M_I))=\operatorname{sgn}(\cos 2\beta)$ (hence $c_5(M_I)<0$ for $\tan\beta>1$). Moreover, rotating $D^\dagger D\to\mathrm{diag}(d_1^2,d_2^2)$ with $d_1\ge d_2\ge 0$ via $SU(2)_R$ (leaving $V_2+V_4$ invariant) and writing the columns of $B$ as $b_1,b_2\in\mathbb{C}^2$ ($r_k=\|b_k\|_2$, $\Delta=d_1^2+d_2^2-\frac{1}{2}$ in units $v_R=1$), the full $14$-scalar potential decomposes identically as
+\begin{align}\label{eq:global14_decomp}
+V(B,D) - V(0,D_0) \;=\;&\; m_\perp^2(\cos\beta\,r_1 - \sin\beta\,r_2)^2
++ (-m_{12}^2)\bigl(2r_1 r_2 - \operatorname{Re}\Tr(\tilde B^\dagger B)\bigr) \nonumber\\
+&\;+ 2c_1|b_1^\dagger b_2|^2 + (-2c_3)(d_1^2-d_2^2)d_2^2 + (-c_5)r_1^2 d_2^2 + z^\top \mathbf{Q}_{\mathrm{glob}}\,z,
+\end{align}
+where $z=(r_1^2,r_2^2,\Delta,d_2^2)^\top$ and $\mathbf{Q}_{\mathrm{glob}}$ is the real symmetric $4\times 4$ matrix with upper-triangular entries $(c_0+c_1,\,c_0,\,\frac{c_4+c_5}{2},\,0;\;c_0+c_1,\,\frac{c_4}{2},\,\frac{c_5}{2};\;c_2+c_3,\,0;\;-2c_3)$ (identity verified directly against $V_2+V_4$ on $100$ random configurations in $\mathbb{R}^{14}$ to scaled residual $<10^{-13}$). Since $|\operatorname{Re}\Tr(\tilde B^\dagger B)|=2|\operatorname{Re}\det B|\le 2r_1 r_2$ by Hadamard's inequality and $m_{12}^2=-m_\perp^2\sin\beta\cos\beta<0$, whenever $c_1\ge 0$, $c_3<0$, $c_5<0$, $m_\perp^2>0$, and $\mathbf{Q}_{\mathrm{glob}}\succ 0$ (certified in exact-rational \texttt{fractions.Fraction} Sylvester-minor $LDL^\top$ arithmetic), every term in Eq.~\eqref{eq:global14_decomp} is nonnegative and their sum vanishes if and only if $z=0$ ($B=0$, $d_2=0$, $d_1=1/\sqrt{2}$, forcing symmetric rank-$1$ $D=\mathrm{diag}(e^{i\phi}/\sqrt{2},0)$ on the $G_{3221}$ orbit of $D_0$), proving that $(B=0,D=D_0)$ is the \emph{unique strict global minimum of the entire $14$-scalar potential on $\mathbb{R}^{14}$ modulo $G_{3221}$}. Applying the equivariant block-PD SOS verifier across $5$ log-spaced RG slices on $[M_C,M_X]$, exact-rational $15$-face KKT on $S^{13}$ across $30$ slices on $[M_I,M_C]$, and two-loop SM running ($300$ sampled points on $[m_t,M_I]$, treating the physical $m_b\ll m_t$ SM curve as an externally imposed matching boundary) establishes:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Minimal-CCvS $\Delta_R^{\pm\pm}$ and $H_\perp$ tachyonic obstructions (No-Go~C) on unmodified Paper~XV baselines.} On Paper~XV's unmodified $188$-scalar minimal-CCvS benchmark baselines \texttt{G1}, \texttt{G3}, and \texttt{G4} ($f_R(M_I)\approx 1.5$), positive numerical $S^{187}$ block-PD SOS benchmark minima $\gamma_{\mathrm{SOS}}\in[+0.000585,+0.001680]$ (outward-rounded across benchmark minima) and exact-rational $S^{13}$ KKT positivity hold, yet both $c_3(M_I)\in[+1.0616,+1.1672]>0$ (since minimal CCvS initializes $c_3(M_X)=+8\Rcal_Z g_X^2>0$ and large $f_R(M_I)\approx 1.5$ drives $-f_R^4<0$ in $\beta(c_3)$) and $c_5(M_I)>0$ at $\tan\beta\in[1.15,1.30]$ ($\cos 2\beta<0$) remain positive, leaving both $m_{\Delta_R^{\pm\pm}}^2/v_R^2=-c_3\in[-1.1672,-1.0616]<0$ and $m_\perp^2/v_R^2\in[-1.8887,-0.9507]<0$ tachyonic at $\mathcal{O}(v_R^2)$.
+  \item \emph{Positive-semidefinite SOS resolution and exact-rational global $14\mathrm{D}$ dynamical-$H_{15}$ benchmarks \texttt{D1}--\texttt{D3} on $S^{202}$.} Supplementing the minimal single-trace CCvS boundary at $M_X$ with three extra manifestly positive-semidefinite (SOS) $G_{422}$-invariant UV operators belonging to the $55$-coupling linear basis (fit residuals $4.89\times 10^{-15}$, $3.72\times 10^{-15}$, $3.61\times 10^{-15}$; numerical Gram fits place the combined benchmark quartics strictly inside the $59$-channel SOS cone at the evaluated RG slices),
+  \begin{align}\label{eq:sos_uv_nogoC}
+  \Delta V_{\mathrm{SOS}}(M_X) \;=\;&\; \frac{\rho_{\mathrm{det}}}{4}\left\|(\Delta_R\Delta_R)_{\mathbf{1}_R}\right\|^2
+  + \lambda_{BD}^\perp\Bigl(\|\Phi\epsilon\Delta_R\|_F^2 + \|\Sigma\epsilon\Delta_R\|_F^2\Bigr) \nonumber\\
+  &\;+ \lambda_{BB}\bigl(\Tr\Phi^\dagger\Phi + \Tr\Sigma^\dagger\Sigma\bigr)^2,
+  \end{align}
+  where $\frac{1}{4}\|(\Delta_R\Delta_R)_{\mathbf{1}_R}\|^2=\frac{1}{4}\sum_{ijkl}|\epsilon_{ac}\epsilon_{bd}\Delta_{ij}^{ab}\Delta_{kl}^{cd}|^2$ projects via $M_{\mathrm{to}\,14}$ onto $[0,0,+\frac{1}{2},-\frac{1}{2},0,0]$ (leaving $\lambda_s=c_2+c_3$ invariant while lifting $m_{\Delta_R^{\pm\pm}}^2$), $\|\Phi\epsilon\Delta_R\|_F^2+\|\Sigma\epsilon\Delta_R\|_F^2$ projects onto $[0,0,0,0,+1,-1]$ (driving $c_5(M_I)<0$ so $m_\perp^2>0$ at $\tan\beta>1$ while keeping $\lambda_p=c_4+\sin^2\beta\,c_5>0$), and $(\Tr\Phi^\dagger\Phi+\Tr\Sigma^\dagger\Sigma)^2$ projects onto $[+1,0,0,0,0,0]$ (offsetting the portal-induced RG pull on $c_0$ and raising $4c_0+2c_1$ so $\mathbf{Q}_{\mathrm{glob}}\succ 0$; maximum projection error across \texttt{D1}--\texttt{D3} verified in Script~2 to $\le 8.34\times 10^{-14}$), together with the benchmark choice $f_R(M_I)=0.50$ (reducing the competing $-f_R^4$ term against $+36 g_R^2 g_{BL}^2-6 g_R^4>0$ in $\beta(c_3)$, gauge coefficients verified in Script~2 to $2.23\times 10^{-14}$) resolves both tachyons simultaneously. Paper~XVI's dynamical-$H_{15}$ $203$-scalar benchmarks \texttt{D1} ($\Rcal_Z=0.67$, $\log_{10}M_I=9.45$, $\alpha=55^\circ$, $(\rho_{\mathrm{det}},\lambda_{BD}^\perp,\lambda_{BB})=(2.4,0.52,0.035)$), \texttt{D2} ($\Rcal_Z=1.00$, $9.45$, $52^\circ$, $(3.0,0.60,0.040)$), and \texttt{D3} ($\Rcal_Z=0.67$, $9.44$, $53^\circ$, $H_{15}=(0.15,0.10,0.10)$, $(2.2,0.50,0.030)$) at $\tan\beta=1.12$ all pass both the full $14\times 14$ scalar Hessian gate (analytic eigenvalue match $\le 3.34\times 10^{-16}$, zero-mode residual $\le 10^{-13}$, zero $B$--$D$ cross block) and the exact-rational $4\times 4$ Sylvester-minor global-minimum certificate $\mathbf{Q}_{\mathrm{glob}}\succ 0$ of Eq.~\eqref{eq:global14_decomp} (100-point scaled residual $\le 2.77\times 10^{-15}$ normalized by $\max(1,|V-V_0|)$ across \texttt{G1}--\texttt{D3}; minimum rational pivot $\ge 0.02211$; pure-bidoublet excess $V(b I_2,0)-V(0,D_0)\ge +0.02240\,v_R^4$), certifying $(B=0,D=D_0)$ as the unique strict global minimum on all of $\mathbb{R}^{14}$ modulo $G_{3221}$ ($m_{\Delta_R^{\pm\pm}}^2/v_R^2=-c_3(M_I)\in[+0.0926,+0.1740]>0$, $m_\perp^2/v_R^2\in[+0.0604,+0.3156]>0$), while achieving outward-rounded benchmark-minimum intervals $\gamma_{\mathrm{SOS}}\in[+0.002480,\allowbreak+0.003204]$, exact-rational $V_{14}^{\mathrm{KKT}}\in[+0.001431,\allowbreak+0.002932]$, $\min\lambda_{\SM}\in[+0.00494,\allowbreak+0.00500]$, holonomy-bounded $\Xi^*\in[0.1762,0.4664]<\frac{11}{6}\Rcal_Z$ ($1.228$ at $\Rcal_Z=0.67$, $1.833$ at $\Rcal_Z=1.00$), and calibrated $\tau_p\in[134.3,181.9]\times$ Super-K (Table~\ref{tab:sos_benchmarks}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Evaluated-slice ($5$ slices on $[M_C,M_X]$, $30$ exact-rational KKT slices on $[M_I,M_C]$) equivariant block-PD SOS stability estimates and exact full $14\times 14$ scalar Hessian checks on $S^{187}$ (unmodified Paper~XV \texttt{G1}, \texttt{G3}, \texttt{G4}, $M_X=1.60,1.61,1.60\times 10^{16}\,\mathrm{GeV}$, exposing No-Go~C $m_{\Delta_R^{++}}^2<0$ and $m_\perp^2<0$, $\min\lambda_{\SM}\in[+0.00399,+0.00406]$) and $S^{202}$ (Paper~XVI dynamical-$H_{15}$ \texttt{D1}--\texttt{D3} with Eq.~\eqref{eq:sos_uv_nogoC}, $M_X=1.84,1.84,1.99\times 10^{16}\,\mathrm{GeV}$, all $m_{\Delta_R^{++}}^2>0$ and $m_\perp^2>0$, $\min\lambda_{\SM}\in[+0.00494,+0.00500]$; Script~2, \texttt{dynamical\_h15\_203sc\_sos\_results.json}). All Gram blocks pass exact-rational $LDL^\top$ PD; lower-margin columns ($\gamma_{\mathrm{SOS}}$, $V_{14}^{\mathrm{KKT}}$) are outward-rounded downward and upper bounds ($V_{\mathrm{up}}$) upward; per-slice $\varepsilon_{\mathrm{poly}}\le 2.65\times 10^{-8}$ (distinct from the $200$-point held-out Gram-map residual $\le 1.28\times 10^{-14}$).}
+\label{tab:sos_benchmarks}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Benchmark & $\log_{10} M_I$ & $M_C$ [GeV] & $\Xi^*$ & $m_{\Delta_R^{++}}^2/v_R^2$ & $m_\perp^2/v_R^2$ & $\gamma_{\mathrm{SOS}}$ & $V_{\mathrm{up}}$ & $V_{14}^{\mathrm{KKT}}$ & $\tau_p/\mathrm{SK}$ \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Paper~XV unmodified $188$-sc.\ minimal-CCvS on $S^{187}$ ($51$ channels; No-Go~C $m_{\Delta_R^{++}}^2<0$, $m_\perp^2<0$)}} \\
+G1 ($\Rcal_Z{=}0.67$) & $9.62$ & $3.42{\times}10^{15}$ & $0.4425$ & $-1.1672$ & $-0.9568$ & $+0.000585$ & $+0.01507$ & $+0.000847$ & $75.7\times$ \\
+G3 ($\Rcal_Z{=}0.67$) & $9.63$ & $3.08{\times}10^{15}$ & $0.1307$ & $-1.0617$ & $-0.9507$ & $+0.001679$ & $+0.01543$ & $+0.001358$ & $76.6\times$ \\
+G4 ($\Rcal_Z{=}1.00$) & $9.62$ & $3.42{\times}10^{15}$ & $0.2116$ & $-1.1384$ & $-1.8887$ & $+0.000859$ & $+0.01650$ & $+0.001601$ & $75.7\times$ \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Paper~XVI exact-rational global $14\mathrm{D}$ $203$-sc.\ $H_{15}$ on $S^{202}$ ($59$ ch.; $m_{\Delta_R^{++}}^2>0, m_\perp^2>0, \mathbf{Q}_{\mathrm{glob}}\succ 0$)}} \\
+D1 ($\Rcal_Z{=}0.67$) & $9.45$ & $7.22{\times}10^{15}$ & $0.4664$ & $+0.1740$ & $+0.0605$ & $+0.002636$ & $+0.02303$ & $+0.002931$ & $134.4\times$ \\
+D2 ($\Rcal_Z{=}1.00$) & $9.45$ & $7.22{\times}10^{15}$ & $0.3499$ & $+0.0926$ & $+0.1198$ & $+0.003203$ & $+0.02600$ & $+0.001431$ & $134.4\times$ \\
+D3 ($\Rcal_Z{=}0.67$) & $9.44$ & $5.28{\times}10^{15}$ & $0.1762$ & $+0.1738$ & $+0.3156$ & $+0.002480$ & $+0.02250$ & $+0.001945$ & $181.9\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Physical insight on the dynamical-H15 stability window and No-Go C]
+Because real $H_{15}$ increases $b_4$ from $-7/3$ to $-5/3$, gauge stabilization of colored quartics on $[M_C,M_X]$ is slightly slower than in the $188$-scalar model, concentrating the block-PD SOS dynamical-$H_{15}$ window around $\ln(M_X/M_C)\lesssim 1.7$ ($\log_{10}M_I\approx 9.44$--$9.45$ at central $\alpha_s$). For vacuum stability at $M_I$, the three extra positive-semidefinite SOS UV inputs $(\rho_{\mathrm{det}},\lambda_{BD}^\perp,\lambda_{BB})$ of Eq.~\eqref{eq:sos_uv_nogoC} play complementary roles: $\rho_{\mathrm{det}}$ lifts $m_{\Delta_R^{\pm\pm}}^2=-c_3 v_R^2>0$, $\lambda_{BD}^\perp$ drives $c_5(M_I)<0$ so $m_\perp^2=c_5/(2\cos 2\beta)\,v_R^2>0$ at $\tan\beta=1.12>1$, and $\lambda_{BB}$ offsets the portal RG pull on $c_0$ while ensuring $\mathbf{Q}_{\mathrm{glob}}\succ 0$ so no competing pure-bidoublet or mixed minimum drops below $V(0,D_0)$; choosing $f_R(M_I)=0.50$ is a sufficient benchmark choice (rather than a proven upper bound) that keeps the competing $-f_R^4$ term in $\beta(c_3)$ subdominant to the positive gauge contribution $+36 g_R^2 g_{BL}^2-6 g_R^4$. As verified in Appendix~\ref{app:pheno}, anchoring $(\lambda_{H1},\lambda_{H2},\lambda_{HP})=(0.15,0.10,0.10)$ with $(\rho_{\mathrm{det}},\lambda_{BD}^\perp,\lambda_{BB})=(2.4,0.52,0.035)$ at $\tan\beta=1.12$ passes all $7/7$ one-at-a-time retuned PDG~2024 $\pm 1\sigma$ variations with exact-rational $\mathbf{Q}_{\mathrm{glob}}\succ 0$, strictly positive $m_{\Delta_R^{++}}^2/v_R^2>0$, $m_\perp^2/v_R^2>0$, and positive $S^{202}$ SOS margins. Conceptually, No-Go~C establishes that the demonstrated unmodified minimal single-trace CCvS $\Tr(D_F^4)$ boundary is insufficient for a tachyon-free neutral $\Delta_R^0$ vacuum, so $H_{15}$ (with its explicit cubic $\kappa_3$) and the three positive-semidefinite operators of Eq.~\eqref{eq:sos_uv_nogoC} constitute explicit EFT/multi-trace UV completions beyond single-trace $\Tr(D_F^4)$; likewise, $\Xi^*$ is treated here as a single fitted UV matching parameter tuned to $M_h$ pending direct large-$N$ entire-function WH-HMC measurement of the non-polynomial cumulants (as a conditional $M_h$ test given the remaining UV benchmark inputs).
+\end{remark}
+
+\section{Peccei--Quinn axion dichotomy, 3-generation flavor, and WR leptogenesis}\label{sec:pq_flavor_lepto}
+
+We now address Frontier~(iv) in full three-generation detail. As noted in Section~\ref{sec:intro}, Theorem~\ref{thm:pq_dichotomy}(c) and Propositions~\ref{prop:flavor_3gen}--\ref{prop:lepto_wr} are solved on \emph{one} internally consistent gauge-Yukawa benchmark, \texttt{PQ-$10_F$} ($\log_{10}M_I=9.40$, $1$-Weyl $\mathbf{10}_F$ active above $M_I$, $\tan\beta=3.5$, where $B_{\mathrm{light}}$ is KSVZ-$U(1)_{\mathrm{PQ}}$-neutral and $(Y,\tilde Y)$ break only $U(1)_B$), cleanly separated from Section~\ref{sec:h15_sos}'s $U(1)_B$-symmetric $203$-scalar stability sector. In particular, the full $U(1)_B$-breaking $+\sigma+\mathbf{10}_F$ scalar potential on \texttt{PQ-$10_F$}---including both multi-field SOS quartic stability and full vacuum charge preservation / orthogonal-bidoublet positivity at $\tan\beta=3.5$ and $\sigma_{\max}f_R(M_I)=1.088$---is not computed here and is tracked explicitly as an open extension in Item~9 of Table~\ref{tab:scorecard10} (Theorem~\ref{thm:pq_dichotomy}(d)'s $S^{15}$ KKT check explicitly augments Benchmark~\texttt{D1}'s $14$-scalar potential at $M_I$, not \texttt{PQ-$10_F$}'s).
+
+\subsection{PQ--CKM structural dichotomy and SO(10) 10F KSVZ-GUT resolution}
+
+Below $M_C$, the $G_{3221}$ quark and lepton Yukawa Lagrangian for a single light bidoublet $B_{\mathrm{light}}(\mathbf{1},\mathbf{2},\mathbf{2},0)$ and its charge-conjugate $\tilde B_{\mathrm{light}}=\tau_2 B_{\mathrm{light}}^*\tau_2$ takes the form
+\begin{equation}\label{eq:yuk_3221}
+-\mathcal{L}_Y^{(3221)} \;=\; \bar Q_L\bigl(Y_q B_{\mathrm{light}} + \tilde Y_q \tilde B_{\mathrm{light}}\bigr)Q_R + \bar L_L\bigl(Y_\ell B_{\mathrm{light}} + \tilde Y_\ell \tilde B_{\mathrm{light}}\bigr)L_R + \frac{1}{2}L_R^T C f_R \Delta_R^0 L_R + \mathrm{h.c.}
+\end{equation}
+
+\begin{theorem}[PQ--CKM--Seesaw dichotomy, 10F KSVZ-GUT completion, and M-I 16-scalar KKT]\label{thm:pq_dichotomy}
+In the two-stage dynamical-$H_{15}$ Pati--Salam framework:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Generation-universal single-bidoublet DFSZ--CKM obstruction.} Under generation-universal PQ charges on $(Q_L, Q_R, B_{\mathrm{light}})$ assuming $Y_q B_{\mathrm{light}}$ is allowed (and symmetrically if only $\tilde Y_q\tilde B_{\mathrm{light}}$ is allowed; flavor-dependent charges can evade this at the cost of flavor-changing axion couplings), assigning any $X(B_{\mathrm{light}})\neq 0$ forces $X(\tilde B_{\mathrm{light}})=-X(B_{\mathrm{light}})\neq X(B_{\mathrm{light}})$ and strictly forbids $\tilde Y_q$ ($\tilde Y_q\equiv 0$). Then $M_u = v_H\sin\beta\,Y_q$ and $M_d = v_H\cos\beta\,Y_q$ satisfy $M_u\propto M_d$, yielding trivial quark mixing $|V_{\mathrm{CKM}}|=\one_3$ (verified constructively in Script~3 on random complex $Y_q$ to $\max||V_{\mathrm{CKM}}|-\one_3|=2.47\times 10^{-16}$). Turning on $\tilde Y_q\neq 0$ breaks this bidoublet symmetry explicitly by $\Delta Q=\pm 2 X(B_{\mathrm{light}})$.
+  \item \emph{Consistent two-bidoublet DFSZ-I unification and scanned 3-generation Type-I seesaw tension.} Keeping both $\Phi(\mathbf{1},\mathbf{2},\mathbf{2},0)$ and $\Sigma_{15}(\mathbf{1},\mathbf{2},\mathbf{2},0)$ light below $M_C$ with unified generation-universal DFSZ-I~\cite{DFSZ} charges $X(Q_L)=X(L_L)=0$, $X(Q_R)=X(L_R)=-\frac{1}{2}$, $X(\Phi)=+\frac{1}{2}$, $X(\Sigma_{15})=-\frac{1}{2}$, $X(\Delta_R)=+1$, and $X(S)=+1$ (for a phase-locking singlet $S$ entering $\mu_S S\,\Tr(\Phi^\dagger\Sigma_{15})$, fixing the fundamental PQ period to $2\pi$) allows solely $-\mathcal{L}_Y=\bar Q_L(Y_1\Phi+S_2\tilde\Sigma_{15})Q_R+\bar L_L(Y_1\Phi-3 S_2\tilde\Sigma_{15})L_R+\mathrm{h.c.}$ (with $C_{15}\propto\mathrm{diag}(1,1,1,-3)$). Summing chiral anomalies explicitly over three generations yields $N_{\mathrm{QCD}}=3/2$, exact $N_{\mathrm{DW}}=3$ (because the $SU(2)_R$ center element $e^{i 2\pi T_{3R}} = -\one_2$ identifies the $\mathbb{Z}_2$ half-period action on $(Q_R,L_R,\Phi,\Sigma_{15})$ while acting trivially on $\Delta_R$ and $S$, leaving $2 N_{\mathrm{QCD}}/X(S)=3$ physically distinct vacua), $E/N=8/3$, and $f_a=v_{\mathrm{PQ}}/3\simeq v_S/3$ in the singlet-dominated limit (after projecting out the $U(1)_Y/U(1)_{B-L}$ gauge Goldstone modes), and the model still unifies at two loops (pure-gauge) with dynamical $H_{15}$ ($\log_{10}M_I=10.05$, $M_I=1.122\times 10^{10}$, $v_R=2.936\times 10^{10}$, $M_C=9.446\times 10^{14}$, $M_X=9.988\times 10^{15}\,\mathrm{GeV}$, calibrated $\tau_p=10.64\times$ Super-K, $\min\lambda_{\SM}=+0.00196$). Let $\langle\Phi\rangle=\mathrm{diag}(v_1,v_2)$, $\langle\tilde\Sigma_{15}\rangle=\mathrm{diag}(w_1,w_2)$, $r_1=v_1/v_2$, $r_2=w_1/w_2$, $A=(3r_1+r_2)/4$, and $B=(r_1-r_2)/4$. Exact tree-level linear elimination gives
+  \begin{align}\label{eq:2bid_id}
+  M_u &= A M_d + B M_e,
+  &
+  M_D &= 3 B M_d + (A-2B) M_e, \nonumber\\
+  B M_D &= (A-2B) M_u - (A+B)(A-3B) M_d.
+  \end{align}
+  Imposing this tree-level $SU(4)_C$ Clebsch identity at $M_I=1.122\times 10^{10}\,\mathrm{GeV}$ as a low-scale texture estimate (neglecting $M_C\to M_I$ quark--lepton RG splitting), in the quark basis $M_u=\mathrm{diag}(m_u,m_c,m_t)$, $M_d=V_{\mathrm{CKM}}\mathrm{diag}(m_d,m_s,m_b)U_R$, both the row norms $r_k^{(d)}=\|e_k^T M_d\|_2$ and von Neumann's trace bound $|\Tr(M_u^\dagger M_d)|\le\sum_i\sigma_i(\hat m_u V_{\mathrm{CKM}}\hat m_d)$ are strictly independent of $U_R\in U(3)$, giving exact quark lower bounds $\|M_u-c M_d\|_F\ge 4.432\,\mathrm{GeV}$ ($4.4328$) and $\|M_u-c M_d\|_2\ge 4.009\,\mathrm{GeV}$ ($4.0095$, outward-rounded downward) for all $c\in\mathbb{C}$ and restricting $\zeta\equiv A/B$ by Frobenius feasibility to the compact domain $|\zeta|\le 27.2$. Scanning this $U_R$-independent relaxed objective across the compact disk $|\zeta|\le 27.2$ with continuous Nelder--Mead refinement (no explicit attaining $M_D$ constructed) yields scanned relaxation values $\|M_D\|_F\approx 2.120\,\mathrm{GeV}$ and $\sigma_{\max}(M_D)\approx 1.961\,\mathrm{GeV}$ (near $\zeta\approx 2.489$). In a generic no-cancellation Type-I seesaw ($m_{\nu 3}\sim\sigma_{\max}(M_D)^2/M_{R3}\le 0.05\,\mathrm{eV}$), this estimate implies $f_{R3}\approx 3.71>\sqrt{4\pi}=3.545$ (indicating strong perturbative tension unless finely tuned complex $M_D$ cancellations, RG splitting, or Type-II/inverse seesaw extensions are invoked).
+  \item \emph{Anomaly-free $SO(10)$ $\mathbf{10}_F$ KSVZ-GUT completion and threshold-matched unification.} Adding one real-representation Weyl fermion multiplet $\mathbf{10}_F=(\mathbf{6},\mathbf{1},\mathbf{1})\oplus(\mathbf{1},\mathbf{2},\mathbf{2})$ (vector-like under $G_{3221}$ and the SM; strictly free of all $G_{422}$, $G_{3221}$, SM, and mixed gravitational-$(B-L)$ anomalies, with global PQ--gravity trace $\Tr X=5$) coupled solely to a PQ complex singlet $\sigma(\mathbf{1},\mathbf{1},\mathbf{1},0)$ via~\cite{KSVZ}
+  \begin{equation}\label{eq:10F_yuk}
+  -\mathcal{L}_{\mathrm{PQ}} \;=\; \frac{1}{2}y_\sigma\,\sigma\,\mathbf{10}_F^T C\,\mathbf{10}_F + \mathrm{h.c.},
+  \qquad
+  X(\mathbf{10}_F)=+\frac{1}{2},\quad X(\sigma)=-1,
+  \end{equation}
+  giving $M_{\mathbf{10}_F}=y_\sigma v_\sigma/\sqrt{2}$ while keeping all SM fermions and $B_{\mathrm{light}}$ strictly KSVZ-$U(1)_{\mathrm{PQ}}$-neutral ($X=0$), gives:
+  \begin{itemize}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item exact domain-wall number $N_{\mathrm{DW}}=1$ (avoiding stable cosmological domain-wall networks if PQ breaks post-inflationarily, whereas pre-inflationary $T_{\mathrm{RH}}<f_a$ has no domain-wall network);
+    \item exact GUT-canonical electromagnetic-to-color anomaly ratio $E/N=8/3$ ($|C_{a\gamma}|=|8/3 - 1.92| = 0.7467$~\cite{GrilliDiCortona2016}, $m_a = 5.691\,\mu\mathrm{eV}\,(10^{12}\,\mathrm{GeV}/f_a)$~\cite{GorghettoVilladoro2019});
+    \item threshold-matched two-loop pure-gauge unification ($\mathbf{10}_F$ shifts all $G_{422}$ one-loop betas uniformly by $\Delta b_i=+2/3$): in the locked benchmark \texttt{PQ-$10_F$} ($\log_{10}M_I=9.40$, $v_\sigma=v_R=6.500\times 10^9\,\mathrm{GeV}$, $y_\sigma=0.5465\implies M_{\mathbf{10}_F}=M_I=2.512\times 10^9\,\mathrm{GeV}$), we obtain $M_C=3.402\times 10^{15}\,\mathrm{GeV}$ ($4.31\times$ No-Go~A), $M_X=2.354\times 10^{16}\,\mathrm{GeV}$, $g_X=0.5461$, calibrated $\tau_p=7.728\times 10^{36}\,\mathrm{yr}$ ($322.0\times$ Super-K), and $\min\lambda_{\SM}=+0.00521$; in the decoupled dark-matter regime ($v_\sigma=9.0\times 10^{11}\,\mathrm{GeV}$, $y_\sigma=1\implies M_{\mathbf{10}_F}=6.364\times 10^{11}\,\mathrm{GeV}$), rematching the $\mathbf{10}_F$ threshold shifts $M_C=2.761\times 10^{15}\,\mathrm{GeV}$, $M_X=2.434\times 10^{16}\,\mathrm{GeV}$, and $\tau_p=375.2\times$ Super-K; and in the high-$M_C$ contrast ($M_{\mathbf{10}_F}=M_C$, $\mathbf{10}_F$ active only above $M_C$), self-consistent rematching yields $M_C=2.165\times 10^{15}\,\mathrm{GeV}$, $M_X=2.530\times 10^{16}\,\mathrm{GeV}$, $g_X=0.5394$, and $\tau_p=451.6\times$ Super-K;
+    \item direct answer to the $f_a$ scale question (Table~\ref{tab:axion_regimes}), adopting PDG~2024 Eq.~(90.22)~\cite{PDG2024,Borsanyi2016} in the quadratic harmonic limit ($F(\theta_i)=1$, where anharmonic $F>1$ lowers the required $f_a$ mildly at $\mathcal{O}(1)$ angles), $\Omega_a h^2\approx 0.12\,(f_a/(9\times 10^{11}\,\mathrm{GeV}))^{1.165}\theta_i^2$: locking $v_\sigma=v_R$ yields $f_a=6.50\times 10^9\,\mathrm{GeV}$ ($16.25\times$ SN~1987A~\cite{PDG2024}), $m_a=0.876\,\mathrm{meV}$, $g_{a\gamma\gamma}=1.33\times 10^{-13}\,\mathrm{GeV}^{-1}$ (below nominal IAXO baseline~\cite{IAXO} and above MADMAX's $40$--$400\,\mu\mathrm{eV}$ design band~\cite{MADMAX}), and subdominant pre-inflationary misalignment $\Omega_a h^2 = 3.84\times 10^{-4}$ ($0.32\%$ of DM at $\theta_i=1$); decoupling $v_\sigma=9.0\times 10^{11}\,\mathrm{GeV}$ accounts for $100\%$ of cold DM at $m_a=6.32\,\mu\mathrm{eV}$ ($1.53\,\mathrm{GHz}$, DFSZ-level coupling at $E/N=8/3$, requiring inflationary Hubble scale $H_I\lesssim 10^7\,\mathrm{GeV}$ to satisfy Planck CMB isocurvature bounds)---a near-term GHz-band cavity haloscope target directly above ADMX~2021 ($3.3$--$4.2\,\mu\mathrm{eV}$ KSVZ; $3.9$--$4.1\,\mu\mathrm{eV}$ DFSZ~\cite{ADMX}) and ADMX~2025 ($4.54$--$5.41\,\mu\mathrm{eV}$ / $1.10$--$1.31\,\mathrm{GHz}$, KSVZ~\cite{ADMX2025}); whereas tying $f_a=M_C=2.165\times 10^{15}\,\mathrm{GeV}$ severely overcloses ($\Omega_a h^2=1043$ at $\theta_i=1$) unless $\theta_i\lesssim 1.07\times 10^{-2}$.
+  \end{itemize}
+  \emph{Cosmological caveats and exact gauge-remnant parity:} the $SU(4)_C$ center element $-I_4=(-1)^{3(B-L)}$ survives every listed VEV (including $\Delta_R^0$ with $B-L=+2$); it is odd on ordinary chiral matter fermions and even on $\mathbf{10}_F$ and every listed scalar. Combined with fermion parity $(-1)^F$, this unbroken gauge-remnant selection rule forbids any local gauge- and Lorentz-invariant operator containing an odd number of $\mathbf{10}_F$ fields built solely from the stated field content at any dimension (hence forbidding decay of the lightest $\mathbf{10}_F$ state into SM fields, whereas even-$\mathbf{10}_F$ transitions such as $SO(10)$-scale $Y_\mu$ exchange remain symmetry-allowed; full $\mathbf{10}_F$ decay would require additional field content or breaking of $(-1)^{3(B-L)}$). We therefore rely on the stable-relic low-$T_{\mathrm{RH}}$ branch, with an explicit cosmological caveat: because $\mathbf{10}_F$ contains color-charged $(\mathbf{6},\mathbf{1},\mathbf{1})$ states, any residual population forms colored R-hadrons / superheavy anomalous isotopes constrained far more stringently than ordinary dark matter, and gluon-fusion freeze-in ($gg\to(\mathbf{6},\mathbf{1},\mathbf{1})+(\overline{\mathbf{6}},\mathbf{1},\mathbf{1})$) during a reheating peak $T_{\max}\gg T_{\mathrm{RH}}$ severely threatens the locked $M_{\mathbf{10}_F}=2.51\times 10^9\,\mathrm{GeV}$ branch ($T_{\mathrm{RH}}\le 5.0\times 10^7\,\mathrm{GeV}\implies M_{\mathbf{10}_F}/T_{\mathrm{RH}}\ge 50.2$, compatible with Proposition~\ref{prop:lepto_wr}(b)'s below-threshold $z_0=1.2$ inverse-decay leptogenesis run) unless $T_{\max}$ is suppressed (no explicit freeze-in yield is computed here). Cosmologically, the decoupled DM branch ($M_{\mathbf{10}_F}=6.36\times 10^{11}\,\mathrm{GeV}$, $M_{\mathbf{10}_F}/T_{\mathrm{RH}}\simeq 636 > 45$ at $T_{\mathrm{RH}}\sim 10^9\,\mathrm{GeV}$, equivalently $T_{\mathrm{RH}} < M_{\mathbf{10}_F}/45=1.41\times 10^{10}\,\mathrm{GeV}$) or an explicit decay portal (such as $SO(10)$-scale $Y_\mu(\mathbf{6},\mathbf{2},\mathbf{2})$ exchange decaying the heavier colored $(\mathbf{6},\mathbf{1},\mathbf{1})$ into the lighter neutral $(\mathbf{1},\mathbf{2},\mathbf{2})+q_L L_R$, or $(-1)^{3(B-L)}$-breaking fields for full $\mathbf{10}_F$ decay) is far safer. Planck-scale PQ-quality operators remain an open UV assumption.
+  \item \emph{Exact-rational $16$-scalar KKT positivity on $S^{15}$ at the $M_I$ slice.} Extending the $14$-scalar $G_{3221}$ potential of the charge-preserving Benchmark~\texttt{D1} at the single matching slice $\mu=M_I$ (serialized to $12$ significant figures in JSON~2) by $\sigma$ ($14+2=16$ real scalars, $31$ non-empty simplicial faces) with matching portals $\lambda_\sigma=0.12$, $\lambda_{B\sigma}=0.05$, $\lambda_{\Delta\sigma}=0.05$ certifies an exact-rational KKT lower bound $\min_{S^{15}}V_{16}^{\mathrm{KKT}}(M_I)\ge +0.0029311 > 0$ (exact float $0.0029311413$), strictly below the $4000$-sample Monte Carlo minimum $+0.0056215$ (extending singlet-portal running over $[M_I,M_C]$ remains future work).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Comparison of the four Peccei--Quinn axion regimes (Theorem~\ref{thm:pq_dichotomy}; Script~3, \texttt{pq\_axion\_3gen\_flavor\_leptogenesis\_results.json}). Here $\Omega_a h^2$ denotes pre-inflationary fixed-angle misalignment at $\theta_i=1$ in the PDG~2024 Eq.~(90.22) quadratic harmonic limit ($F(\theta_i)=1$); decoupled DM ($M_{10_F}=6.36\times 10^{11}\,\mathrm{GeV}$) and high-$M_C$ ($M_{10_F}=M_C=2.165\times 10^{15}\,\mathrm{GeV}$) are self-consistently threshold-rematched; row~4 locks $v_S=v_R$ in the singlet-dominated limit $f_a\simeq v_S/3$.}
+\label{tab:axion_regimes}
+\footnotesize
+\setlength{\tabcolsep}{0.7pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Axion regime & $N_{\mathrm{DW}}$ & $E/N$ & $f_a$ [GeV] & $m_a$ [meV] & $g_{a\gamma\gamma}$ [$\mathrm{GeV}^{-1}$] & $\Omega_a h^2$ & Reach / status \\
+\midrule
+$\mathbf{10}_F$ locked ($v_R$) & $1$ & $8/3$ & $6.50{\times}10^9$ & $0.876$ & $1.33{\times}10^{-13}$ & $3.84{\times}10^{-4}$ & $16.25\times$ SN87A ($<$IAXO) \\
+$\mathbf{10}_F$ decoupled & $1$ & $8/3$ & $9.00{\times}10^{11}$ & $0.00632$ & $9.64{\times}10^{-16}$ & $0.120$ & $100\%$ DM ($1.53\,\mathrm{GHz}$) \\
+$\mathbf{10}_F$ high $M_C$ & $1$ & $8/3$ & $2.16{\times}10^{15}$ & $2.63{\times}10^{-6}$ & $4.01{\times}10^{-19}$ & $1043$ & Overcloses ($\theta_i{=}1$) \\
+$2$-bi DFSZ-I ($v_S{=}v_R$) & $3$ & $8/3$ & $9.79{\times}10^9$ & $0.582$ & $8.86{\times}10^{-14}$ & $6.19{\times}10^{-4}$ & Seesaw ($\sigma_{\max}{\approx}1.96$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Full 3-generation 19-observable flavor and Clebsch--Gordan y-nu/y-t suppression}
+
+Because $B_{\mathrm{light}}$ is strictly neutral under KSVZ $U(1)_{\mathrm{PQ}}$ in \texttt{PQ-$10_F$}, both $Y_{q,\ell}$ and $\tilde Y_{q,\ell}$ in Eq.~\eqref{eq:yuk_3221} are symmetry-allowed (breaking only $U(1)_B$). On the \emph{exact same} \texttt{PQ-$10_F$} gauge trajectory ($M_I=2.512\times 10^9$, $M_C=3.402\times 10^{15}$, $M_X=2.354\times 10^{16}\,\mathrm{GeV}$), we adopt Huang \& Zhou~\cite{HuangZhou2020} Tables~2 and~3 $\overline{\mathrm{MS}}$ fermion masses at $M_Z$ (converted to $M_Z$ Yukawas via their $v_{\mathrm{HZ}}=246\,\mathrm{GeV}$ convention) evolved to $M_I$ via full $3\times 3$ SM Yukawa and CKM renormalization~\cite{PDG2024}---reading the exact two-loop SM gauge couplings $(g_1,g_2,g_3)$ above $m_t$ directly from Script~2's \texttt{run\_sm\_2loop()} (zero gauge discrepancy at $M_I$; one-loop plus leading two-loop QCD $3\times 3$ matrix Yukawas differ in $y_t(M_I)$ by $\sim 2\%$ from Buttazzo's one-generation two-loop top Yukawa)---paired with NuFIT~6.0 IC24 with SK-atm normal ordering~\cite{NuFIT6} ($\theta_{12}=33.68^\circ$, $\theta_{23}=43.3^\circ$, $\theta_{13}=8.56^\circ$, $\delta_{\mathrm{CP}}=212^\circ$, $\Delta m^2_{21}=7.49\times 10^{-5}\,\mathrm{eV}^2$, $\Delta m^2_{31}=2.513\times 10^{-3}\,\mathrm{eV}^2$) plus a chosen lightest mass $m_1=2.0\,\mathrm{meV}$ (neglecting low-energy Weinberg-operator running below $M_I$). Before inversion, \texttt{extract\_ckm\_and\_masses} explicitly canonicalizes all $5$ relative CKM phases ($V_{ud},V_{us},V_{cs},V_{cb},V_{tb}>0$) for cross-platform reproducibility; setting $M_d(M_I)=V_{\mathrm{CKM}}^{\mathrm{canon}}\hat m_d$ specifies the unmeasured right-handed quark alignment as part of the benchmark data (multiplying $V_{\mathrm{CKM}}$ on the right by diagonal phases preserves all fitted low-energy CKM invariants while selecting a physically distinct UV texture that shifts $\sigma_{\max}(Y_1(M_X))$ and CG cancellation by $\mathcal{O}(1\%)$). Exact linear bidoublet inversion at $\tan\beta=3.5$ ($|\cos 2\beta|=0.849057$) and Casas--Ibarra Type-I seesaw reconstruction~\cite{CasasIbarra2001} ($M_D = i\,U_{\mathrm{PMNS}}^*\sqrt{\hat m_\nu}\,R^T\sqrt{\hat M_R}$, $R=R_{12}(\theta_{12})R_{23}(\theta_{23})$ with $\theta_{12}=0.55-0.30i$ and $\theta_{23}=0.20-0.05i$, $R^T R=\one_3$) determine all five $3\times 3$ complex matrices $(Y_q,\tilde Y_q,Y_\ell,\tilde Y_\ell,f_R)$ at $M_I$.
+
+Under canonical $SU(4)_C$ normalization $\Tr(C_A C_B)=\delta_{AB}$ ($C_{15}=\sqrt{2}\,T^{15}=\mathrm{diag}(1,1,1,-3)/(2\sqrt{3})$), matching $B_{\mathrm{light}}=\cos\alpha\,\Phi+\sin\alpha\,\Sigma_{15}$ at $M_C$ obeys the exact linear identities
+\begin{equation}\label{eq:cg_match}
+Y_q(M_C) \;=\; \cos\alpha\,Y_1 + \frac{\sin\alpha}{2\sqrt{3}}\,S_1,
+\qquad
+Y_\ell(M_C) \;=\; \cos\alpha\,Y_1 - \frac{\sqrt{3}}{2}\sin\alpha\,S_1,
+\end{equation}
+and identically for $(\tilde Y_q,\tilde Y_\ell)\leftrightarrow (Y_2,S_2)$. Although the $SU(4)_C$-singlet coupling $Y_1$ enforces $y_\nu^{(\Phi)}=y_t^{(\Phi)}$ identically, $\Sigma_{15}$ enters quarks with $+1/(2\sqrt{3})$ and leptons with $-\sqrt{3}/2$, permitting destructive Clebsch--Gordan cancellation in $Y_\ell(M_C)$ without non-perturbative couplings.
+
+\begin{proposition}[Algebraic 19-observable flavor reconstruction and exact MV matrix RGEs on PQ-10F (numerical benchmark)]\label{prop:flavor_3gen}
+On the unified \texttt{PQ-$10_F$} trajectory ($\log_{10}M_I=9.40$, $\tan\beta=3.5$, $\alpha=71^\circ$, $m_1=2.0\,\mathrm{meV}$, $M_{R1}=6.0\times 10^7$, $M_{R2}=M_{R1}(1+\delta_{\mathrm{res}})$ with $\delta_{\mathrm{res}}=1.1826\times 10^{-4}$, $M_{R3}=5.0\times 10^9\,\mathrm{GeV}$):
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Exact end-to-end algebraic reconstruction of $19$ measured inputs $+$ $m_1$.} Because $(Y_{q,\ell},\tilde Y_{q,\ell})$ provide two free complex $3\times 3$ matrices per sector, linear bidoublet inversion plus Casas--Ibarra seesaw algebraically reconstructs all $19$ measured flavor inputs ($6$ quark masses, $4$ CKM parameters, $3$ charged-lepton masses, $2$ neutrino mass-squared splittings, and $4$ PMNS parameters) plus chosen $m_1=2.0\,\mathrm{meV}$ ($m_\nu=(0.00200,0.00888,0.05017)\,\mathrm{eV}$): rebuilding $M_u, M_d, M_e, M_D$ end-to-end from the inverted $(Y_q,\tilde Y_q,Y_\ell,\tilde Y_\ell)$ gives maximum mass/Jarlskog relative residual $1.719\times 10^{-13}$ ($\le 1.72\times 10^{-13}$) and maximum mixing absolute residual $9.992\times 10^{-16}$ ($\le 1.00\times 10^{-15}$), with $\sum m_\nu = 0.06105\,\mathrm{eV}$ ($<0.12\,\mathrm{eV}$ Planck~2018~\cite{Planck2018}, $<0.072\,\mathrm{eV}$ DESI~2024 $\sum m_\nu\ge 0$ prior~\cite{DESI2024}).
+  \item \emph{Exact Machacek--Vaughn $3\times 3$ matrix RGEs and $400$-point sampled perturbativity.} Before evolving upward, Script~3 verifies our analytic $G_{3221}$ and $G_{422}$ one-loop matrix Yukawa beta functions (including all $B$--$\tilde B$ vertex cross-terms and shared bidoublet wavefunction renormalization) directly against explicit $48$-Weyl / $14$-real-scalar and $48$-Weyl / $188$-real-scalar Machacek--Vaughn Eq.~(3.2) tensor contractions~\cite{MachacekVaughn1984} to $2.24\times 10^{-15}$ ($G_{3221}$) and $8.92\times 10^{-15}$ ($G_{422}$), and checks live agreement with Script~2's imported one-generation $C_{Y,14}$ and $C_{Y,203}$ arrays. Integrating upward across $400$ densely sampled trajectory points ($200$ on $[M_I,M_C]$ + $200$ on $[M_C,M_X]$) keeps every singular value strictly perturbative: sampled $\max\sigma = 1.2366 < \sqrt{4\pi} = 3.5449$ (at $M_X$: $\sigma_{\max}(Y_1)=1.2143$, $Y_2=0.3461$, $S_1=0.4529$, $S_2=0.1326$, $f_R=1.2366$).
+  \item \emph{Clebsch--Gordan cancellation at $M_C$ and physical $y_\nu/y_t$ ratio.} At $M_C$, matching balances $\sigma_{\max}(\cos\alpha\,Y_1)=0.35673$ against $\sigma_{\max}(\frac{\sqrt{3}}{2}\sin\alpha\,S_1)=0.36048$ by a $72.9\times$ Clebsch--Gordan cancellation into $\sigma_{\max}(Y_\ell)=0.004946$, accommodating physical $y_{\nu,\max}/y_t(M_I)=5.263\times 10^{-3}$ ($190.0\times$ below the $SU(4)_C$-singlet $\Phi$ equality $y_\nu^{(\Phi)}=y_t^{(\Phi)}$) with strictly perturbative UV couplings.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Unflavored WR-included Boltzmann leptogenesis benchmarks}
+
+On the same \texttt{PQ-$10_F$} trajectory ($M_{W_R}=M_I=2.512\times 10^9\,\mathrm{GeV}$, $g_R(M_I)=0.54649$), right-handed $\Delta L=1$ gauge scattering $N_i\ell_R\leftrightarrow q_R q'_R$ across $9$ quark channels enters via an unflavored single-$(B-L)$ illustrative Boltzmann rate model with propagator-regulated thermal rate $\Gamma_{W_R}^{\mathrm{eff}}(T)/H(T) = [\Gamma_{W_R}^{\mathrm{contact}}/H]\,(1+9 T^2/M_{W_R}^2)^{-2}$~\cite{FHV2008} (noting that $\tau/\mu$ flavor effects at $T\sim 6\times 10^7\,\mathrm{GeV}$ and gauge-mediated $3$-body decays remain refinements for future work). Solving the coupled $(N_{N_1},N_{N_2},N_{B-L})$ Radau Boltzmann ODEs from $z_0=0.05$ to $z_{\max}=65$ with the exact signed Dirac matrix $Y_\nu(M_I)=M_D(M_I)/v_H$ of Proposition~\ref{prop:flavor_3gen} and the two-state Pilaftsis--Underwood self-energy CP asymmetries~\cite{PU2004}:
+\begin{equation}\label{eq:pu_eps}
+\epsilon_i^{\mathrm{res}} \;=\; -\frac{\operatorname{Im}\!\bigl[(Y_\nu^\dagger Y_\nu)_{12}^2\bigr]}{(Y_\nu^\dagger Y_\nu)_{11}(Y_\nu^\dagger Y_\nu)_{22}}
+\,\frac{M_i(M_2^2-M_1^2)\Gamma_j}{(M_2^2-M_1^2)^2 + M_i^2\Gamma_j^2},
+\qquad (i,j)\in\{(1,2),(2,1)\},
+\end{equation}
+where $\Gamma_j=(Y_\nu^\dagger Y_\nu)_{jj}M_j/(8\pi)$ and $|\epsilon_i^{\mathrm{res}}|\le 1/2$ identically by Cauchy--Schwarz and AM--GM, gives:
+
+\begin{proposition}[Unflavored WR-included Boltzmann leptogenesis benchmarks on PQ-10F (numerical)]\label{prop:lepto_wr}
+At \texttt{PQ-$10_F$} ($M_{W_R}=2.512\times 10^9\,\mathrm{GeV}$, $g_R=0.54649$), confronting coupled unflavored $(N_{N_1},N_{N_2},N_{B-L})$ evolution against Planck~2018 $\eta_B=(6.12\pm 0.04)\times 10^{-10}$~\cite{Planck2018} contrasts two benchmarks:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Hierarchical Davidson--Ibarra upper-envelope transport run disfavored.} In an upper-envelope transport run at $M_{R1}=1.0\times 10^9\,\mathrm{GeV}$ (fixed $K_1=10$, using the unrestricted hierarchical Davidson--Ibarra ceiling~\cite{DavidsonIbarra2002} $|\epsilon_{\mathrm{DI}}^{\max}|=3 M_{R1}(m_3-m_1)/(16\pi v_H^2)=9.484\times 10^{-8}$ and formal initial temperature $T_0=2\times 10^{10}\,\mathrm{GeV}>M_{W_R}$ above the broken-phase domain, rather than a correlated Casas--Ibarra witness), strong washout and the mass bound already yield $\eta_B^{\mathrm{no}\,W_R}=2.918\times 10^{-11}$ ($20.97\times$ below Planck). Propagator-regulated $W_R$ scattering ($\Gamma_{W_R}^{\mathrm{eff}}/H|_{z=1}=5.907\times 10^3$, contact prefactor $3.478\times 10^4$, effective freeze-out $z_{\mathrm{fo}}^{W_R}=32.61$) adds an incremental $1.916\times$ washout penalty, lowering $\eta_B$ to $1.523\times 10^{-11}$ ($40.18\times$ below Planck~2018).
+  \item \emph{Direct signed flavor-matched quasi-degenerate $N_1\approx N_2$ benchmark.} Passing the signed $Y_\nu(M_I)$ of Proposition~\ref{prop:flavor_3gen} directly into Eq.~\eqref{eq:pu_eps} and the transport ODEs (with zero artificial sign flipping) at $M_{R1}=6.0\times 10^7\,\mathrm{GeV}$ ($K_1=5.130$, $K_2=8.767$) exhibits moderate $W_R$ scattering ($\Gamma_{W_R}^{\mathrm{eff}}/H|_{z=1}=7.436$, contact prefactor $7.512$, effective freeze-out $z_{\mathrm{fo}}^{W_R}=1.957$) with a negligible $1.0005\times$ washout penalty. Fitting the single splitting parameter yields $\delta_{\mathrm{res}}=(M_{R2}-M_{R1})/M_{R1}=1.1826\times 10^{-4}$ ($1.586\times 10^5\times$ above $\Gamma_2/M_2=7.458\times 10^{-10}$, placing the solution in the separated quasi-degenerate self-energy enhancement regime $\delta\gg\Gamma/M$ rather than width-scale resonance), generating negative signed CP asymmetries $\epsilon_1=-1.870\times 10^{-6}$ and $\epsilon_2=-1.094\times 10^{-6}$ and reproducing direct signed Planck $\eta_B=+6.1200\times 10^{-10}$. Varying the $W_R$ rate by $0.5\times$ or $2.0\times$ shifts $\eta_B$ by $<0.05\%$ ($+6.1215\times 10^{-10}$ / $+6.1171\times 10^{-10}$), and starting instead at $z_0=1.0$ ($T_0=M_{R1}=6.0\times 10^7\,\mathrm{GeV}$, thermal or zero initial $N_{1,2}$) or below threshold at $z_0=1.2$ ($T_0=5.0\times 10^7\,\mathrm{GeV}$, zero initial $N_{1,2}$, where $M_{\mathbf{10}_F}/T_0=50.2>45$ yet thermal inverse decays still populate $N_{1,2}$) reproduces $\eta_B=+6.1199\times 10^{-10}$ to $+6.1200\times 10^{-10}$ (change $<0.002\%$) due to strong washout.
+\end{enumerate}
+\end{proposition}
+
+\appendix
+\section{Unified real-data confrontation, 7/7 PDG 2024 SOS scan, and UV scorecard}\label{app:pheno}
+
+Script~4 (\texttt{verify\_paper16\_pheno\_and\_complete\_scorecard.py}) dynamically verifies all prerequisite JSON outputs from Scripts~1--3, executes a $7$-point one-at-a-time retuned PDG~2024 $\pm 1\sigma$ sensitivity scan of the $U(1)_B$-symmetric dynamical-$H_{15}$ $203$-scalar block-PD SOS pipeline, and synthesizes the seven-channel empirical confrontation and aligned $10$-row Paper~XIV $\to$ XV $\to$ XVI UV-completeness scorecard.
+
+\subsection{Seven-point one-at-a-time PDG 2024 one-sigma SOS sensitivity scan}
+
+Anchoring the $U(1)_B$-symmetric dynamical-$H_{15}$ $203$-scalar model at $\Rcal_Z=0.67$, $\tan\beta=1.12$, $f_R(M_I)=0.50$, $(\lambda_{H1},\lambda_{H2},\lambda_{HP})=(0.15,0.10,0.10)$, and Eq.~\eqref{eq:sos_uv_nogoC} couplings $(\rho_{\mathrm{det}},\lambda_{BD}^\perp,\lambda_{BB})=(2.4,0.52,0.035)$, we vary $(m_t,\alpha_s(M_Z),M_h)$ one at a time by $\pm 1\sigma$ around PDG~2024 central values ($m_t=172.57\pm 0.29\,\mathrm{GeV}$, $\alpha_s=0.1180\pm 0.0009$, $M_h=125.20\pm 0.11\,\mathrm{GeV}$~\cite{PDG2024}), retuning one discrete dial when needed ($\alpha\to 55^\circ$ at $m_t+1\sigma$; $\log_{10}M_I=9.492$ / $9.405$ at $\alpha_s\mp 1\sigma$). As Table~\ref{tab:pdg7} shows, all $7/7$ one-at-a-time PDG~2024 variations pass both the full $14\times 14$ triplet+bidoublet Hessian check (analytic eigenvalue match $\le 4.45\times 10^{-16}$, verifying $m_{\Delta_R^{++}}^2/v_R^2\in[+0.1418,+0.2064]>0$ and $m_\perp^2/v_R^2\in[+0.0466,+0.2352]>0$) and the exact-rational $4\times 4$ Sylvester-minor global-$14\mathrm{D}$ certificate $\mathbf{Q}_{\mathrm{glob}}\succ 0$ of Eq.~\eqref{eq:global14_decomp} (minimum rational pivot $\ge 0.02694$; pure-bidoublet excess $V(b I_2,0)-V(0,D_0)\ge +0.01160\,v_R^4$), certifying $(B=0,D=D_0)$ as the unique strict global minimum on $\mathbb{R}^{14}$ modulo $G_{3221}$, alongside exact-rational Gram-block PD with positive numerical $S^{202}$ SOS margins ($3$ slices on $[M_C,M_X]$, outward-rounded floor $\gamma_{\mathrm{SOS}}\ge +0.003261$, containing range $[+0.003261,+0.006446]$), exact-rational $S^{13}$ KKT certification ($20$ slices on $[M_I,M_C]$, floor $\min V_{14}^{\mathrm{KKT}}\ge +0.001771$), SM stability ($\min\lambda_{\SM}\ge +0.00294$), holonomy-bounded fitted $\Xi^*\in[0.2526,0.8349]<\frac{11}{6}\Rcal_Z=1.228$ (Paper~XIII's $\theta^4$ gauge-holonomy quartic Taylor ceiling in the one-term $\Rcal_Z$ convention; note the Central row at $\alpha=54^\circ$, $\Xi^*=0.6485$ uses the $H_{15}=(0.15,0.10,0.10)$ anchor rather than \texttt{D1}'s $\alpha=55^\circ$, $\Xi^*=0.4664$), positive portal decompression $\lambda_p(M_I)\in[0.0875,0.1073]$, and calibrated proton lifetime $\tau_p\in[102.0,196.4]\times$ Super-K ($[31.3,60.5]\times$ Hyper-K $1$-tank $10$-yr, outward-rounded, safe beyond both Super-K and $10$-yr Hyper-K~\cite{SuperK2020,HyperK2018}).
+
+\begin{table}[t]
+\centering
+\caption{Seven-point one-at-a-time retuned PDG~2024 $\pm 1\sigma$ exact-rational global-$14\mathrm{D}$ block-PD $S^{202}$ SOS sensitivity scan ($3$ SOS slices on $[M_C,M_X]$, $20$ exact-rational KKT slices on $[M_I,M_C]$; $\Rcal_Z=0.67$, $\tan\beta=1.12$, $f_R(M_I)=0.50$, $H_{15}=(0.15,0.10,0.10)$, $(\rho_{\mathrm{det}},\lambda_{BD}^\perp,\lambda_{BB})=(2.4,0.52,0.035)$; PDG~2024 $\pm 1\sigma$ shifts $m_t=172.57\pm 0.29\,\mathrm{GeV}$, $\alpha_s=0.1180\pm 0.0009$, $M_h=125.20\pm 0.11\,\mathrm{GeV}$; Script~4, \texttt{paper16\_pheno\_scorecard\_results.json}). All Gram blocks pass exact-rational $LDL^\top$ PD, and all $7$ points pass both the full $14\times 14$ Hessian check ($\le 4.45\times 10^{-16}$) and exact-rational $4\times 4$ $\mathbf{Q}_{\mathrm{glob}}\succ 0$ ($\mathrm{piv}\ge 0.02694$, $V(bI_2,0)-V(0,D_0)\ge +0.01160\,v_R^4$); lower-margin columns ($\gamma_{\mathrm{SOS}}$, $V_{14}^{\mathrm{KKT}}$, $\min\lambda_{\SM}$) are outward-rounded downward.}
+\label{tab:pdg7}
+\footnotesize
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+PDG case & $\log_{10}M_I$ & $\alpha$ & $M_C$ [GeV] & $\Xi^*$ & $m_{\Delta_R^{++}}^2/v_R^2$ & $m_\perp^2/v_R^2$ & $\gamma_{\mathrm{SOS}}$ & $V_{14}^{\mathrm{KKT}}$ & $\min\lambda_{\SM}$ & $\tau_p/\mathrm{SK}$ \\
+\midrule
+Central & $9.450$ & $54^\circ$ & $7.22{\times}10^{15}$ & $0.6485$ & $+0.1744$ & $+0.2228$ & $+0.005156$ & $+0.002396$ & $+0.00494$ & $134.4\times$ \\
+$m_t-1\sigma$ & $9.450$ & $54^\circ$ & $6.33{\times}10^{15}$ & $0.2526$ & $+0.2063$ & $+0.2351$ & $+0.005351$ & $+0.002873$ & $+0.00655$ & $155.2\times$ \\
+$m_t+1\sigma$ & $9.450$ & $55^\circ$ & $8.26{\times}10^{15}$ & $0.8349$ & $+0.1418$ & $+0.0466$ & $+0.006269$ & $+0.002442$ & $+0.00331$ & $116.0\times$ \\
+$\alpha_s-1\sigma$ & $9.492$ & $54^\circ$ & $5.99{\times}10^{15}$ & $0.7057$ & $+0.1945$ & $+0.2286$ & $+0.003261$ & $+0.001771$ & $+0.00294$ & $102.0\times$ \\
+$\alpha_s+1\sigma$ & $9.405$ & $54^\circ$ & $7.78{\times}10^{15}$ & $0.4064$ & $+0.1808$ & $+0.2270$ & $+0.006445$ & $+0.003001$ & $+0.00692$ & $196.3\times$ \\
+$M_h-1\sigma$ & $9.450$ & $54^\circ$ & $7.22{\times}10^{15}$ & $0.6731$ & $+0.1744$ & $+0.2230$ & $+0.004999$ & $+0.002292$ & $+0.00458$ & $134.4\times$ \\
+$M_h+1\sigma$ & $9.450$ & $54^\circ$ & $7.22{\times}10^{15}$ & $0.6236$ & $+0.1744$ & $+0.2227$ & $+0.005332$ & $+0.002501$ & $+0.00530$ & $134.4\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Unified experimental confrontation and aligned 10-row UV scorecard}
+
+Tables~\ref{tab:realdata} and~\ref{tab:scorecard10} summarize the seven-channel empirical confrontation (distinguishing predicted/exact quantities from numerical estimates, fitted parameters, and algebraically reconstructed inputs) and the aligned ten-row progression from Paper~XIV through Paper~XV to Paper~XVI, separating the seven addressed technical items from the three open frontiers.
+
+\begin{table}[htbp]
+\centering
+\caption{Unified seven-channel real-data confrontation of Paper~XVI (Script~4, dynamically cross-checked against Scripts~1--3), separating the $U(1)_B$-symmetric $203$-scalar stability sector from the unified PQ-$10_F$ gauge-Yukawa sector.}
+\label{tab:realdata}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{5.1cm} >{\raggedright\arraybackslash}p{2.7cm} @{}}
+\toprule
+Sector & Experimental input / bound & Paper~XVI result & Mode / status \\
+\midrule
+EW / Higgs (PDG~2024; $U(1)_B$ $203$sc) & $M_h=125.20\pm 0.11$, $m_t=172.57\pm 0.29$, $\alpha_s=0.1180\pm 0.0009$ & $7/7$ one-at-a-time PDG $\pm 1\sigma$: fitted $\Xi^*\in[0.2526,0.8349]$, exact-rational $\mathbf{Q}_{\mathrm{glob}}\succ 0$ unique global $14\mathrm{D}$ $\Delta_R^0$ min ($m_{\Delta_R^{++}}^2/v_R^2\in[0.1418,0.2064]$, $m_\perp^2/v_R^2\in[0.0466,0.2352]$), $\gamma_{\mathrm{SOS}}(S^{202})\ge +0.003261$, $\min\lambda_{\SM}\ge +0.00294$ & Fitted $\Xi^*$; global $14\mathrm{D}$ min + SOS/KKT \\
+\addlinespace[2pt]
+Quarks, CKM, leptons (PQ-$10_F$) & $6$ quark, $4$ CKM, $3$ charged-lepton inputs (Huang--Zhou / PDG~2024) & $U(1)_B$-breaking inversion ($\tan\beta=3.5$, canonical CKM): mass err $\le 1.72{\times}10^{-13}$, mix err $\le 1.00{\times}10^{-15}$, $400$-pt $\max\sigma=1.237<3.545$ & Algebraic recon.\ (perturbative) \\
+\addlinespace[2pt]
+Neutrinos (NuFIT~6 / DESI; PQ-$10_F$) & NuFIT~6.0 IC24 NO ($2\,\Delta m^2+4$ PMNS); Planck $<0.12$, DESI $<0.072\,\mathrm{eV}$ & Casas--Ibarra ($m_1=2.0\,\mathrm{meV}$): $\sum m_\nu=0.0611\,\mathrm{eV}$, $72.9\times$ CG at $M_C$, $y_\nu/y_t(M_I)=5.26{\times}10^{-3}$ & Reconstructed (DESI-safe) \\
+\addlinespace[2pt]
+Baryon asymmetry (PQ-$10_F$) & Planck~2018 $\eta_B=(6.12\pm 0.04){\times}10^{-10}$ & Hierarchical upper-env.\ $40.2\times$ low; signed quasi-degen.\ ($\delta=1.18{\times}10^{-4}$) $+6.12{\times}10^{-10}$ ($z_0{=}1.0,1.2$ robust) & Fitted $\delta_{\mathrm{res}}$ (unflavored) \\
+\addlinespace[2pt]
+Strong CP / Axion (PQ-$10_F$) & SN~1987A $f_a\ge 4{\times}10^8\,\mathrm{GeV}$; $\Omega_a h^2\le 0.12$ & $\mathbf{10}_F$ KSVZ-GUT ($N_{\mathrm{DW}}{=}1, E/N{=}8/3$, $-I_4$-stable): locked $f_a=6.50{\times}10^9$ ($0.876\,\mathrm{meV}$, below IAXO); DM $6.32\,\mu\mathrm{eV}$ ($1.53\,\mathrm{GHz}$, $>$ADMX~2025) & Consistent (low-$T_{\mathrm{RH}}$ branch) \\
+\addlinespace[2pt]
+Proton decay $p\to e^+\pi^0$ & Super-K $>2.4{\times}10^{34}\,\mathrm{yr}$; Hyper-K $7.8{\times}10^{34}\,\mathrm{yr}$ & Calibrated scaling: D1 $134.4\times$ SK ($41.3\times$ HK10); $7/7$ PDG outward-rounded $[102.0,196.4]\times$ SK ($[31.3,60.5]\times$ HK10); PQ-$10_F$ $322.0\times$ SK & Safe beyond SK \& $10$-yr HK \\
+\addlinespace[2pt]
+Short-range gravity (E\"ot-Wash) & Lee et al.~2020 Yukawa $\lambda<38.6\,\mu\mathrm{m}$ ($5.112{\times}10^{-3}\,\mathrm{eV}$ scale) & Flat BGKM--WH spin-$2$: GR exchange, winding $1.000000000000$, $\operatorname{erf}$ core, $3.59{\times}10^{27}\times$ length ratio & Flat quad.\ (non-pert.\ open) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Aligned 10-row UV-completeness progression scorecard across Papers~XIV, XV, and XVI (Script~4). Items~1--7 are addressed at the stated mathematical/perturbative level; Items~8--10 remain explicit open frontiers.}
+\label{tab:scorecard10}
+\footnotesize
+\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{2.2cm} @{}}
+\toprule
+UV-completeness item & Paper~XIV & Paper~XV & Paper~XVI & Status \\
+\midrule
+1. Fuzzy horizon \& spin-2 action & Scalar 2D$\to$4D only & Scalar WH kernel only & Flat BGKM--WH $(+\frac{1}{2},-\frac{1}{6})$, GR exchange + $(1{+}1){\times}S^2_N$ scalar $d_s=2{\to}3.99974{\to}2$ + shifted KK $\ell=0\dots 9$ & Closed (quad./scalar) \\
+\addlinespace[1pt]
+2. Ghost-free entire action & $T_6$ ($4$ complex ghosts) & Scalar $f_{\mathrm{WH}}$ + HMC & Extended to flat spin-$2$ BGKM--WH + shifted scalar KK $\ell=0\dots 9$ (all winding $=1.000000000000$) & Closed (quadratic) \\
+\addlinespace[1pt]
+3. Dynamical $M_C$ breaking & Imposed cutoff & Imposed ($188$ sc.\ lack singlet) & Real $H_{15}$ ($203$ sc., $55$ quartics), Li~(1974) matched-$M_C$ global vac.\ ($6+8+1$), $2$-loop cut $9.365$ (safe $[9.40,9.45]$) & Closed (dynamical) \\
+\addlinespace[1pt]
+4. Equivariant SOS, No-Go~C \& global $14\mathrm{D}$ vac. & L-BFGS-B upper bound & KKT $S^{13}$; L-BFGS-B $S^{187}$ (No-Go~C saddle) & Exposes No-Go~C double tachyon on G1/G3/G4 \& resolves it via Eq.~\eqref{eq:sos_uv_nogoC} with exact-rational $4{\times}4$ $\mathbf{Q}_{\mathrm{glob}}\succ 0$ unique global $14\mathrm{D}$ neutral $\Delta_R^0$ min ($m_{\Delta_R^{++}}^2,m_\perp^2>0$ on D1--D3 \& $7/7$ PDG), block-PD SOS ($200$-pt $\le 1.28{\times}10^{-14}$) + exact $S^{13}/S^{15}$ KKT & Global $14\mathrm{D}$ min + SOS/KKT \\
+\addlinespace[1pt]
+5. Strong CP \& PQ axion & Unaddressed & $U(1)_B$ symmetry only & Constructive $1$-bi no-go \& $2$-bi scanned $M_I$ tension; $\mathbf{10}_F$ KSVZ-GUT ($N_{\mathrm{DW}}{=}1, E/N{=}8/3$, $-I_4$-stable low-$T_{\mathrm{RH}}$, DM $6.32\,\mu\mathrm{eV}$) & Closed (KSVZ-GUT) \\
+\addlinespace[1pt]
+6. $3$-gen flavor \& $y_\nu/y_t$ & $1$-gen only & $1$-gen only & PQ-$10_F$ $19$-obs+$m_1$ recon.\ (err $\le 1.72{\times}10^{-13}$), MV matrix RGE ($400$-pt $\max\sigma=1.237$), $72.9\times$ CG & Closed ($3$-gen flavor) \\
+\addlinespace[1pt]
+7. $W_R$ leptogenesis & Untested & Untested ($M_{R3}$ only) & PQ-$10_F$ unflavored model: hierarchical upper-env.\ $40.2\times$ low; signed quasi-degen.\ $N_1{\approx}N_2$ $+6.12{\times}10^{-10}$ ($z_0{=}1.0,1.2$) & Closed (quasi-degen.) \\
+\addlinespace[1pt]
+8. Continuum 4D matrix spin-2 & $N{=}8\dots 15$ HMC & $96$-chain 4D HMC & Non-perturbative emergence of massless spin-$2$ graviton, curved tensor KK modes, \& continuum limit & Open \\
+\addlinespace[1pt]
+9. Unitarity, symbolic SOS \& PQ-$10_F$ vac. & Open & Open & All-loop Cutkosky/Anselmi unitarity, exact symbolic Gram-map \& interval ODEs, \& full non-$U(1)_B$+$\sigma$+$\mathbf{10}_F$ SOS + vacuum charge preservation & Open \\
+\addlinespace[1pt]
+10. Hierarchy, PQ quality, $\delta_{\mathrm{res}}$ & Open & Open & Dynamical origin of $v_{\mathrm{EW}}\ll M_I\ll M_C$, Planck PQ quality (extra fields/breaking if decaying $\mathbf{10}_F$), relic yield, flavored washout, \& $\delta_{\mathrm{res}}=1.18{\times}10^{-4}$ & Open \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section*{Reproducibility and ancillary material}
+
+All symbolic identities, exact-rational block-PD/KKT checks, ODE integrations, and benchmark tables in Paper~XVI are reproduced deterministically by four standalone Python~3 scripts in \texttt{anc/} (pure 7-bit ASCII, LF line endings; single-threaded BLAS enforced internally, run sequentially via \texttt{PYTHONHASHSEED=0 python3 -O -B} with all verification gates active under \texttt{-O} under reference Python~3.12 + NumPy/SciPy/SymPy; Script~1 is standalone, while Scripts~3 and~4 import helpers from Script~2 and cross-verify prerequisite JSONs):
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item Section~\ref{sec:grav} (Theorems~\ref{thm:bgkm_wh}--\ref{thm:fuzzy_bridge}, Table~\ref{tab:grav_fuzzy}):\\
+  \texttt{verify\_fuzzy\_horizon\_wh\_graviton\_and\_uv2d.py}\\
+  $\to$ \texttt{fuzzy\_horizon\_wh\_graviton\_results.json};
+  \item Section~\ref{sec:h15_sos} (Theorems~\ref{thm:h15_203}--\ref{thm:sos_cert}, Table~\ref{tab:sos_benchmarks}):\\
+  \texttt{verify\_dynamical\_h15\_203sc\_rge\_and\_sos\_cert.py}\\
+  $\to$ \texttt{dynamical\_h15\_203sc\_sos\_results.json};
+  \item Section~\ref{sec:pq_flavor_lepto} (Theorem~\ref{thm:pq_dichotomy}, Propositions~\ref{prop:flavor_3gen}--\ref{prop:lepto_wr}, Table~\ref{tab:axion_regimes}):\\
+  \texttt{verify\_pq\_axion\_3gen\_flavor\_and\_leptogenesis.py}\\
+  $\to$ \texttt{pq\_axion\_3gen\_flavor\_leptogenesis\_results.json};
+  \item Appendix~\ref{app:pheno} (Tables~\ref{tab:pdg7}--\ref{tab:scorecard10}):\\
+  \texttt{verify\_paper16\_pheno\_and\_complete\_scorecard.py}\\
+  $\to$ \texttt{paper16\_pheno\_scorecard\_results.json},
+\end{itemize}
+with SHA-256 digests recorded in \texttt{anc/SHA256SUMS.txt}.
+
+\paragraph{Disclosure.}
+Generative AI disclosure. The author used language models from OpenAI (Generative Pre-trained Transformer), Anthropic (Claude) and Google (Gemini) to assist with mathematical derivations, symbolic and numerical verification scripting, literature cross-checking, manuscript preparation, translation and language editing. The ancillary material provides deterministic symbolic checks and numerical or arbitrary-precision evaluations of the reported identities and benchmarks. The author assumes full responsibility for the entire content, accuracy and integrity of the manuscript. Generative AI tools are not listed as authors.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt plus 0.5pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{ADMX} ADMX Collaboration (C.~Bartram et al.), \emph{Search for invisible axion dark matter in the $3.3$--$4.2\,\mu\mathrm{eV}$ mass range}, Phys.\ Rev.\ Lett.\ \textbf{127} (2021) 261803, \href{https://arxiv.org/abs/2110.06096}{arXiv:2110.06096}.
+\bibitem{ADMX2025} ADMX Collaboration (G.~Carosi et al.), \emph{Search for axion dark matter from $1.1$ to $1.3\,\mathrm{GHz}$ with ADMX}, Phys.\ Rev.\ Lett.\ \textbf{135} (2025) 191001, \href{https://doi.org/10.1103/d7mg-6sqq}{doi:10.1103/d7mg-6sqq}, \href{https://arxiv.org/abs/2504.07279}{arXiv:2504.07279}.
+\bibitem{Anselmi2017} D.~Anselmi and M.~Piva, \emph{A new formulation of Lee--Wick quantum field theory}, JHEP \textbf{06} (2017) 066, \href{https://arxiv.org/abs/1703.04584}{arXiv:1703.04584}.
+\bibitem{Barnes1965} K.~J.~Barnes, \emph{Lagrangian theory for the second-rank tensor field}, J.\ Math.\ Phys.\ \textbf{6} (1965) 788--794.
+\bibitem{BGKM2012} T.~Biswas, E.~Gerwick, T.~Koivisto, and A.~Mazumdar, \emph{Towards singularity and ghost free theories of gravity}, Phys.\ Rev.\ Lett.\ \textbf{108} (2012) 031101, \href{https://arxiv.org/abs/1110.5249}{arXiv:1110.5249}.
+\bibitem{BKM2013} T.~Biswas, T.~Koivisto, and A.~Mazumdar, \emph{Nonlocal theories of gravity: the flat space propagator}, in \emph{Barcelona Postgrad Encounters on Fundamental Physics} (2013), \href{https://arxiv.org/abs/1302.0532}{arXiv:1302.0532}.
+\bibitem{Borsanyi2016} S.~Borsanyi et al., \emph{Calculation of the axion mass based on high-temperature lattice quantum chromodynamics}, Nature \textbf{539} (2016) 69--71, \href{https://arxiv.org/abs/1606.07494}{arXiv:1606.07494}.
+\bibitem{Buttazzo2013} D.~Buttazzo, G.~Degrassi, P.~P.~Giardino, G.~F.~Giudice, F.~Sala, A.~Salvio, and A.~Strumia, \emph{Investigating the near-criticality of the Higgs boson}, JHEP \textbf{12} (2013) 089, \href{https://arxiv.org/abs/1307.3536}{arXiv:1307.3536}.
+\bibitem{CasasIbarra2001} J.~A.~Casas and A.~Ibarra, \emph{Oscillating neutrinos and $\mu\to e,\gamma$}, Nucl.\ Phys.\ B \textbf{618} (2001) 171--204, \href{https://arxiv.org/abs/hep-ph/0103065}{hep-ph/0103065}.
+\bibitem{ChamseddineConnesVanSuijlekom2013} A.~H.~Chamseddine, A.~Connes, and W.~D.~van Suijlekom, \emph{Beyond the spectral standard model: emergence of Pati--Salam unification}, JHEP \textbf{11} (2013) 132, \href{https://arxiv.org/abs/1304.8050}{arXiv:1304.8050}.
+\bibitem{DavidsonIbarra2002} S.~Davidson and A.~Ibarra, \emph{A lower bound on the right-handed neutrino mass from leptogenesis}, Phys.\ Lett.\ B \textbf{535} (2002) 25--32, \href{https://arxiv.org/abs/hep-ph/0202239}{hep-ph/0202239}.
+\bibitem{DESI2024} DESI Collaboration (A.~G.~Adame et al.), \emph{DESI 2024 VI: cosmological constraints from the measurements of baryon acoustic oscillations}, JCAP \textbf{02} (2025) 021, \href{https://arxiv.org/abs/2404.03002}{arXiv:2404.03002}.
+\bibitem{DFSZ} M.~Dine, W.~Fischler, and M.~Srednicki, \emph{A simple solution to the strong CP problem with a harmless axion}, Phys.\ Lett.\ B \textbf{104} (1981) 199--202; A.~R.~Zhitnitsky, Sov.\ J.\ Nucl.\ Phys.\ \textbf{31} (1980) 260.
+\bibitem{FHV2008} J.-M.~Fr\`ere, T.~Hambye, and G.~Vertongen, \emph{Is leptogenesis falsifiable at LHC?}, JHEP \textbf{01} (2009) 051, \href{https://arxiv.org/abs/0806.0841}{arXiv:0806.0841}.
+\bibitem{GatermannParrilo2004} K.~Gatermann and P.~A.~Parrilo, \emph{Symmetry groups, semidefinite programs, and sums of squares}, J.\ Pure Appl.\ Algebra \textbf{192} (2004) 95--128, \href{https://arxiv.org/abs/math/0211450}{math/0211450}.
+\bibitem{GorghettoVilladoro2019} M.~Gorghetto and G.~Villadoro, \emph{Topological susceptibility and QCD axion mass: QED and NNLO corrections}, JHEP \textbf{03} (2019) 033, \href{https://arxiv.org/abs/1812.01008}{arXiv:1812.01008}.
+\bibitem{GrilliDiCortona2016} G.~Grilli di Cortona, E.~Hardy, J.~Pardo Vega, and G.~Villadoro, \emph{The QCD axion, precisely}, JHEP \textbf{01} (2016) 034, \href{https://arxiv.org/abs/1511.02867}{arXiv:1511.02867}.
+\bibitem{HuangZhou2020} G.-Y.~Huang and S.~Zhou, \emph{Precise values of running quark and lepton masses in the Standard Model}, Phys.\ Rev.\ D \textbf{103} (2021) 016010, \href{https://arxiv.org/abs/2009.04851}{arXiv:2009.04851}.
+\bibitem{HyperK2018} Hyper-Kamiokande Proto-Collaboration (K.~Abe et al.), \emph{Hyper-Kamiokande design report}, \href{https://arxiv.org/abs/1805.04163}{arXiv:1805.04163} (2018).
+\bibitem{IAXO} IAXO Collaboration (E.~Armengaud et al.), \emph{Physics potential of the International Axion Observatory (IAXO)}, JCAP \textbf{06} (2019) 047, \href{https://arxiv.org/abs/1904.09155}{arXiv:1904.09155}.
+\bibitem{KSVZ} J.~E.~Kim, \emph{Weak-interaction singlet and strong CP invariance}, Phys.\ Rev.\ Lett.\ \textbf{43} (1979) 103--107; M.~A.~Shifman, A.~I.~Vainshtein, and V.~I.~Zakharov, Nucl.\ Phys.\ B \textbf{166} (1980) 493--506.
+\bibitem{Lee2020} J.~G.~Lee, E.~G.~Adelberger, T.~S.~Cook, S.~M.~Fleischer, and B.~R.~Heckel, \emph{New test of the gravitational $1/r^2$ law at separations down to $52\,\mu\mathrm{m}$}, Phys.\ Rev.\ Lett.\ \textbf{124} (2020) 101101, \href{https://arxiv.org/abs/2002.11761}{arXiv:2002.11761}.
+\bibitem{Li1974} L.-F.~Li, \emph{Group theory of the spontaneously broken gauge symmetries}, Phys.\ Rev.\ D \textbf{9} (1974) 1723--1739.
+\bibitem{MachacekVaughn1984} M.~E.~Machacek and M.~T.~Vaughn, \emph{Two-loop renormalization group equations in a general quantum field theory. I--III}, Nucl.\ Phys.\ B \textbf{222} (1983) 83--103; \textbf{236} (1984) 221--232; \textbf{249} (1985) 70--92.
+\bibitem{MADMAX} MADMAX Collaboration (P.~Brun et al.), \emph{A new experimental approach to probe QCD axion dark matter in the mass range above $40\,\mu\mathrm{eV}$}, Eur.\ Phys.\ J.\ C \textbf{79} (2019) 186, \href{https://arxiv.org/abs/1901.07401}{arXiv:1901.07401}.
+\bibitem{Madore1992} J.~Madore, \emph{The fuzzy sphere}, Class.\ Quant.\ Grav.\ \textbf{9} (1992) 69--87.
+\bibitem{Modesto2012} L.~Modesto, \emph{Super-renormalizable quantum gravity}, Phys.\ Rev.\ D \textbf{86} (2012) 044005, \href{https://arxiv.org/abs/1107.2403}{arXiv:1107.2403}.
+\bibitem{NuFIT6} I.~Esteban, M.~C.~Gonzalez-Garcia, M.~Maltoni, I.~Martinez-Soler, J.~P.~Pinheiro, and T.~Schwetz, \emph{NuFit-6.0: updated global analysis of three-flavor neutrino oscillations}, JHEP \textbf{12} (2024) 216, \href{https://arxiv.org/abs/2410.05380}{arXiv:2410.05380}.
+\bibitem{PDG2024} Particle Data Group (S.~Navas et al.), \emph{Review of Particle Physics}, Phys.\ Rev.\ D \textbf{110} (2024) 030001.
+\bibitem{Planck2018} Planck Collaboration (N.~Aghanim et al.), \emph{Planck 2018 results. VI. Cosmological parameters}, Astron.\ Astrophys.\ \textbf{641} (2020) A6, \href{https://arxiv.org/abs/1807.06209}{arXiv:1807.06209}.
+\bibitem{PU2004} A.~Pilaftsis and T.~E.~J.~Underwood, \emph{Resonant leptogenesis}, Nucl.\ Phys.\ B \textbf{692} (2004) 303--345, \href{https://arxiv.org/abs/hep-ph/0309342}{hep-ph/0309342}.
+\bibitem{Rivers1964} R.~J.~Rivers, \emph{Lagrangian theory for neutral massive spin-2 fields}, Nuovo Cim.\ \textbf{34} (1964) 386--403.
+\bibitem{Stelle1977} K.~S.~Stelle, \emph{Renormalization of higher-derivative quantum gravity}, Phys.\ Rev.\ D \textbf{16} (1977) 953--969.
+\bibitem{SuperK2020} Super-Kamiokande Collaboration (A.~Takenaka et al.), \emph{Search for proton decay via $p\to e^+\pi^0$ and $p\to \mu^+\pi^0$ with an enlarged fiducial volume in Super-Kamiokande I--IV}, Phys.\ Rev.\ D \textbf{102} (2020) 112011, \href{https://arxiv.org/abs/2010.16098}{arXiv:2010.16098}.
+\bibitem{II} \AuthorName, \emph{Finite-Dimensional Fuzzy-Horizon Regulators for One-Loop Euclidean Nariai Gravity}, companion preprint~II (2026), Part~I archive \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{VIII} \AuthorName, \emph{Unified Fuzzy-Horizon Spectral Geometry, Exact Nonlinear Einstein-Frame Focusing, and Nonlocal Resummed Spectral-Action Gravity Bounds}, companion preprint~VIII (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{XIV} \AuthorName, \emph{Ultraviolet Dimensional Reduction, Double-Trace Higgs Fluctuation-Dissipation, and Exact 188-Scalar Pati--Salam Renormalization Obstructions in Barrett Matrix Geometries}, companion preprint~XIV (2026), \href{https://github.com/ruina37520198-a11y/matrix-spectral-action-unification}{GitHub archive}.
+\bibitem{XV} \AuthorName, \emph{Ghost-Free Entire Spectral Action, Two-Stage Pati--Salam Stability, and the 4D Matrix-Geometry Phase Diagram}, companion preprint~XV (2026), \href{https://github.com/ruina37520198-a11y/matrix-spectral-action-unification}{GitHub archive}.
+\bibitem{XVIII} \AuthorName, \emph{First-Principles Entire-Function Fluctuation--Dissipation, Non-$U(1)_B$ Single-Benchmark Unification of 205-Scalar Pati--Salam $+ \mathbf{10}_F$, No-Go D, and Reheating Freeze-In Cosmology}, companion preprint~XVIII (2026), \href{https://github.com/ruina37520198-a11y/matrix-spectral-action-unification}{GitHub archive}.
+\bibitem{XX} \AuthorName, \emph{The Spectral Unitarity Trilemma: Single-Trace and Lichnerowicz No-Go Theorems (Levels 1--3) and a Clifford-Graded Tomboulis--Kuz'min Super-Renormalizable Completion}, companion preprint~XX (2026), \href{https://github.com/ruina37520198-a11y/matrix-spectral-action-unification}{GitHub archive}.
+
+\end{thebibliography}
+\end{document}

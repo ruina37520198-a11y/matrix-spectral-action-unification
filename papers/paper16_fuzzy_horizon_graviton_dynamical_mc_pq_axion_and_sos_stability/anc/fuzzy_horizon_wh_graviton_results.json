@@ -1,0 +1,289 @@
+{
+  "script": "verify_fuzzy_horizon_wh_graviton_and_uv2d.py",
+  "theorem_2_1_covariant_bgkm_wh_graviton": {
+    "symbolic_barnes_rivers": {
+      "EH_vs_minus1over4_k2_P2_minus_2P0s_residual": 0,
+      "Weyl2_over_k4_P2_coeff": "1/2",
+      "R2_over_k4_P0s_coeff": "3",
+      "BGKM_WH_Weyl2_coeff_mostly_plus": "1/2",
+      "BGKM_WH_R2_coeff_mostly_plus": "-1/6",
+      "exact_diffeo_invariance_EH_C2_R2": true,
+      "generic_k_C2_rel_err": 8.882e-16,
+      "generic_k_R2_rel_err": 4.441e-16
+    },
+    "projector_algebra_and_vdvz": {
+      "completeness_err": 2.22e-16,
+      "idempotency_err": 1.554e-15,
+      "orthogonality_err": 9.155e-16,
+      "spin_multiplicities_tr": [
+        5,
+        3,
+        1,
+        1
+      ],
+      "zero_vDVZ_saturated_exchange_rel_err": 2.986e-15
+    },
+    "complex_plane_pole_freedom": {
+      "f_WH_winding_R20_s05": 1.0,
+      "f_WH_winding_R50_s05": 1.0,
+      "f_exp_winding_R20_s05_lee_wick_contrast": 3.0,
+      "sole_simple_pole_at_k2_0": true
+    },
+    "newtonian_potential_and_eotwash": {
+      "core_value_V0_over_GM_lWH_inv": -0.56419,
+      "max_fourier_quad_rel_err": 2.635e-16,
+      "eot_wash_yukawa_bound_um": 38.6,
+      "eot_wash_characteristic_scale_eV": 0.0051121,
+      "GUT_1p837e16GeV_length_scale_ratio": 3.593e+27,
+      "comparison_caveat": "Characteristic length-scale comparison against Lee et al. (2020) 38.6 um 95% CL Yukawa bound; not a direct torsion-balance likelihood recast for the erfc potential.",
+      "radial_profile": [
+        {
+          "r_over_lWH": 0.02,
+          "V_over_GM_lWH_inv": -0.564171,
+          "rel_dev_from_GR_erfc": 0.98872,
+          "quad_rel_err": 0.0
+        },
+        {
+          "r_over_lWH": 0.5,
+          "V_over_GM_lWH_inv": -0.552653,
+          "rel_dev_from_GR_erfc": 0.72367,
+          "quad_rel_err": 2.009e-16
+        },
+        {
+          "r_over_lWH": 1.0,
+          "V_over_GM_lWH_inv": -0.5205,
+          "rel_dev_from_GR_erfc": 0.4795,
+          "quad_rel_err": 0.0
+        },
+        {
+          "r_over_lWH": 2.0,
+          "V_over_GM_lWH_inv": -0.42135,
+          "rel_dev_from_GR_erfc": 0.1573,
+          "quad_rel_err": 2.635e-16
+        },
+        {
+          "r_over_lWH": 4.0,
+          "V_over_GM_lWH_inv": -0.248831,
+          "rel_dev_from_GR_erfc": 0.0046777,
+          "quad_rel_err": 2.231e-16
+        },
+        {
+          "r_over_lWH": 10.0,
+          "V_over_GM_lWH_inv": -0.1,
+          "rel_dev_from_GR_erfc": 1.5375e-12,
+          "quad_rel_err": 0.0
+        }
+      ]
+    }
+  },
+  "theorem_2_2_fuzzy_horizon_uv2d_ir4d_bridge": {
+    "sympy_exact_S2N_identities": {
+      "dim_S2N": "N**2",
+      "mean_laplacian_eig": "N**2/2 - 1/2",
+      "UV_leading_ds_formula": "2 + sigma*(N^2 - 1)/r_0^2"
+    },
+    "spectral_dimension_2d_4d_plateau_2d": [
+      {
+        "N": 10,
+        "dim_S2N": 100,
+        "mean_eig_exact": 49.5,
+        "ds_UV_at_1e-7": 2.00001,
+        "uv_slope_rel_err": 1.65e-06,
+        "ds_4D_plateau_peak": 3.942,
+        "sigma_peak": 0.07525,
+        "plateau_ge_3p8_decades": 0.8903,
+        "ds_deep_IR_at_31p6": 2.0
+      },
+      {
+        "N": 15,
+        "dim_S2N": 225,
+        "mean_eig_exact": 112.0,
+        "ds_UV_at_1e-7": 2.00002,
+        "uv_slope_rel_err": 3.733e-06,
+        "ds_4D_plateau_peak": 3.97143,
+        "sigma_peak": 0.037759,
+        "plateau_ge_3p8_decades": 1.254,
+        "ds_deep_IR_at_31p6": 2.0
+      },
+      {
+        "N": 20,
+        "dim_S2N": 400,
+        "mean_eig_exact": 199.5,
+        "ds_UV_at_1e-7": 2.00004,
+        "uv_slope_rel_err": 6.65e-06,
+        "ds_4D_plateau_peak": 3.98284,
+        "sigma_peak": 0.022919,
+        "plateau_ge_3p8_decades": 1.507,
+        "ds_deep_IR_at_31p6": 2.0
+      },
+      {
+        "N": 50,
+        "dim_S2N": 2500,
+        "mean_eig_exact": 1249.5,
+        "ds_UV_at_1e-7": 2.00025,
+        "uv_slope_rel_err": 4.165e-05,
+        "ds_4D_plateau_peak": 3.99671,
+        "sigma_peak": 0.0044973,
+        "plateau_ge_3p8_decades": 2.307,
+        "ds_deep_IR_at_31p6": 2.0
+      },
+      {
+        "N": 100,
+        "dim_S2N": 10000,
+        "mean_eig_exact": 4999.5,
+        "ds_UV_at_1e-7": 2.001,
+        "uv_slope_rel_err": 0.0001667,
+        "ds_4D_plateau_peak": 3.99908,
+        "sigma_peak": 0.0012773,
+        "plateau_ge_3p8_decades": 2.909,
+        "ds_deep_IR_at_31p6": 2.0
+      },
+      {
+        "N": 200,
+        "dim_S2N": 40000,
+        "mean_eig_exact": 19999.5,
+        "ds_UV_at_1e-7": 2.004,
+        "uv_slope_rel_err": 0.0006666,
+        "ds_4D_plateau_peak": 3.99974,
+        "sigma_peak": 0.00035702,
+        "plateau_ge_3p8_decades": 3.512,
+        "ds_deep_IR_at_31p6": 2.0
+      }
+    ],
+    "shifted_scalar_kk_kernel_pole_freedom_N10": [
+      {
+        "l": 0,
+        "degeneracy_2l_plus_1": 1,
+        "mu_l_sq": 0.0,
+        "contour_radius": 20.0,
+        "winding_number": 1.0,
+        "sole_physical_pole_residue": 1.0
+      },
+      {
+        "l": 1,
+        "degeneracy_2l_plus_1": 3,
+        "mu_l_sq": 2.0,
+        "contour_radius": 22.0,
+        "winding_number": 1.0,
+        "sole_physical_pole_residue": 1.0
+      },
+      {
+        "l": 2,
+        "degeneracy_2l_plus_1": 5,
+        "mu_l_sq": 6.0,
+        "contour_radius": 26.0,
+        "winding_number": 1.0,
+        "sole_physical_pole_residue": 1.0
+      },
+      {
+        "l": 3,
+        "degeneracy_2l_plus_1": 7,
+        "mu_l_sq": 12.0,
+        "contour_radius": 32.0,
+        "winding_number": 1.0,
+        "sole_physical_pole_residue": 1.0
+      },
+      {
+        "l": 4,
+        "degeneracy_2l_plus_1": 9,
+        "mu_l_sq": 20.0,
+        "contour_radius": 40.0,
+        "winding_number": 1.0,
+        "sole_physical_pole_residue": 1.0
+      },
+      {
+        "l": 5,
+        "degeneracy_2l_plus_1": 11,
+        "mu_l_sq": 30.0,
+        "contour_radius": 50.0,
+        "winding_number": 1.0,
+        "sole_physical_pole_residue": 1.0
+      },
+      {
+        "l": 6,
+        "degeneracy_2l_plus_1": 13,
+        "mu_l_sq": 42.0,
+        "contour_radius": 62.0,
+        "winding_number": 1.0,
+        "sole_physical_pole_residue": 1.0
+      },
+      {
+        "l": 7,
+        "degeneracy_2l_plus_1": 15,
+        "mu_l_sq": 56.0,
+        "contour_radius": 76.0,
+        "winding_number": 1.0,
+        "sole_physical_pole_residue": 1.0
+      },
+      {
+        "l": 8,
+        "degeneracy_2l_plus_1": 17,
+        "mu_l_sq": 72.0,
+        "contour_radius": 92.0,
+        "winding_number": 1.0,
+        "sole_physical_pole_residue": 1.0
+      },
+      {
+        "l": 9,
+        "degeneracy_2l_plus_1": 19,
+        "mu_l_sq": 90.0,
+        "contour_radius": 110.0,
+        "winding_number": 1.0,
+        "sole_physical_pole_residue": 1.0
+      }
+    ],
+    "regulated_1loop_heat_trace_beta0p01": {
+      "beta_r": 0.01,
+      "S_angular_ref_N500": 100.334,
+      "I_area_density_ref_N500": 798.4326,
+      "I_area_euler_maclaurin_approx": 798.4326,
+      "em_vs_ref_rel_diff": 1.2688e-08,
+      "finite_N_convergence": [
+        {
+          "N": 10,
+          "S_N_angular_sum": 63.4848,
+          "I_N_area_density": 505.196,
+          "rel_diff_from_ref_N500": 0.36727
+        },
+        {
+          "N": 15,
+          "S_N_angular_sum": 89.79853,
+          "I_N_area_density": 714.594,
+          "rel_diff_from_ref_N500": 0.105
+        },
+        {
+          "N": 20,
+          "S_N_angular_sum": 98.50855,
+          "I_N_area_density": 783.9061,
+          "rel_diff_from_ref_N500": 0.018194
+        },
+        {
+          "N": 30,
+          "S_N_angular_sum": 100.3218,
+          "I_N_area_density": 798.3355,
+          "rel_diff_from_ref_N500": 0.00012157
+        },
+        {
+          "N": 50,
+          "S_N_angular_sum": 100.334,
+          "I_N_area_density": 798.4326,
+          "rel_diff_from_ref_N500": 1.3324e-11
+        },
+        {
+          "N": 100,
+          "S_N_angular_sum": 100.334,
+          "I_N_area_density": 798.4326,
+          "rel_diff_from_ref_N500": 0.0
+        },
+        {
+          "N": 200,
+          "S_N_angular_sum": 100.334,
+          "I_N_area_density": 798.4326,
+          "rel_diff_from_ref_N500": 0.0
+        }
+      ]
+    },
+    "scope_boundary": "Constructs the flat-background quadratic nonlocal curvature action and the scalar product-geometry heat-trace bridge on M_{1+1} x S^2_N (ordinary Laplacian, independent of F_WH), plus shifted scalarized WH KK kernel winding checks for l = 0..9. Curved-background tensor harmonics, massive KK Fierz-Pauli/Stueckelberg modes, and non-perturbative continuum spin-2 emergence from finite-N Barrett matrix integrals remain open."
+  },
+  "all_assertions_passed": true
+}

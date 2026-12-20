@@ -1,0 +1,2744 @@
+{
+  "schema_version": "paper11.script3.v1",
+  "script": "verify_finite_n_hmc_coupled_geometry.py",
+  "blas_threads_per_worker": 1,
+  "master_seed": 2026120800,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "diagnostics_convention": {
+    "reference": "Vehtari et al. (2021) / Stan posterior R/convergence.R and R/split_chains.R (uncapped split-Rhat and Geyer initial-monotone-sequence ESS)",
+    "split_rhat_raw": "sqrt(((n-1)/n * W + B/n) / W) on split chains (2M chains of length S//2, dropping the middle draw if S is odd), uncapped (may be < 1)",
+    "split_rhat_vehtari": "max(split_rhat(z_bulk), split_rhat(z_tail)) via pooled average-tie Blom normal scores with folding around the full-sample median before splitting; undefined bulk or folded Rhat propagates as null",
+    "bulk_ess": "S_tot / max(tau_hat, 1/log10(S_tot)) on z_bulk via Geyer initial-monotone-sequence with antithetic even-lag term; if lag-0 pair rho_0+rho_1 <= 0 (max_t=0), the empty pair sum gives tau_hat floored at 1/log10(S_tot) (Stan antithetic cap S_tot*log10(S_tot)); may exceed S_tot for antithetic draws",
+    "ess_raw": "same Geyer initial-monotone-sequence estimator on raw split chains",
+    "mcse": "sd / sqrt(ess_raw) for estimable observables; 0.0 for fixed_by_construction; null for zero_events_observed or unavailable ess_raw",
+    "constant_traces": "exact equality of all pooled draws identifies constant traces (fixed_by_construction, zero_events_observed, constant_observed), emitting null diagnostics with n_draws and nonzero_draws; any varying primary observable with unavailable or nonfinite Rhat/ESS fails the convergence check and is recorded in unavailable_primary_diagnostics",
+    "acceptance_cutoff_note": "Global check enforces max_primary_split_rhat_vehtari < 1.05 and zero unavailable_primary_diagnostics over all varying primary bulk observables (looser than Vehtari et al. 2021's < 1.01, bulk ESS > 400 rule of thumb; all estimable entries with split-Rhat > 1.01 or bulk ESS < 400 are listed in checks)."
+  },
+  "checks": [
+    {
+      "id": "grad_fd_suite_A1_01_coupled",
+      "method": "fourth_order_central_fd_seeded_directional_eps_1e-4",
+      "expected": 0.0,
+      "actual": 1.797208757e-11,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "id": "grad_fd_suite_A2_11_coupled",
+      "method": "fourth_order_central_fd_seeded_directional_eps_1e-4",
+      "expected": 0.0,
+      "actual": 1.698186547e-11,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "id": "grad_fd_suite_A3_40_8matrix_coupled",
+      "method": "fourth_order_central_fd_seeded_directional_eps_1e-4",
+      "expected": 0.0,
+      "actual": 8.687921679e-13,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "id": "grad_fd_suite_B1_01_scalar_det",
+      "method": "fourth_order_central_fd_seeded_directional_eps_1e-4",
+      "expected": 0.0,
+      "actual": 4.389638865e-10,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "id": "grad_fd_suite_B2_20_cholesky_scalar_det",
+      "method": "fourth_order_central_fd_seeded_directional_eps_1e-4",
+      "expected": 0.0,
+      "actual": 1.105419728e-11,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "id": "hmc_global_convergence_split_rhat_and_zero_divergences",
+      "method": "4_chain_cold_hot_vehtari_split_rhat_estimable_primary_observables",
+      "expected": {
+        "max_primary_rhat_lt": 1.05,
+        "unavailable_primary_diagnostics": 0,
+        "divergences": 0,
+        "acc_in": [
+          0.7,
+          0.94
+        ]
+      },
+      "actual": {
+        "max_primary_split_rhat_vehtari": 1.027913263,
+        "max_all_split_rhat_vehtari": 1.596338191,
+        "estimable_primary_bulk_ess_range": [
+          216.4479274,
+          8829.477805
+        ],
+        "estimable_primary_rhat_max_by_suite": {
+          "A1": 1.002023369,
+          "A2": 1.027913263,
+          "A3": 1.007190155,
+          "B1": 1.004304373,
+          "B2": 1.019647578
+        },
+        "estimable_primary_bulk_ess_range_by_suite": {
+          "A1": [
+            1029.212499,
+            8829.477805
+          ],
+          "A2": [
+            385.9567824,
+            7172.387283
+          ],
+          "A3": [
+            499.416006,
+            6113.900648
+          ],
+          "B1": [
+            1075.209187,
+            1983.190192
+          ],
+          "B2": [
+            216.4479274,
+            1666.428769
+          ]
+        },
+        "estimable_primary_rhat_gt_1p01": [
+          {
+            "group_key": "A2_11_N16_r0.135792",
+            "observable": "kurtosis_DM",
+            "split_rhat_vehtari": 1.018252268,
+            "bulk_ess": 677.5685679
+          },
+          {
+            "group_key": "A2_11_N32_r0.135792",
+            "observable": "kurtosis_DM",
+            "split_rhat_vehtari": 1.027913263,
+            "bulk_ess": 385.9567824
+          },
+          {
+            "group_key": "A2_11_N32_r0.553358",
+            "observable": "kurtosis_DM",
+            "split_rhat_vehtari": 1.014306364,
+            "bulk_ess": 390.7146635
+          },
+          {
+            "group_key": "B2_20_N12_NS0",
+            "observable": "eig_spread_AL",
+            "split_rhat_vehtari": 1.019647578,
+            "bulk_ess": 216.4479274
+          }
+        ],
+        "estimable_primary_ess_lt_400": [
+          {
+            "group_key": "A2_11_N32_r0.135792",
+            "observable": "kurtosis_DM",
+            "split_rhat_vehtari": 1.027913263,
+            "bulk_ess": 385.9567824
+          },
+          {
+            "group_key": "A2_11_N32_r0.553358",
+            "observable": "kurtosis_DM",
+            "split_rhat_vehtari": 1.014306364,
+            "bulk_ess": 390.7146635
+          },
+          {
+            "group_key": "B2_20_N12_NS0",
+            "observable": "eig_spread_AL",
+            "split_rhat_vehtari": 1.019647578,
+            "bulk_ess": 216.4479274
+          },
+          {
+            "group_key": "B2_20_N12_NS4",
+            "observable": "eig_spread_AL",
+            "split_rhat_vehtari": 1.0068229,
+            "bulk_ess": 300.7324317
+          }
+        ],
+        "constant_observables_excluded": [
+          {
+            "group_key": "A1_01_N16_r0.000000",
+            "observable": "h2",
+            "is_primary": true,
+            "constant_status": "fixed_by_construction",
+            "n_draws": 4800,
+            "nonzero_draws": 0
+          },
+          {
+            "group_key": "A1_01_N32_r0.000000",
+            "observable": "h2",
+            "is_primary": true,
+            "constant_status": "fixed_by_construction",
+            "n_draws": 4800,
+            "nonzero_draws": 0
+          },
+          {
+            "group_key": "A2_11_N16_r0.000000",
+            "observable": "h2",
+            "is_primary": true,
+            "constant_status": "fixed_by_construction",
+            "n_draws": 6400,
+            "nonzero_draws": 0
+          },
+          {
+            "group_key": "A2_11_N16_r0.000000",
+            "observable": "frac_zero_DM",
+            "is_primary": true,
+            "constant_status": "zero_events_observed",
+            "n_draws": 640,
+            "nonzero_draws": 0
+          },
+          {
+            "group_key": "A2_11_N16_r0.135792",
+            "observable": "frac_zero_DM",
+            "is_primary": true,
+            "constant_status": "zero_events_observed",
+            "n_draws": 640,
+            "nonzero_draws": 0
+          },
+          {
+            "group_key": "A2_11_N16_r0.553358",
+            "observable": "frac_zero_DM",
+            "is_primary": true,
+            "constant_status": "zero_events_observed",
+            "n_draws": 640,
+            "nonzero_draws": 0
+          },
+          {
+            "group_key": "A2_11_N32_r0.000000",
+            "observable": "h2",
+            "is_primary": true,
+            "constant_status": "fixed_by_construction",
+            "n_draws": 3200,
+            "nonzero_draws": 0
+          },
+          {
+            "group_key": "A3_40_N12_r0.000000",
+            "observable": "h2",
+            "is_primary": true,
+            "constant_status": "fixed_by_construction",
+            "n_draws": 5600,
+            "nonzero_draws": 0
+          },
+          {
+            "group_key": "A3_40_N12_r0.000000",
+            "observable": "frac_zero_DM",
+            "is_primary": true,
+            "constant_status": "zero_events_observed",
+            "n_draws": 560,
+            "nonzero_draws": 0
+          },
+          {
+            "group_key": "A3_40_N12_r0.135792",
+            "observable": "frac_zero_DM",
+            "is_primary": true,
+            "constant_status": "zero_events_observed",
+            "n_draws": 560,
+            "nonzero_draws": 0
+          }
+        ],
+        "unavailable_primary_diagnostics": [],
+        "edge_diagnostic_note": "All 27/27 groups satisfy uncapped Vehtari split-Rhat < 1.05 on every estimable primary bulk observable (tau2, kurtosis_DM, h2, frac_zero_eigs, frac_zero_DM, spec_var_H, mean_spec_var_H, eig_spread_H, eig_spread_AL, logdet_per_N2); constant traces (fixed h2 at r=0 and zero-event frac_zero_DM) report null diagnostics and are excluded from ranges. The secondary extreme-edge observable min_abs_DM mixes slowly in the gapped 4D (4,0) runs (around 1.76-1.78 vs 0.0065 at r=1); drift among unconstrained trace sectors is a possible explanation.",
+        "total_divergences": 0,
+        "min_acc": 0.72625,
+        "max_acc": 0.920625
+      },
+      "tolerance": 1.05,
+      "passed": true
+    },
+    {
+      "id": "suite_A1_01_N32_hierarchy_protection_vs_melting",
+      "method": "4_chain_hmc_at_t_minus_6p5",
+      "expected": "near-zero eigenvalue depletion at r=0,0.1358 (planar 2-cut) vs filling at r=0.5534,1.0 (planar 1-cut); monotone tau2; planar match < 0.005",
+      "actual": {
+        "tau2_means": [
+          1.625555691,
+          1.506344959,
+          1.026712488,
+          0.4244703484
+        ],
+        "frac_zero_means": [
+          3.90625e-05,
+          0.0007161458333,
+          0.0716015625,
+          0.2388476563
+        ],
+        "max_planar_tau2_diff": 0.0005556905754,
+        "max_planar_h2_diff": 0.0003583378323
+      },
+      "tolerance": 0.005,
+      "passed": true
+    },
+    {
+      "id": "suite_A2_11_N16_N32_multimatrix_r1_obliteration",
+      "method": "4_chain_hmc_at_t_minus_3p6",
+      "expected": "finite-size near-zero DM depletion at r=0,0.1358; >2.8x tau2 reduction and near-zero filling at r=1.0",
+      "actual": {
+        "N32_tau2_means": [
+          1.721215103,
+          1.709566204,
+          1.612860791,
+          0.5443428841
+        ],
+        "N32_kurtosis_means": [
+          1.129872816,
+          1.131895487,
+          1.148548089,
+          1.842186332
+        ],
+        "N16_frac_zero_DM_means": [
+          0.0,
+          0.0,
+          0.0,
+          0.210949707
+        ]
+      },
+      "tolerance": "observed_regime_contrast",
+      "passed": true
+    },
+    {
+      "id": "suite_A3_40_4D_8matrix_hierarchy_protection_vs_r1_melting",
+      "method": "4_chain_hmc_fast_O_dV3N3_at_t_minus_10",
+      "expected": "finite-size near-zero DM depletion at r=0,0.1358; >5x tau2 reduction and near-zero filling at r=1.0",
+      "actual": {
+        "tau2_means": [
+          4.9271577,
+          4.915301498,
+          0.7734205821
+        ],
+        "kurtosis_means": [
+          1.035115943,
+          1.035460843,
+          1.833477638
+        ],
+        "frac_zero_DM_means": [
+          0.0,
+          0.0,
+          0.16875
+        ],
+        "min_abs_DM_means": [
+          1.779490051,
+          1.763432884,
+          0.006496477516
+        ],
+        "h2_means": [
+          0.0,
+          0.01066798734,
+          4.225772135
+        ]
+      },
+      "tolerance": "observed_regime_contrast",
+      "passed": true
+    },
+    {
+      "id": "suite_B1_01_N16_monotone_compression_and_GUT_collapse",
+      "method": "4_chain_hmc_exact_scalar_det",
+      "expected": "strictly decreasing tau2 across N_S=0,4,68,602 with >50x collapse at GUT",
+      "actual": {
+        "tau2_Pure_SM_PS_GUT": [
+          0.2500150079,
+          0.2466973566,
+          0.1851980134,
+          0.002429700616
+        ],
+        "collapse_ratio_Pure_over_GUT": 102.8995121
+      },
+      "tolerance": "monotone_and_50x",
+      "passed": true
+    },
+    {
+      "id": "suite_B2_20_N12_monotone_compression_and_GUT_collapse",
+      "method": "4_chain_hmc_cholesky_scalar_det",
+      "expected": "strictly decreasing tau2 across N_S=0,4,68,602 with >20x collapse at GUT",
+      "actual": {
+        "tau2_Pure_SM_PS_GUT": [
+          0.3331573928,
+          0.3307866164,
+          0.2915782111,
+          0.008908647899
+        ],
+        "collapse_ratio_Pure_over_GUT": 37.39707715
+      },
+      "tolerance": "monotone_and_20x",
+      "passed": true
+    }
+  ],
+  "tables": {
+    "suite_A1_01": [
+      {
+        "suite": "A1",
+        "model": "(0,1) traceless",
+        "N": 16,
+        "m_dof": 255,
+        "t": -6.5,
+        "r": 0.0,
+        "r_label": "Pure control (r=0)",
+        "planar_ref": {
+          "phase": "two-cut",
+          "tau2_planar": 1.625,
+          "h2_planar": 0.0,
+          "min_abs_eig_planar": 0.3246432177
+        },
+        "n_chains": 4,
+        "acc_rate_mean": 0.8645833333,
+        "acc_rate_per_chain": [
+          0.8558333333,
+          0.8625,
+          0.8725,
+          0.8675
+        ],
+        "dt_frozen_per_chain": [
+          0.02548483151,
+          0.02603255733,
+          0.02592114471,
+          0.02656833712
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "frac_zero_eigs"
+        ],
+        "constant_observables": [
+          "h2"
+        ],
+        "max_primary_split_rhat_vehtari": 1.001077101,
+        "max_all_split_rhat_vehtari": 1.002861831,
+        "observables": {
+          "tau2": {
+            "mean": 1.625405328,
+            "mcse": 0.000602801141,
+            "sd": 0.03122086828,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.001073154,
+            "split_rhat_vehtari": 1.001077101,
+            "bulk_ess": 2686.337891,
+            "ess_raw": 2682.512921
+          },
+          "h2": {
+            "mean": 0.0,
+            "mcse": 0.0,
+            "sd": 0.0,
+            "n_draws": 4800,
+            "nonzero_draws": 0,
+            "constant_status": "fixed_by_construction",
+            "split_rhat_raw": null,
+            "split_rhat_vehtari": null,
+            "bulk_ess": null,
+            "ess_raw": null
+          },
+          "frac_zero_eigs": {
+            "mean": 7.8125e-05,
+            "mcse": 3.17889179e-05,
+            "sd": 0.002208557261,
+            "n_draws": 4800,
+            "nonzero_draws": 6,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.999722493,
+            "split_rhat_vehtari": 0.999722493,
+            "bulk_ess": 4826.872618,
+            "ess_raw": 4826.872618
+          },
+          "min_abs_eig": {
+            "mean": 0.4795463255,
+            "mcse": 0.00156155261,
+            "sd": 0.06482633759,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002880537,
+            "split_rhat_vehtari": 1.002861831,
+            "bulk_ess": 1684.272484,
+            "ess_raw": 1723.414457
+          }
+        }
+      },
+      {
+        "suite": "A1",
+        "model": "(0,1) traceless",
+        "N": 16,
+        "m_dof": 255,
+        "t": -6.5,
+        "r": 0.13579241,
+        "r_label": "Paper IX Witness A r_Dirac",
+        "planar_ref": {
+          "phase": "two-cut",
+          "tau2_planar": 1.506631924,
+          "h2_planar": 0.2367361526,
+          "min_abs_eig_planar": 0.2149632077
+        },
+        "n_chains": 4,
+        "acc_rate_mean": 0.8702083333,
+        "acc_rate_per_chain": [
+          0.8783333333,
+          0.855,
+          0.8708333333,
+          0.8766666667
+        ],
+        "dt_frozen_per_chain": [
+          0.02501909066,
+          0.02537601554,
+          0.02594900148,
+          0.0255968511
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "h2",
+          "frac_zero_eigs"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.000841343,
+        "max_all_split_rhat_vehtari": 1.001226045,
+        "observables": {
+          "tau2": {
+            "mean": 1.507790416,
+            "mcse": 0.0005573490904,
+            "sd": 0.03245154317,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9997354298,
+            "split_rhat_vehtari": 0.9998278785,
+            "bulk_ess": 3396.405785,
+            "ess_raw": 3390.128141
+          },
+          "h2": {
+            "mean": 0.2364554065,
+            "mcse": 0.0002238622715,
+            "sd": 0.01697531414,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000159043,
+            "split_rhat_vehtari": 1.000634307,
+            "bulk_ess": 5751.21561,
+            "ess_raw": 5750.079218
+          },
+          "frac_zero_eigs": {
+            "mean": 0.0008072916667,
+            "mcse": 0.000128924862,
+            "sd": 0.007057930811,
+            "n_draws": 4800,
+            "nonzero_draws": 62,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000841343,
+            "split_rhat_vehtari": 1.000841343,
+            "bulk_ess": 2996.963425,
+            "ess_raw": 2996.963425
+          },
+          "min_abs_eig": {
+            "mean": 0.4136939772,
+            "mcse": 0.001651445994,
+            "sd": 0.07477257597,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.001547641,
+            "split_rhat_vehtari": 1.001226045,
+            "bulk_ess": 2072.717111,
+            "ess_raw": 2050.009782
+          }
+        }
+      },
+      {
+        "suite": "A1",
+        "model": "(0,1) traceless",
+        "N": 16,
+        "m_dof": 255,
+        "t": -6.5,
+        "r": 0.55335786,
+        "r_label": "Paper VIII 2-ray anarchic",
+        "planar_ref": {
+          "phase": "one-cut",
+          "tau2_planar": 1.026716427,
+          "h2_planar": 1.23027144,
+          "min_abs_eig_planar": 0.0
+        },
+        "n_chains": 4,
+        "acc_rate_mean": 0.8775,
+        "acc_rate_per_chain": [
+          0.89,
+          0.8833333333,
+          0.8775,
+          0.8591666667
+        ],
+        "dt_frozen_per_chain": [
+          0.02732257103,
+          0.02755728927,
+          0.02780959399,
+          0.02830244023
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "h2",
+          "frac_zero_eigs"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.001355129,
+        "max_all_split_rhat_vehtari": 1.001355129,
+        "observables": {
+          "tau2": {
+            "mean": 1.026691019,
+            "mcse": 0.0004322939775,
+            "sd": 0.03470155571,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000348105,
+            "split_rhat_vehtari": 1.000352942,
+            "bulk_ess": 6423.098814,
+            "ess_raw": 6443.762423
+          },
+          "h2": {
+            "mean": 1.230818212,
+            "mcse": 0.0004622997073,
+            "sd": 0.03859852551,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9995969688,
+            "split_rhat_vehtari": 0.9997971281,
+            "bulk_ess": 6966.084159,
+            "ess_raw": 6970.985707
+          },
+          "frac_zero_eigs": {
+            "mean": 0.0746875,
+            "mcse": 0.0007647755416,
+            "sd": 0.0447431226,
+            "n_draws": 4800,
+            "nonzero_draws": 3952,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.001278201,
+            "split_rhat_vehtari": 1.001355129,
+            "bulk_ess": 3427.252121,
+            "ess_raw": 3422.824245
+          },
+          "min_abs_eig": {
+            "mean": 0.1285698566,
+            "mcse": 0.001320253082,
+            "sd": 0.07320347898,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9999152407,
+            "split_rhat_vehtari": 1.000666464,
+            "bulk_ess": 3141.117764,
+            "ess_raw": 3074.319946
+          }
+        }
+      },
+      {
+        "suite": "A1",
+        "model": "(0,1) traceless",
+        "N": 16,
+        "m_dof": 255,
+        "t": -6.5,
+        "r": 1.0,
+        "r_label": "Degenerate flat spectrum (r=1)",
+        "planar_ref": {
+          "phase": "one-cut",
+          "tau2_planar": 0.4246644411,
+          "h2_planar": 2.825335559,
+          "min_abs_eig_planar": 0.0
+        },
+        "n_chains": 4,
+        "acc_rate_mean": 0.920625,
+        "acc_rate_per_chain": [
+          0.9208333333,
+          0.9258333333,
+          0.9241666667,
+          0.9116666667
+        ],
+        "dt_frozen_per_chain": [
+          0.02880333976,
+          0.02972874607,
+          0.02958219846,
+          0.02917979933
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "h2",
+          "frac_zero_eigs"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.000883863,
+        "max_all_split_rhat_vehtari": 1.000883863,
+        "observables": {
+          "tau2": {
+            "mean": 0.4242519002,
+            "mcse": 0.0005653204521,
+            "sd": 0.02759663698,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000057428,
+            "split_rhat_vehtari": 1.000060398,
+            "bulk_ess": 2384.804616,
+            "ess_raw": 2382.993876
+          },
+          "h2": {
+            "mean": 2.825670267,
+            "mcse": 0.0007906740998,
+            "sd": 0.05213845284,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9994809563,
+            "split_rhat_vehtari": 0.9995106149,
+            "bulk_ess": 4348.843729,
+            "ess_raw": 4348.317565
+          },
+          "frac_zero_eigs": {
+            "mean": 0.2391145833,
+            "mcse": 0.000634317896,
+            "sd": 0.03872542672,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9998021122,
+            "split_rhat_vehtari": 1.000883863,
+            "bulk_ess": 3760.621181,
+            "ess_raw": 3727.163937
+          },
+          "min_abs_eig": {
+            "mean": 0.03457926491,
+            "mcse": 0.000364931342,
+            "sd": 0.02366958776,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.999653833,
+            "split_rhat_vehtari": 1.000579774,
+            "bulk_ess": 4233.591893,
+            "ess_raw": 4206.86969
+          }
+        }
+      },
+      {
+        "suite": "A1",
+        "model": "(0,1) traceless",
+        "N": 32,
+        "m_dof": 1023,
+        "t": -6.5,
+        "r": 0.0,
+        "r_label": "Pure control (r=0)",
+        "planar_ref": {
+          "phase": "two-cut",
+          "tau2_planar": 1.625,
+          "h2_planar": 0.0,
+          "min_abs_eig_planar": 0.3246432177
+        },
+        "n_chains": 4,
+        "acc_rate_mean": 0.8266666667,
+        "acc_rate_per_chain": [
+          0.8241666667,
+          0.8408333333,
+          0.8175,
+          0.8241666667
+        ],
+        "dt_frozen_per_chain": [
+          0.01503431368,
+          0.01467760698,
+          0.01526833316,
+          0.01534920542
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "frac_zero_eigs"
+        ],
+        "constant_observables": [
+          "h2"
+        ],
+        "max_primary_split_rhat_vehtari": 1.001722155,
+        "max_all_split_rhat_vehtari": 1.001722155,
+        "observables": {
+          "tau2": {
+            "mean": 1.625555691,
+            "mcse": 0.0004769927603,
+            "sd": 0.0152975239,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.001707674,
+            "split_rhat_vehtari": 1.001722155,
+            "bulk_ess": 1029.212499,
+            "ess_raw": 1028.534126
+          },
+          "h2": {
+            "mean": 0.0,
+            "mcse": 0.0,
+            "sd": 0.0,
+            "n_draws": 4800,
+            "nonzero_draws": 0,
+            "constant_status": "fixed_by_construction",
+            "split_rhat_raw": null,
+            "split_rhat_vehtari": null,
+            "bulk_ess": null,
+            "ess_raw": null
+          },
+          "frac_zero_eigs": {
+            "mean": 3.90625e-05,
+            "mcse": 2.054917739e-05,
+            "sd": 0.001104278631,
+            "n_draws": 4800,
+            "nonzero_draws": 6,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000677738,
+            "split_rhat_vehtari": 1.000677738,
+            "bulk_ess": 2887.808922,
+            "ess_raw": 2887.808922
+          },
+          "min_abs_eig": {
+            "mean": 0.4256765592,
+            "mcse": 0.0009607658936,
+            "sd": 0.04788535339,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000015844,
+            "split_rhat_vehtari": 0.9998805382,
+            "bulk_ess": 2532.206284,
+            "ess_raw": 2484.106656
+          }
+        }
+      },
+      {
+        "suite": "A1",
+        "model": "(0,1) traceless",
+        "N": 32,
+        "m_dof": 1023,
+        "t": -6.5,
+        "r": 0.13579241,
+        "r_label": "Paper IX Witness A r_Dirac",
+        "planar_ref": {
+          "phase": "two-cut",
+          "tau2_planar": 1.506631924,
+          "h2_planar": 0.2367361526,
+          "min_abs_eig_planar": 0.2149632077
+        },
+        "n_chains": 4,
+        "acc_rate_mean": 0.8345833333,
+        "acc_rate_per_chain": [
+          0.855,
+          0.85,
+          0.8091666667,
+          0.8241666667
+        ],
+        "dt_frozen_per_chain": [
+          0.01439816588,
+          0.01501834271,
+          0.01515026568,
+          0.01542422175
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "h2",
+          "frac_zero_eigs"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.000611628,
+        "max_all_split_rhat_vehtari": 1.001491541,
+        "observables": {
+          "tau2": {
+            "mean": 1.506344959,
+            "mcse": 0.0004469579568,
+            "sd": 0.01618458694,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9998586941,
+            "split_rhat_vehtari": 1.000365697,
+            "bulk_ess": 1311.548471,
+            "ess_raw": 1311.202877
+          },
+          "h2": {
+            "mean": 0.2363778148,
+            "mcse": 0.0001121867489,
+            "sd": 0.00847692075,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9998955228,
+            "split_rhat_vehtari": 0.9999632681,
+            "bulk_ess": 5697.294201,
+            "ess_raw": 5709.434839
+          },
+          "frac_zero_eigs": {
+            "mean": 0.0007161458333,
+            "mcse": 9.762684557e-05,
+            "sd": 0.004719982498,
+            "n_draws": 4800,
+            "nonzero_draws": 109,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000642325,
+            "split_rhat_vehtari": 1.000611628,
+            "bulk_ess": 2351.399417,
+            "ess_raw": 2337.449637
+          },
+          "min_abs_eig": {
+            "mean": 0.3466221586,
+            "mcse": 0.001451264309,
+            "sd": 0.06036192551,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000938205,
+            "split_rhat_vehtari": 1.001491541,
+            "bulk_ess": 1802.108848,
+            "ess_raw": 1729.948364
+          }
+        }
+      },
+      {
+        "suite": "A1",
+        "model": "(0,1) traceless",
+        "N": 32,
+        "m_dof": 1023,
+        "t": -6.5,
+        "r": 0.55335786,
+        "r_label": "Paper VIII 2-ray anarchic",
+        "planar_ref": {
+          "phase": "one-cut",
+          "tau2_planar": 1.026716427,
+          "h2_planar": 1.23027144,
+          "min_abs_eig_planar": 0.0
+        },
+        "n_chains": 4,
+        "acc_rate_mean": 0.8383333333,
+        "acc_rate_per_chain": [
+          0.8516666667,
+          0.8516666667,
+          0.8041666667,
+          0.8458333333
+        ],
+        "dt_frozen_per_chain": [
+          0.01612979792,
+          0.0166668757,
+          0.01760490428,
+          0.0166738226
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "h2",
+          "frac_zero_eigs"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.0014382,
+        "max_all_split_rhat_vehtari": 1.0014382,
+        "observables": {
+          "tau2": {
+            "mean": 1.026712488,
+            "mcse": 0.0003001268557,
+            "sd": 0.01703317495,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9995802303,
+            "split_rhat_vehtari": 1.000203139,
+            "bulk_ess": 3217.439766,
+            "ess_raw": 3220.931567
+          },
+          "h2": {
+            "mean": 1.230251432,
+            "mcse": 0.0001970478467,
+            "sd": 0.01849917916,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9994080814,
+            "split_rhat_vehtari": 0.999875621,
+            "bulk_ess": 8829.477805,
+            "ess_raw": 8813.766284
+          },
+          "frac_zero_eigs": {
+            "mean": 0.0716015625,
+            "mcse": 0.0003507650451,
+            "sd": 0.01941747375,
+            "n_draws": 4800,
+            "nonzero_draws": 4795,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000526292,
+            "split_rhat_vehtari": 1.0014382,
+            "bulk_ess": 3010.205715,
+            "ess_raw": 3064.452101
+          },
+          "min_abs_eig": {
+            "mean": 0.06192175465,
+            "mcse": 0.0007235051226,
+            "sd": 0.03969265574,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9998612316,
+            "split_rhat_vehtari": 1.001067911,
+            "bulk_ess": 3067.085103,
+            "ess_raw": 3009.796232
+          }
+        }
+      },
+      {
+        "suite": "A1",
+        "model": "(0,1) traceless",
+        "N": 32,
+        "m_dof": 1023,
+        "t": -6.5,
+        "r": 1.0,
+        "r_label": "Degenerate flat spectrum (r=1)",
+        "planar_ref": {
+          "phase": "one-cut",
+          "tau2_planar": 0.4246644411,
+          "h2_planar": 2.825335559,
+          "min_abs_eig_planar": 0.0
+        },
+        "n_chains": 4,
+        "acc_rate_mean": 0.863125,
+        "acc_rate_per_chain": [
+          0.865,
+          0.8941666667,
+          0.8516666667,
+          0.8416666667
+        ],
+        "dt_frozen_per_chain": [
+          0.01668435963,
+          0.01712199695,
+          0.01852925856,
+          0.01837221278
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "h2",
+          "frac_zero_eigs"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.002023369,
+        "max_all_split_rhat_vehtari": 1.002023369,
+        "observables": {
+          "tau2": {
+            "mean": 0.4244703484,
+            "mcse": 0.0003217265644,
+            "sd": 0.01345533171,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002023737,
+            "split_rhat_vehtari": 1.002023369,
+            "bulk_ess": 1742.795883,
+            "ess_raw": 1749.101351
+          },
+          "h2": {
+            "mean": 2.825507657,
+            "mcse": 0.0003240737398,
+            "sd": 0.0255931732,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9993801463,
+            "split_rhat_vehtari": 0.9998161532,
+            "bulk_ess": 6224.925571,
+            "ess_raw": 6236.782368
+          },
+          "frac_zero_eigs": {
+            "mean": 0.2388476563,
+            "mcse": 0.0003615230468,
+            "sd": 0.02229955533,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000126536,
+            "split_rhat_vehtari": 1.000213164,
+            "bulk_ess": 3783.271309,
+            "ess_raw": 3804.700095
+          },
+          "min_abs_eig": {
+            "mean": 0.01649143447,
+            "mcse": 0.0001965662174,
+            "sd": 0.01158790715,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000715937,
+            "split_rhat_vehtari": 1.000816394,
+            "bulk_ess": 3555.737631,
+            "ess_raw": 3475.299616
+          }
+        }
+      }
+    ],
+    "suite_A2_11": [
+      {
+        "suite": "A2",
+        "model": "(1,1) full Barrett (1H + 1L)",
+        "N": 16,
+        "m_dof": 511,
+        "t": -3.6,
+        "r": 0.0,
+        "r_label": "Pure control (r=0)",
+        "n_chains": 4,
+        "acc_rate_mean": 0.81171875,
+        "acc_rate_per_chain": [
+          0.821875,
+          0.80875,
+          0.808125,
+          0.808125
+        ],
+        "dt_frozen_per_chain": [
+          0.01554699874,
+          0.01590476338,
+          0.01559619337,
+          0.01573838907
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "kurtosis_DM"
+        ],
+        "constant_observables": [
+          "h2",
+          "frac_zero_DM"
+        ],
+        "max_primary_split_rhat_vehtari": 1.00553135,
+        "max_all_split_rhat_vehtari": 1.00553135,
+        "observables": {
+          "tau2": {
+            "mean": 1.722306888,
+            "mcse": 0.001083063183,
+            "sd": 0.03177406817,
+            "n_draws": 6400,
+            "nonzero_draws": 6400,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.005549452,
+            "split_rhat_vehtari": 1.00553135,
+            "bulk_ess": 858.5526675,
+            "ess_raw": 860.6727636
+          },
+          "kurtosis_DM": {
+            "mean": 1.129927041,
+            "mcse": 0.0003968289392,
+            "sd": 0.01050314372,
+            "n_draws": 6400,
+            "nonzero_draws": 6400,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.003824262,
+            "split_rhat_vehtari": 1.003673594,
+            "bulk_ess": 690.0891882,
+            "ess_raw": 700.5383968
+          },
+          "h2": {
+            "mean": 0.0,
+            "mcse": 0.0,
+            "sd": 0.0,
+            "n_draws": 6400,
+            "nonzero_draws": 0,
+            "constant_status": "fixed_by_construction",
+            "split_rhat_raw": null,
+            "split_rhat_vehtari": null,
+            "bulk_ess": null,
+            "ess_raw": null
+          },
+          "frac_zero_DM": {
+            "mean": 0.0,
+            "mcse": null,
+            "sd": 0.0,
+            "n_draws": 640,
+            "nonzero_draws": 0,
+            "constant_status": "zero_events_observed",
+            "split_rhat_raw": null,
+            "split_rhat_vehtari": null,
+            "bulk_ess": null,
+            "ess_raw": null
+          },
+          "min_abs_DM": {
+            "mean": 0.7118975474,
+            "mcse": 0.002359338387,
+            "sd": 0.05274066236,
+            "n_draws": 640,
+            "nonzero_draws": 640,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.00646277,
+            "split_rhat_vehtari": 1.004560677,
+            "bulk_ess": 526.0923609,
+            "ess_raw": 499.7015446
+          }
+        }
+      },
+      {
+        "suite": "A2",
+        "model": "(1,1) full Barrett (1H + 1L)",
+        "N": 16,
+        "m_dof": 511,
+        "t": -3.6,
+        "r": 0.13579241,
+        "r_label": "Paper IX Witness A r_Dirac",
+        "n_chains": 4,
+        "acc_rate_mean": 0.7990625,
+        "acc_rate_per_chain": [
+          0.7825,
+          0.8025,
+          0.798125,
+          0.813125
+        ],
+        "dt_frozen_per_chain": [
+          0.01601924399,
+          0.0157599928,
+          0.01567080192,
+          0.01516390774
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "kurtosis_DM",
+          "h2"
+        ],
+        "constant_observables": [
+          "frac_zero_DM"
+        ],
+        "max_primary_split_rhat_vehtari": 1.018252268,
+        "max_all_split_rhat_vehtari": 1.018252268,
+        "observables": {
+          "tau2": {
+            "mean": 1.707227474,
+            "mcse": 0.001139261701,
+            "sd": 0.0348386542,
+            "n_draws": 6400,
+            "nonzero_draws": 6400,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.004972704,
+            "split_rhat_vehtari": 1.004879074,
+            "bulk_ess": 938.5308971,
+            "ess_raw": 935.1380845
+          },
+          "kurtosis_DM": {
+            "mean": 1.132990301,
+            "mcse": 0.0004423265191,
+            "sd": 0.01154081672,
+            "n_draws": 6400,
+            "nonzero_draws": 6400,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.017941724,
+            "split_rhat_vehtari": 1.018252268,
+            "bulk_ess": 677.5685679,
+            "ess_raw": 680.7491888
+          },
+          "h2": {
+            "mean": 0.01146339573,
+            "mcse": 0.0001568287295,
+            "sd": 0.009861747036,
+            "n_draws": 6400,
+            "nonzero_draws": 6400,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.999876543,
+            "split_rhat_vehtari": 0.9999038077,
+            "bulk_ess": 3984.113652,
+            "ess_raw": 3954.180302
+          },
+          "frac_zero_DM": {
+            "mean": 0.0,
+            "mcse": null,
+            "sd": 0.0,
+            "n_draws": 640,
+            "nonzero_draws": 0,
+            "constant_status": "zero_events_observed",
+            "split_rhat_raw": null,
+            "split_rhat_vehtari": null,
+            "bulk_ess": null,
+            "ess_raw": null
+          },
+          "min_abs_DM": {
+            "mean": 0.7033992913,
+            "mcse": 0.002233892724,
+            "sd": 0.05353129478,
+            "n_draws": 640,
+            "nonzero_draws": 640,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.004406668,
+            "split_rhat_vehtari": 1.004368575,
+            "bulk_ess": 576.8491349,
+            "ess_raw": 574.2365989
+          }
+        }
+      },
+      {
+        "suite": "A2",
+        "model": "(1,1) full Barrett (1H + 1L)",
+        "N": 16,
+        "m_dof": 511,
+        "t": -3.6,
+        "r": 0.55335786,
+        "r_label": "Paper VIII 2-ray anarchic",
+        "n_chains": 4,
+        "acc_rate_mean": 0.82421875,
+        "acc_rate_per_chain": [
+          0.805625,
+          0.849375,
+          0.81375,
+          0.828125
+        ],
+        "dt_frozen_per_chain": [
+          0.01611908213,
+          0.01519154545,
+          0.01561216755,
+          0.01542608079
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "kurtosis_DM",
+          "h2"
+        ],
+        "constant_observables": [
+          "frac_zero_DM"
+        ],
+        "max_primary_split_rhat_vehtari": 1.005926057,
+        "max_all_split_rhat_vehtari": 1.007265994,
+        "observables": {
+          "tau2": {
+            "mean": 1.61485055,
+            "mcse": 0.002039998623,
+            "sd": 0.05211570488,
+            "n_draws": 6400,
+            "nonzero_draws": 6400,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.005924429,
+            "split_rhat_vehtari": 1.005926057,
+            "bulk_ess": 653.6206864,
+            "ess_raw": 652.6457038
+          },
+          "kurtosis_DM": {
+            "mean": 1.148940269,
+            "mcse": 0.0005727478472,
+            "sd": 0.01463671118,
+            "n_draws": 6400,
+            "nonzero_draws": 6400,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.005015146,
+            "split_rhat_vehtari": 1.005073291,
+            "bulk_ess": 640.8995331,
+            "ess_raw": 653.0705131
+          },
+          "h2": {
+            "mean": 0.09882921991,
+            "mcse": 0.001233312137,
+            "sd": 0.03846369349,
+            "n_draws": 6400,
+            "nonzero_draws": 6400,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.003368705,
+            "split_rhat_vehtari": 1.003405022,
+            "bulk_ess": 974.3878999,
+            "ess_raw": 972.6485857
+          },
+          "frac_zero_DM": {
+            "mean": 0.0,
+            "mcse": null,
+            "sd": 0.0,
+            "n_draws": 640,
+            "nonzero_draws": 0,
+            "constant_status": "zero_events_observed",
+            "split_rhat_raw": null,
+            "split_rhat_vehtari": null,
+            "bulk_ess": null,
+            "ess_raw": null
+          },
+          "min_abs_DM": {
+            "mean": 0.6394034141,
+            "mcse": 0.002689529887,
+            "sd": 0.0627139355,
+            "n_draws": 640,
+            "nonzero_draws": 640,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.006850091,
+            "split_rhat_vehtari": 1.007265994,
+            "bulk_ess": 537.0638003,
+            "ess_raw": 543.7200659
+          }
+        }
+      },
+      {
+        "suite": "A2",
+        "model": "(1,1) full Barrett (1H + 1L)",
+        "N": 16,
+        "m_dof": 511,
+        "t": -3.6,
+        "r": 1.0,
+        "r_label": "Degenerate flat spectrum (r=1)",
+        "n_chains": 4,
+        "acc_rate_mean": 0.8653125,
+        "acc_rate_per_chain": [
+          0.879375,
+          0.854375,
+          0.856875,
+          0.870625
+        ],
+        "dt_frozen_per_chain": [
+          0.02151202983,
+          0.02166126121,
+          0.02175678515,
+          0.02143971903
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "kurtosis_DM",
+          "h2",
+          "frac_zero_DM"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.007085734,
+        "max_all_split_rhat_vehtari": 1.007085734,
+        "observables": {
+          "tau2": {
+            "mean": 0.5453061444,
+            "mcse": 0.0003561584153,
+            "sd": 0.02556314831,
+            "n_draws": 6400,
+            "nonzero_draws": 6400,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000071762,
+            "split_rhat_vehtari": 1.000251165,
+            "bulk_ess": 5158.361441,
+            "ess_raw": 5151.601474
+          },
+          "kurtosis_DM": {
+            "mean": 1.837203304,
+            "mcse": 0.000556520353,
+            "sd": 0.02733293724,
+            "n_draws": 6400,
+            "nonzero_draws": 6400,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000156772,
+            "split_rhat_vehtari": 1.00051696,
+            "bulk_ess": 2404.566116,
+            "ess_raw": 2412.1844
+          },
+          "h2": {
+            "mean": 1.254097827,
+            "mcse": 0.0004827957254,
+            "sd": 0.0408364128,
+            "n_draws": 6400,
+            "nonzero_draws": 6400,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9997286845,
+            "split_rhat_vehtari": 1.000638174,
+            "bulk_ess": 7172.387283,
+            "ess_raw": 7154.319615
+          },
+          "frac_zero_DM": {
+            "mean": 0.210949707,
+            "mcse": 0.0004593629256,
+            "sd": 0.01215582779,
+            "n_draws": 640,
+            "nonzero_draws": 640,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9963190909,
+            "split_rhat_vehtari": 1.007085734,
+            "bulk_ess": 694.7644247,
+            "ess_raw": 700.256575
+          },
+          "min_abs_DM": {
+            "mean": 0.003990184691,
+            "mcse": 0.0001329380162,
+            "sd": 0.003291065888,
+            "n_draws": 640,
+            "nonzero_draws": 640,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.005255488,
+            "split_rhat_vehtari": 1.007056375,
+            "bulk_ess": 587.5292453,
+            "ess_raw": 612.8790371
+          }
+        }
+      },
+      {
+        "suite": "A2",
+        "model": "(1,1) full Barrett (1H + 1L)",
+        "N": 32,
+        "m_dof": 2047,
+        "t": -3.6,
+        "r": 0.0,
+        "r_label": "Pure control (r=0)",
+        "n_chains": 4,
+        "acc_rate_mean": 0.7590625,
+        "acc_rate_per_chain": [
+          0.78125,
+          0.735,
+          0.75875,
+          0.76125
+        ],
+        "dt_frozen_per_chain": [
+          0.008283584232,
+          0.008393015714,
+          0.008662614179,
+          0.008478473891
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "kurtosis_DM"
+        ],
+        "constant_observables": [
+          "h2"
+        ],
+        "max_primary_split_rhat_vehtari": 1.008245685,
+        "max_all_split_rhat_vehtari": 1.008245685,
+        "observables": {
+          "tau2": {
+            "mean": 1.721215103,
+            "mcse": 0.0002583971758,
+            "sd": 0.01602334804,
+            "n_draws": 3200,
+            "nonzero_draws": 3200,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002036225,
+            "split_rhat_vehtari": 1.002047539,
+            "bulk_ess": 3754.961922,
+            "ess_raw": 3845.306893
+          },
+          "kurtosis_DM": {
+            "mean": 1.129872816,
+            "mcse": 0.0002043465636,
+            "sd": 0.005099715749,
+            "n_draws": 3200,
+            "nonzero_draws": 3200,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.00835774,
+            "split_rhat_vehtari": 1.008245685,
+            "bulk_ess": 624.8078589,
+            "ess_raw": 622.8124162
+          },
+          "h2": {
+            "mean": 0.0,
+            "mcse": 0.0,
+            "sd": 0.0,
+            "n_draws": 3200,
+            "nonzero_draws": 0,
+            "constant_status": "fixed_by_construction",
+            "split_rhat_raw": null,
+            "split_rhat_vehtari": null,
+            "bulk_ess": null,
+            "ess_raw": null
+          }
+        }
+      },
+      {
+        "suite": "A2",
+        "model": "(1,1) full Barrett (1H + 1L)",
+        "N": 32,
+        "m_dof": 2047,
+        "t": -3.6,
+        "r": 0.13579241,
+        "r_label": "Paper IX Witness A r_Dirac",
+        "n_chains": 4,
+        "acc_rate_mean": 0.7734375,
+        "acc_rate_per_chain": [
+          0.7675,
+          0.79125,
+          0.75375,
+          0.78125
+        ],
+        "dt_frozen_per_chain": [
+          0.008360896171,
+          0.008194493204,
+          0.008781632736,
+          0.008548361754
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "kurtosis_DM",
+          "h2"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.027913263,
+        "max_all_split_rhat_vehtari": 1.027913263,
+        "observables": {
+          "tau2": {
+            "mean": 1.709566204,
+            "mcse": 0.0003406506812,
+            "sd": 0.01725798119,
+            "n_draws": 3200,
+            "nonzero_draws": 3200,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.006187703,
+            "split_rhat_vehtari": 1.006092973,
+            "bulk_ess": 2633.934483,
+            "ess_raw": 2566.619321
+          },
+          "kurtosis_DM": {
+            "mean": 1.131895487,
+            "mcse": 0.0002984113415,
+            "sd": 0.005458309889,
+            "n_draws": 3200,
+            "nonzero_draws": 3200,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.029108644,
+            "split_rhat_vehtari": 1.027913263,
+            "bulk_ess": 385.9567824,
+            "ess_raw": 334.5690222
+          },
+          "h2": {
+            "mean": 0.01065860966,
+            "mcse": 0.0001286269219,
+            "sd": 0.006201282909,
+            "n_draws": 3200,
+            "nonzero_draws": 3200,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.001410921,
+            "split_rhat_vehtari": 1.001404607,
+            "bulk_ess": 2339.17845,
+            "ess_raw": 2324.338286
+          }
+        }
+      },
+      {
+        "suite": "A2",
+        "model": "(1,1) full Barrett (1H + 1L)",
+        "N": 32,
+        "m_dof": 2047,
+        "t": -3.6,
+        "r": 0.55335786,
+        "r_label": "Paper VIII 2-ray anarchic",
+        "n_chains": 4,
+        "acc_rate_mean": 0.75,
+        "acc_rate_per_chain": [
+          0.7575,
+          0.7475,
+          0.7375,
+          0.7575
+        ],
+        "dt_frozen_per_chain": [
+          0.008638626919,
+          0.008652167541,
+          0.008916128973,
+          0.008475041736
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "kurtosis_DM",
+          "h2"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.014306364,
+        "max_all_split_rhat_vehtari": 1.014306364,
+        "observables": {
+          "tau2": {
+            "mean": 1.612860791,
+            "mcse": 0.0009070542542,
+            "sd": 0.02589998014,
+            "n_draws": 3200,
+            "nonzero_draws": 3200,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.004111679,
+            "split_rhat_vehtari": 1.004128414,
+            "bulk_ess": 816.5728468,
+            "ess_raw": 815.3279544
+          },
+          "kurtosis_DM": {
+            "mean": 1.148548089,
+            "mcse": 0.0003689541755,
+            "sd": 0.007340141901,
+            "n_draws": 3200,
+            "nonzero_draws": 3200,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.013935928,
+            "split_rhat_vehtari": 1.014306364,
+            "bulk_ess": 390.7146635,
+            "ess_raw": 395.789303
+          },
+          "h2": {
+            "mean": 0.1025949713,
+            "mcse": 0.0006551777075,
+            "sd": 0.01857505203,
+            "n_draws": 3200,
+            "nonzero_draws": 3200,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.003580807,
+            "split_rhat_vehtari": 1.003632429,
+            "bulk_ess": 802.3485905,
+            "ess_raw": 803.7886213
+          }
+        }
+      },
+      {
+        "suite": "A2",
+        "model": "(1,1) full Barrett (1H + 1L)",
+        "N": 32,
+        "m_dof": 2047,
+        "t": -3.6,
+        "r": 1.0,
+        "r_label": "Degenerate flat spectrum (r=1)",
+        "n_chains": 4,
+        "acc_rate_mean": 0.8275,
+        "acc_rate_per_chain": [
+          0.8175,
+          0.80875,
+          0.85625,
+          0.8275
+        ],
+        "dt_frozen_per_chain": [
+          0.01250694594,
+          0.0124801234,
+          0.0123246871,
+          0.01222189845
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "kurtosis_DM",
+          "h2"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.003123628,
+        "max_all_split_rhat_vehtari": 1.003123628,
+        "observables": {
+          "tau2": {
+            "mean": 0.5443428841,
+            "mcse": 0.0004438503572,
+            "sd": 0.01247858535,
+            "n_draws": 3200,
+            "nonzero_draws": 3200,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002396644,
+            "split_rhat_vehtari": 1.003123628,
+            "bulk_ess": 793.0161886,
+            "ess_raw": 790.4193435
+          },
+          "kurtosis_DM": {
+            "mean": 1.842186332,
+            "mcse": 0.000299286156,
+            "sd": 0.0133270541,
+            "n_draws": 3200,
+            "nonzero_draws": 3200,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000019803,
+            "split_rhat_vehtari": 1.00102399,
+            "bulk_ess": 1970.889154,
+            "ess_raw": 1982.873756
+          },
+          "h2": {
+            "mean": 1.255703685,
+            "mcse": 0.0004423179969,
+            "sd": 0.01994453984,
+            "n_draws": 3200,
+            "nonzero_draws": 3200,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9994160514,
+            "split_rhat_vehtari": 1.001272807,
+            "bulk_ess": 2033.417999,
+            "ess_raw": 2033.194008
+          }
+        }
+      }
+    ],
+    "suite_A3_40": [
+      {
+        "suite": "A3",
+        "model": "(4,0) full Barrett 4D 8-matrix (4H + 4L)",
+        "N": 12,
+        "m_dof": 1148,
+        "t": -10.0,
+        "r": 0.0,
+        "r_label": "Pure control (r=0)",
+        "n_chains": 4,
+        "acc_rate_mean": 0.7475,
+        "acc_rate_per_chain": [
+          0.73,
+          0.7385714286,
+          0.7835714286,
+          0.7378571429
+        ],
+        "dt_frozen_per_chain": [
+          0.007135752757,
+          0.007071664975,
+          0.006639528066,
+          0.007216075357
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "kurtosis_DM"
+        ],
+        "constant_observables": [
+          "h2",
+          "frac_zero_DM"
+        ],
+        "max_primary_split_rhat_vehtari": 1.007190155,
+        "max_all_split_rhat_vehtari": 1.17549777,
+        "observables": {
+          "tau2": {
+            "mean": 4.9271577,
+            "mcse": 0.001196120185,
+            "sd": 0.03023766813,
+            "n_draws": 5600,
+            "nonzero_draws": 5600,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002264652,
+            "split_rhat_vehtari": 1.003851439,
+            "bulk_ess": 640.3049857,
+            "ess_raw": 639.0678264
+          },
+          "kurtosis_DM": {
+            "mean": 1.035115943,
+            "mcse": 6.894107925e-05,
+            "sd": 0.001700461205,
+            "n_draws": 5600,
+            "nonzero_draws": 5600,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.007226459,
+            "split_rhat_vehtari": 1.007190155,
+            "bulk_ess": 603.5887907,
+            "ess_raw": 608.3833232
+          },
+          "h2": {
+            "mean": 0.0,
+            "mcse": 0.0,
+            "sd": 0.0,
+            "n_draws": 5600,
+            "nonzero_draws": 0,
+            "constant_status": "fixed_by_construction",
+            "split_rhat_raw": null,
+            "split_rhat_vehtari": null,
+            "bulk_ess": null,
+            "ess_raw": null
+          },
+          "frac_zero_DM": {
+            "mean": 0.0,
+            "mcse": null,
+            "sd": 0.0,
+            "n_draws": 560,
+            "nonzero_draws": 0,
+            "constant_status": "zero_events_observed",
+            "split_rhat_raw": null,
+            "split_rhat_vehtari": null,
+            "bulk_ess": null,
+            "ess_raw": null
+          },
+          "min_abs_DM": {
+            "mean": 1.779490051,
+            "mcse": 0.005961398735,
+            "sd": 0.02391264639,
+            "n_draws": 560,
+            "nonzero_draws": 560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.188781456,
+            "split_rhat_vehtari": 1.17549777,
+            "bulk_ess": 17.05632337,
+            "ess_raw": 16.09010734
+          }
+        }
+      },
+      {
+        "suite": "A3",
+        "model": "(4,0) full Barrett 4D 8-matrix (4H + 4L)",
+        "N": 12,
+        "m_dof": 1148,
+        "t": -10.0,
+        "r": 0.13579241,
+        "r_label": "Paper IX Witness A r_Dirac",
+        "n_chains": 4,
+        "acc_rate_mean": 0.72625,
+        "acc_rate_per_chain": [
+          0.7457142857,
+          0.7528571429,
+          0.72,
+          0.6864285714
+        ],
+        "dt_frozen_per_chain": [
+          0.006949161916,
+          0.006936062043,
+          0.006945065675,
+          0.007647545828
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "kurtosis_DM",
+          "h2"
+        ],
+        "constant_observables": [
+          "frac_zero_DM"
+        ],
+        "max_primary_split_rhat_vehtari": 1.006985119,
+        "max_all_split_rhat_vehtari": 1.596338191,
+        "observables": {
+          "tau2": {
+            "mean": 4.915301498,
+            "mcse": 0.001352093758,
+            "sd": 0.03061742737,
+            "n_draws": 5600,
+            "nonzero_draws": 5600,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.006988768,
+            "split_rhat_vehtari": 1.006985119,
+            "bulk_ess": 513.7787186,
+            "ess_raw": 512.7713797
+          },
+          "kurtosis_DM": {
+            "mean": 1.035460843,
+            "mcse": 6.790298128e-05,
+            "sd": 0.001694177669,
+            "n_draws": 5600,
+            "nonzero_draws": 5600,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.006195942,
+            "split_rhat_vehtari": 1.006187491,
+            "bulk_ess": 620.3512641,
+            "ess_raw": 622.5012403
+          },
+          "h2": {
+            "mean": 0.01066798734,
+            "mcse": 0.0001580241163,
+            "sd": 0.00912369698,
+            "n_draws": 5600,
+            "nonzero_draws": 5600,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9998914167,
+            "split_rhat_vehtari": 1.00006491,
+            "bulk_ess": 3260.884441,
+            "ess_raw": 3333.457827
+          },
+          "frac_zero_DM": {
+            "mean": 0.0,
+            "mcse": null,
+            "sd": 0.0,
+            "n_draws": 560,
+            "nonzero_draws": 0,
+            "constant_status": "zero_events_observed",
+            "split_rhat_raw": null,
+            "split_rhat_vehtari": null,
+            "bulk_ess": null,
+            "ess_raw": null
+          },
+          "min_abs_DM": {
+            "mean": 1.763432884,
+            "mcse": 0.01354873813,
+            "sd": 0.03476974673,
+            "n_draws": 560,
+            "nonzero_draws": 560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.711566878,
+            "split_rhat_vehtari": 1.596338191,
+            "bulk_ess": 7.172183634,
+            "ess_raw": 6.585751764
+          }
+        }
+      },
+      {
+        "suite": "A3",
+        "model": "(4,0) full Barrett 4D 8-matrix (4H + 4L)",
+        "N": 12,
+        "m_dof": 1148,
+        "t": -10.0,
+        "r": 1.0,
+        "r_label": "Degenerate flat spectrum (r=1)",
+        "n_chains": 4,
+        "acc_rate_mean": 0.82625,
+        "acc_rate_per_chain": [
+          0.8442857143,
+          0.8107142857,
+          0.8128571429,
+          0.8371428571
+        ],
+        "dt_frozen_per_chain": [
+          0.01337666643,
+          0.01395533291,
+          0.01393040287,
+          0.01372584085
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "tau2",
+          "kurtosis_DM",
+          "h2",
+          "frac_zero_DM"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.003441786,
+        "max_all_split_rhat_vehtari": 1.003441786,
+        "observables": {
+          "tau2": {
+            "mean": 0.7734205821,
+            "mcse": 0.0003770623058,
+            "sd": 0.0242795855,
+            "n_draws": 5600,
+            "nonzero_draws": 5600,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000322888,
+            "split_rhat_vehtari": 1.001232619,
+            "bulk_ess": 4116.438797,
+            "ess_raw": 4146.25777
+          },
+          "kurtosis_DM": {
+            "mean": 1.833477638,
+            "mcse": 0.0004312414419,
+            "sd": 0.01785332705,
+            "n_draws": 5600,
+            "nonzero_draws": 5600,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.003362514,
+            "split_rhat_vehtari": 1.003441786,
+            "bulk_ess": 1704.642885,
+            "ess_raw": 1713.946821
+          },
+          "h2": {
+            "mean": 4.225772135,
+            "mcse": 0.00048171645,
+            "sd": 0.03772794371,
+            "n_draws": 5600,
+            "nonzero_draws": 5600,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9996863202,
+            "split_rhat_vehtari": 0.9999236437,
+            "bulk_ess": 6113.900648,
+            "ess_raw": 6133.993573
+          },
+          "frac_zero_DM": {
+            "mean": 0.16875,
+            "mcse": 0.0002501476136,
+            "sd": 0.005600715873,
+            "n_draws": 560,
+            "nonzero_draws": 560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.00280775,
+            "split_rhat_vehtari": 1.002671494,
+            "bulk_ess": 499.416006,
+            "ess_raw": 501.2961328
+          },
+          "min_abs_DM": {
+            "mean": 0.006496477516,
+            "mcse": 0.0001049286015,
+            "sd": 0.002359695296,
+            "n_draws": 560,
+            "nonzero_draws": 560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9956456742,
+            "split_rhat_vehtari": 0.9965733643,
+            "bulk_ess": 510.1215409,
+            "ess_raw": 505.7362508
+          }
+        }
+      }
+    ],
+    "suite_B1_01_det": [
+      {
+        "suite": "B1",
+        "model": "(0,1) traceless + scalar determinant",
+        "N": 16,
+        "N_F": 96,
+        "N_S": 0,
+        "ratio_NS_NF": 0.0,
+        "origin_threshold": 2.0,
+        "matter_label": "Pure gravity",
+        "scalar_content": "0 real scalars",
+        "g2": -1.0,
+        "g4": 1.0,
+        "m2": 1.0,
+        "n_chains": 4,
+        "acc_rate_mean": 0.8908333333,
+        "acc_rate_per_chain": [
+          0.8958333333,
+          0.8691666667,
+          0.8825,
+          0.9158333333
+        ],
+        "dt_frozen_per_chain": [
+          0.006796312501,
+          0.006965107438,
+          0.006961490972,
+          0.006764991213
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "spec_var_H",
+          "tau2",
+          "eig_spread_H",
+          "logdet_per_N2"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.004304373,
+        "max_all_split_rhat_vehtari": 1.004304373,
+        "observables": {
+          "spec_var_H": {
+            "mean": 0.1250075039,
+            "mcse": 4.005688681e-05,
+            "sd": 0.001570103986,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002643718,
+            "split_rhat_vehtari": 1.002677946,
+            "bulk_ess": 1537.445389,
+            "ess_raw": 1536.393446
+          },
+          "tau2": {
+            "mean": 0.2500150079,
+            "mcse": 8.011377362e-05,
+            "sd": 0.003140207973,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002643718,
+            "split_rhat_vehtari": 1.002677946,
+            "bulk_ess": 1537.445389,
+            "ess_raw": 1536.393446
+          },
+          "eig_spread_H": {
+            "mean": 0.8500740819,
+            "mcse": 0.0003383641006,
+            "sd": 0.0121607959,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.004387646,
+            "split_rhat_vehtari": 1.004304373,
+            "bulk_ess": 1312.209082,
+            "ess_raw": 1291.681502
+          },
+          "logdet_per_N2": {
+            "mean": 0.2024457944,
+            "mcse": 5.517270308e-05,
+            "sd": 0.002100779491,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002884474,
+            "split_rhat_vehtari": 1.002937779,
+            "bulk_ess": 1448.64078,
+            "ess_raw": 1449.814417
+          }
+        }
+      },
+      {
+        "suite": "B1",
+        "model": "(0,1) traceless + scalar determinant",
+        "N": 16,
+        "N_F": 96,
+        "N_S": 4,
+        "ratio_NS_NF": 0.04166666667,
+        "origin_threshold": 2.0,
+        "matter_label": "SM",
+        "scalar_content": "Higgs doublet (4 real scalars)",
+        "g2": -1.0,
+        "g4": 1.0,
+        "m2": 1.0,
+        "n_chains": 4,
+        "acc_rate_mean": 0.8872916667,
+        "acc_rate_per_chain": [
+          0.8783333333,
+          0.8791666667,
+          0.8991666667,
+          0.8925
+        ],
+        "dt_frozen_per_chain": [
+          0.006972892949,
+          0.007032070027,
+          0.006831044035,
+          0.006805352145
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "spec_var_H",
+          "tau2",
+          "eig_spread_H",
+          "logdet_per_N2"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.003302567,
+        "max_all_split_rhat_vehtari": 1.003302567,
+        "observables": {
+          "spec_var_H": {
+            "mean": 0.1233486783,
+            "mcse": 4.275958013e-05,
+            "sd": 0.001647401036,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002767211,
+            "split_rhat_vehtari": 1.002707987,
+            "bulk_ess": 1487.068638,
+            "ess_raw": 1484.33458
+          },
+          "tau2": {
+            "mean": 0.2466973566,
+            "mcse": 8.551916025e-05,
+            "sd": 0.003294802071,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002767211,
+            "split_rhat_vehtari": 1.002707987,
+            "bulk_ess": 1487.068638,
+            "ess_raw": 1484.33458
+          },
+          "eig_spread_H": {
+            "mean": 0.846171749,
+            "mcse": 0.0003648681691,
+            "sd": 0.01248576656,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.003286252,
+            "split_rhat_vehtari": 1.003302567,
+            "bulk_ess": 1172.317722,
+            "ess_raw": 1171.004239
+          },
+          "logdet_per_N2": {
+            "mean": 0.2002235091,
+            "mcse": 5.89151252e-05,
+            "sd": 0.002214571087,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002930262,
+            "split_rhat_vehtari": 1.002888327,
+            "bulk_ess": 1415.520941,
+            "ess_raw": 1412.94625
+          }
+        }
+      },
+      {
+        "suite": "B1",
+        "model": "(0,1) traceless + scalar determinant",
+        "N": 16,
+        "N_F": 96,
+        "N_S": 68,
+        "ratio_NS_NF": 0.7083333333,
+        "origin_threshold": 2.0,
+        "matter_label": "Minimal PS",
+        "scalar_content": "one-bidoublet PS (68 real scalars)",
+        "g2": -1.0,
+        "g4": 1.0,
+        "m2": 1.0,
+        "n_chains": 4,
+        "acc_rate_mean": 0.8979166667,
+        "acc_rate_per_chain": [
+          0.8916666667,
+          0.8883333333,
+          0.9183333333,
+          0.8933333333
+        ],
+        "dt_frozen_per_chain": [
+          0.007157443066,
+          0.00714376956,
+          0.007125112264,
+          0.007121407838
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "spec_var_H",
+          "tau2",
+          "eig_spread_H",
+          "logdet_per_N2"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.002609523,
+        "max_all_split_rhat_vehtari": 1.002609523,
+        "observables": {
+          "spec_var_H": {
+            "mean": 0.09259900671,
+            "mcse": 4.678713305e-05,
+            "sd": 0.001655937126,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002639536,
+            "split_rhat_vehtari": 1.002609523,
+            "bulk_ess": 1251.438296,
+            "ess_raw": 1252.664639
+          },
+          "tau2": {
+            "mean": 0.1851980134,
+            "mcse": 9.35742661e-05,
+            "sd": 0.003311874251,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002639536,
+            "split_rhat_vehtari": 1.002609523,
+            "bulk_ess": 1251.438296,
+            "ess_raw": 1252.664639
+          },
+          "eig_spread_H": {
+            "mean": 0.7746080436,
+            "mcse": 0.0003013611336,
+            "sd": 0.01347488082,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000276316,
+            "split_rhat_vehtari": 1.000311979,
+            "bulk_ess": 1983.190192,
+            "ess_raw": 1999.288113
+          },
+          "logdet_per_N2": {
+            "mean": 0.1570743787,
+            "mcse": 6.876888609e-05,
+            "sd": 0.002428500852,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.00263461,
+            "split_rhat_vehtari": 1.002591439,
+            "bulk_ess": 1244.766256,
+            "ess_raw": 1247.074907
+          }
+        }
+      },
+      {
+        "suite": "B1",
+        "model": "(0,1) traceless + scalar determinant",
+        "N": 16,
+        "N_F": 96,
+        "N_S": 602,
+        "ratio_NS_NF": 6.270833333,
+        "origin_threshold": 2.0,
+        "matter_label": "GUT SO(10) 10_C + 126bar_C + 120 + 210",
+        "scalar_content": "20 + 252 + 120 + 210 = 602 real scalars",
+        "g2": -1.0,
+        "g4": 1.0,
+        "m2": 1.0,
+        "n_chains": 4,
+        "acc_rate_mean": 0.8133333333,
+        "acc_rate_per_chain": [
+          0.8241666667,
+          0.8033333333,
+          0.8183333333,
+          0.8075
+        ],
+        "dt_frozen_per_chain": [
+          0.003398923596,
+          0.003549602091,
+          0.003388902491,
+          0.003400286889
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "spec_var_H",
+          "tau2",
+          "eig_spread_H",
+          "logdet_per_N2"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.003060243,
+        "max_all_split_rhat_vehtari": 1.003060243,
+        "observables": {
+          "spec_var_H": {
+            "mean": 0.001214850308,
+            "mcse": 3.2074752e-06,
+            "sd": 0.0001055390066,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002999565,
+            "split_rhat_vehtari": 1.003060243,
+            "bulk_ess": 1075.209187,
+            "ess_raw": 1082.678193
+          },
+          "tau2": {
+            "mean": 0.002429700616,
+            "mcse": 6.414950399e-06,
+            "sd": 0.0002110780131,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002999565,
+            "split_rhat_vehtari": 1.003060243,
+            "bulk_ess": 1075.209187,
+            "ess_raw": 1082.678193
+          },
+          "eig_spread_H": {
+            "mean": 0.1200141703,
+            "mcse": 0.0001828035456,
+            "sd": 0.006889869096,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002352386,
+            "split_rhat_vehtari": 1.00238832,
+            "bulk_ess": 1419.838904,
+            "ess_raw": 1420.537527
+          },
+          "logdet_per_N2": {
+            "mean": 0.002422330407,
+            "mcse": 6.376446672e-06,
+            "sd": 0.0002098014186,
+            "n_draws": 4800,
+            "nonzero_draws": 4800,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002999982,
+            "split_rhat_vehtari": 1.003059696,
+            "bulk_ess": 1075.281277,
+            "ess_raw": 1082.578448
+          }
+        }
+      }
+    ],
+    "suite_B2_20_det": [
+      {
+        "suite": "B2",
+        "model": "(2,0) traceless sub-ensemble + scalar determinant",
+        "N": 12,
+        "N_F": 96,
+        "N_S": 0,
+        "ratio_NS_NF": 0.0,
+        "origin_threshold": 4.0,
+        "matter_label": "Pure gravity",
+        "scalar_content": "0 real scalars",
+        "g2": -1.0,
+        "g4": 1.0,
+        "m2": 1.0,
+        "n_chains": 4,
+        "acc_rate_mean": 0.908984375,
+        "acc_rate_per_chain": [
+          0.9,
+          0.915625,
+          0.903125,
+          0.9171875
+        ],
+        "dt_frozen_per_chain": [
+          0.004681568482,
+          0.004622070104,
+          0.004712563478,
+          0.004596931076
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "mean_spec_var_H",
+          "tau2",
+          "eig_spread_AL",
+          "logdet_per_N2"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.019647578,
+        "max_all_split_rhat_vehtari": 1.019647578,
+        "observables": {
+          "mean_spec_var_H": {
+            "mean": 0.0832893482,
+            "mcse": 3.35976258e-05,
+            "sd": 0.0008862351206,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.008427164,
+            "split_rhat_vehtari": 1.00858297,
+            "bulk_ess": 690.61258,
+            "ess_raw": 695.7940906
+          },
+          "tau2": {
+            "mean": 0.3331573928,
+            "mcse": 0.0001343905032,
+            "sd": 0.003544940483,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.008427164,
+            "split_rhat_vehtari": 1.00858297,
+            "bulk_ess": 690.61258,
+            "ess_raw": 695.7940906
+          },
+          "eig_spread_AL": {
+            "mean": 0.9513766028,
+            "mcse": 0.0008406721142,
+            "sd": 0.0123679954,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.019783082,
+            "split_rhat_vehtari": 1.019647578,
+            "bulk_ess": 216.4479274,
+            "ess_raw": 216.443898
+          },
+          "logdet_per_N2": {
+            "mean": 0.2713034031,
+            "mcse": 8.98829915e-05,
+            "sd": 0.002398841951,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.008226706,
+            "split_rhat_vehtari": 1.008399325,
+            "bulk_ess": 706.7398434,
+            "ess_raw": 712.2758733
+          }
+        }
+      },
+      {
+        "suite": "B2",
+        "model": "(2,0) traceless sub-ensemble + scalar determinant",
+        "N": 12,
+        "N_F": 96,
+        "N_S": 4,
+        "ratio_NS_NF": 0.04166666667,
+        "origin_threshold": 4.0,
+        "matter_label": "SM",
+        "scalar_content": "Higgs doublet (4 real scalars)",
+        "g2": -1.0,
+        "g4": 1.0,
+        "m2": 1.0,
+        "n_chains": 4,
+        "acc_rate_mean": 0.905859375,
+        "acc_rate_per_chain": [
+          0.8890625,
+          0.9109375,
+          0.903125,
+          0.9203125
+        ],
+        "dt_frozen_per_chain": [
+          0.00476222315,
+          0.004606901362,
+          0.00475830247,
+          0.004616212557
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "mean_spec_var_H",
+          "tau2",
+          "eig_spread_AL",
+          "logdet_per_N2"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.0068229,
+        "max_all_split_rhat_vehtari": 1.0068229,
+        "observables": {
+          "mean_spec_var_H": {
+            "mean": 0.0826966541,
+            "mcse": 3.424220344e-05,
+            "sd": 0.0008558196867,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002981961,
+            "split_rhat_vehtari": 1.002909824,
+            "bulk_ess": 624.4279291,
+            "ess_raw": 624.6563204
+          },
+          "tau2": {
+            "mean": 0.3307866164,
+            "mcse": 0.0001369688137,
+            "sd": 0.003423278747,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002981961,
+            "split_rhat_vehtari": 1.002909824,
+            "bulk_ess": 624.4279291,
+            "ess_raw": 624.6563204
+          },
+          "eig_spread_AL": {
+            "mean": 0.9485360174,
+            "mcse": 0.0006966030058,
+            "sd": 0.01213794901,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.006411714,
+            "split_rhat_vehtari": 1.0068229,
+            "bulk_ess": 300.7324317,
+            "ess_raw": 303.6126967
+          },
+          "logdet_per_N2": {
+            "mean": 0.2696981275,
+            "mcse": 9.131532974e-05,
+            "sd": 0.002320679782,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.002937345,
+            "split_rhat_vehtari": 1.002873328,
+            "bulk_ess": 644.037423,
+            "ess_raw": 645.8669389
+          }
+        }
+      },
+      {
+        "suite": "B2",
+        "model": "(2,0) traceless sub-ensemble + scalar determinant",
+        "N": 12,
+        "N_F": 96,
+        "N_S": 68,
+        "ratio_NS_NF": 0.7083333333,
+        "origin_threshold": 4.0,
+        "matter_label": "Minimal PS",
+        "scalar_content": "one-bidoublet PS (68 real scalars)",
+        "g2": -1.0,
+        "g4": 1.0,
+        "m2": 1.0,
+        "n_chains": 4,
+        "acc_rate_mean": 0.903125,
+        "acc_rate_per_chain": [
+          0.8828125,
+          0.9265625,
+          0.9,
+          0.903125
+        ],
+        "dt_frozen_per_chain": [
+          0.004694080519,
+          0.004668275381,
+          0.004798003464,
+          0.004659020865
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "mean_spec_var_H",
+          "tau2",
+          "eig_spread_AL",
+          "logdet_per_N2"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.002228701,
+        "max_all_split_rhat_vehtari": 1.002228701,
+        "observables": {
+          "mean_spec_var_H": {
+            "mean": 0.07289455278,
+            "mcse": 2.204225556e-05,
+            "sd": 0.0008810573407,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000537075,
+            "split_rhat_vehtari": 1.000494727,
+            "bulk_ess": 1602.238471,
+            "ess_raw": 1597.703849
+          },
+          "tau2": {
+            "mean": 0.2915782111,
+            "mcse": 8.816902222e-05,
+            "sd": 0.003524229363,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000537075,
+            "split_rhat_vehtari": 1.000494727,
+            "bulk_ess": 1602.238471,
+            "ess_raw": 1597.703849
+          },
+          "eig_spread_AL": {
+            "mean": 0.9068587154,
+            "mcse": 0.000586879481,
+            "sd": 0.01301754394,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000447516,
+            "split_rhat_vehtari": 1.002228701,
+            "bulk_ess": 489.3117481,
+            "ess_raw": 491.9945066
+          },
+          "logdet_per_N2": {
+            "mean": 0.2425881732,
+            "mcse": 6.086350276e-05,
+            "sd": 0.002481914239,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 1.000552648,
+            "split_rhat_vehtari": 1.000508593,
+            "bulk_ess": 1666.428769,
+            "ess_raw": 1662.875197
+          }
+        }
+      },
+      {
+        "suite": "B2",
+        "model": "(2,0) traceless sub-ensemble + scalar determinant",
+        "N": 12,
+        "N_F": 96,
+        "N_S": 602,
+        "ratio_NS_NF": 6.270833333,
+        "origin_threshold": 4.0,
+        "matter_label": "GUT SO(10) 10_C + 126bar_C + 120 + 210",
+        "scalar_content": "20 + 252 + 120 + 210 = 602 real scalars",
+        "g2": -1.0,
+        "g4": 1.0,
+        "m2": 1.0,
+        "n_chains": 4,
+        "acc_rate_mean": 0.908984375,
+        "acc_rate_per_chain": [
+          0.8921875,
+          0.909375,
+          0.9046875,
+          0.9296875
+        ],
+        "dt_frozen_per_chain": [
+          0.003260638607,
+          0.003335667577,
+          0.003267580545,
+          0.003318900849
+        ],
+        "divergences": 0,
+        "estimable_primary_observables": [
+          "mean_spec_var_H",
+          "tau2",
+          "eig_spread_AL",
+          "logdet_per_N2"
+        ],
+        "constant_observables": [],
+        "max_primary_split_rhat_vehtari": 1.000676182,
+        "max_all_split_rhat_vehtari": 1.000676182,
+        "observables": {
+          "mean_spec_var_H": {
+            "mean": 0.002227161975,
+            "mcse": 4.766622483e-06,
+            "sd": 0.0001819820025,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9988545755,
+            "split_rhat_vehtari": 1.000676182,
+            "bulk_ess": 1437.579047,
+            "ess_raw": 1457.58995
+          },
+          "tau2": {
+            "mean": 0.008908647899,
+            "mcse": 1.906648993e-05,
+            "sd": 0.0007279280101,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9988545755,
+            "split_rhat_vehtari": 1.000669586,
+            "bulk_ess": 1437.579047,
+            "ess_raw": 1457.58995
+          },
+          "eig_spread_AL": {
+            "mean": 0.2380608796,
+            "mcse": 0.0003536862843,
+            "sd": 0.01417285178,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9998779387,
+            "split_rhat_vehtari": 1.000477198,
+            "bulk_ess": 1615.127601,
+            "ess_raw": 1605.750455
+          },
+          "logdet_per_N2": {
+            "mean": 0.00883965914,
+            "mcse": 1.877500839e-05,
+            "sd": 0.0007166824075,
+            "n_draws": 2560,
+            "nonzero_draws": 2560,
+            "constant_status": "estimable",
+            "split_rhat_raw": 0.9988552068,
+            "split_rhat_vehtari": 1.000644824,
+            "bulk_ess": 1437.446156,
+            "ess_raw": 1457.112918
+          }
+        }
+      }
+    ]
+  },
+  "all_passed": true
+}

@@ -1,0 +1,584 @@
+\pdfoutput=1
+\ifdefined\XeTeXversion\pdfoutput=0\relax\fi
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\SM}{\mathrm{SM}}
+\newcommand{\PS}{\mathrm{PS}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Herm}{\mathrm{Herm}}
+
+\newcommand{\AuthorName}{ruina37520198-a11y}
+\newcommand{\AuthorAffiliation}{Independent Researcher, Taiwan}
+
+\hypersetup{
+  pdftitle={Chiral Fermion Pfaffians, Interacting Scalar Backreaction, and Stability Selection in Matter-Coupled Barrett Matrix Geometries},
+  pdfauthor={ruina37520198-a11y}
+}
+
+\title{\large\bfseries Chiral Fermion Pfaffians, Interacting Scalar Backreaction,\\[3pt]
+and Stability Selection in Matter-Coupled\\[3pt]
+Barrett Matrix Geometries}
+
+\author{\normalsize \AuthorName\\[3pt]\small\emph{\AuthorAffiliation}\\[2pt]\small\href{https://orcid.org/0009-0005-2916-6121}{ORCID: 0009-0005-2916-6121}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\textbf{Inputs:} Continuing Paper~XI, we quantize dynamical chiral fermions and interacting $O(N_S)$ quartic scalar matrices on Barrett matrix geometries of signature $(p,q)$ ($1\le p+q\le 4$) tensored with the $96$-dimensional KO-dimension-$6$ Pati--Salam internal spectral triple $F$. \textbf{Results:} Across all $14$ Barrett signatures, six yield a skew-symmetric Chamseddine--Connes bilinear form on $(p,q)\otimes F$, and only four-dimensional $(4,0)$ and $(0,4)$ (total KO-dimension $2$) support a nonzero chiral Weyl Pfaffian. On $(4,0)\otimes F$ the full-space Pfaffian is non-negative for arbitrary chiral fluctuations, while the chiral Pfaffian satisfies $\mathrm{Pf}(M_+)=+\det(D^2)^{1/8}\ge 0$ (positive for invertible $D$, sign-free) when $D_{\mathrm{even}}$ commutes with $\gamma_F$, $D_F$, and an invertible $J_F$-real mass reference and $D_{\mathrm{odd}}=\Phi_M\otimes D_F$ with $\phi\succ 0$ (covering gravity, unbroken $SU(3)_c\times U(1)_{\mathrm{em}}$, and three-generation Yukawa/Majorana matrices via Schur-complement positivity). An exact finite-$N$ virial identity yields radial 4D convergence $N_S\le 104$, while a repeated-block reducible stratum enforces the sharper all-$N$ bound $N_S\le 8$, excluding minimal Pati--Salam ($68$) in the massless Gaussian limit and leaving only the Standard Model ($4$). Universal $2d_V$ spinor shielding raises the massive saddle threshold to $8$ in 4D while ultralight fermions dominate via $\langle\mu^{-2}\rangle_F$; $O(N_S)$ quartic couplings generate a mass gap curing all massless IR singularities, confirmed by quadrature, gap equations, and sign-free 4D HMC. \textbf{Limitations:} Indefinite real Higgs fields trigger $\mathbb{Z}_2$ Pfaffian flips, while chiral $SU(2)_L$, chiral $U(1)$, broken $SU(2)_V$, and non-commuting multi-Higgs fields induce complex phases; ensembles remain finite-$N$ Euclidean.
+\end{abstract}
+
+\noindent\textbf{Keywords:} random noncommutative geometry, Barrett matrix geometries, chiral Pfaffian sign problem, interacting scalar matrices, virial identity, Hamiltonian Monte Carlo\\[3pt]
+\noindent\textbf{MSC 2020:} 58B34, 15B52, 81T25, 81T17
+
+\section{Introduction and scope}\label{sec:intro}
+
+Paper~XI~\cite{XI} initiated a non-perturbative matrix-ensemble program (Part~II of the series) by tensoring Barrett's finite real spectral triples~\cite{Barrett2015} of signature $(p,q)$ ($1\le p+q\le 4$) with the $96$-dimensional KO-dimension-$6$ three-generation Pati--Salam internal spectral triple $F$~\cite{ChamseddineConnesVanSuijlekom2013,VIII,IX}. That work separated three matter backreaction mechanisms---a frozen internal Dirac operator $D_F$, a single dynamical internal amplitude, and $N_S$ free Gaussian scalar matrices coupled through the commutator Laplacian $\Delta_D$---and showed that free Gaussian scalars exert an attractive non-polynomial determinant force whose origin-curvature thresholds ($N_S/N_F=2$ on one-dimensional geometries and $4$ on traceless $(2,0)$ at $g_2=-1$, $m_S^2=1$) produce $102.9\times$ and $37.4\times$ spectral collapse at the $602$-scalar $SO(10)$ content.
+
+Two fundamental physical ingredients were left absent from the matter measure of Paper~XI: \emph{dynamical quantum fermions}, whose Grassmann integral yields a positive-power Pfaffian or determinant that \emph{repels} Dirac eigenvalues away from zero, and \emph{quartic scalar self-interactions} $\lambda_S\Tr\phi^4$, which enter every realistic Higgs or grand-unified scalar potential and can dynamically regulate infrared fluctuations. Moreover, the scalar collapse study of Paper~XI tested only one- and two-dimensional matrix geometries, leaving four-dimensional $(4,0)$ untested.
+
+The present paper resolves all three questions within the finite-dimensional Barrett--Pati--Salam framework. Our main results are organized into four theorems (Sections~\ref{sec:pfaffian}--\ref{sec:phi4}, summarized in Table~\ref{tab:roadmap}) and a sign-problem-free four- and two-dimensional CPU Hamiltonian Monte Carlo (HMC) verification suite (Section~\ref{sec:hmc}):
+
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\roman{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Chiral Pfaffians and the three-tier sign-problem dichotomy} (Theorem~\ref{thm:pfaffian}). Across all $14$ signatures $(p,q)\otimes F$ ($1\le p+q\le 4$), the Chamseddine--Connes bilinear form $\frac{1}{2}\langle J\psi,D\psi\rangle$ is skew-symmetric for exactly six signatures and nonzero on the chiral subspace $\Hcal_+$ exclusively for four-dimensional $(4,0)$ and $(0,4)$ ($s_{\mathrm{tot}}=2$, $\epsilon''=-1$). While the doubled full-space Pfaffian on all four even skew signatures is non-negative for arbitrary $J$-compatible $\gamma_{\mathrm{tot}}$-anticommuting fluctuations, the physical chiral Pfaffian on $(4,0)\otimes F$ splits into three algebraic tiers: non-negative ($\Pf(M_+)=+\det(D_{\mathrm{fl}}^2)^{1/8}\ge 0$, strictly positive for invertible $D_{\mathrm{fl}}$) whenever $D_{\mathrm{even}}$ commutes with $\gamma_F$, $D_F$, and an invertible $J_F$-real $\gamma_F$-anticommuting reference operator $\widetilde{D}_F$ (covering gravity, unbroken $SU(3)_c\times U(1)_{\mathrm{em}}$, complex three-generation Yukawa and Majorana couplings, and any positive-definite spatial real Higgs modulus $\phi\succ 0$); purely real with possible $\mathbb{Z}_2$ sign flips for indefinite spatial real Higgs matrices; and susceptible to genuine complex phases for chiral $SU(2)_L$ (even at $D_F=0$), chiral $U(1)$, mass-broken $SU(2)_V$ ($Y_u\neq Y_d$), or non-commuting multi-Higgs fields.
+  \item \emph{Exact finite-$N$ virial law and massless stability selection} (Theorem~\ref{thm:virial}). On $(4,0)\otimes F$, the chiral Pfaffian at $D_F=0$ scales homogeneously as $\alpha^{N_F N^2}$ under $D_M\mapsto\alpha D_M$. Radial dilation yields an exact finite-$N$ virial identity for the double-trace saddle action at all $m_S>0$ or $\lambda_S>0$ (and a corresponding microscopic virial identity for explicit coupled scalars). In the massless traceless-scalar Gaussian limit, radial origin integrability on an irreducible ray requires $N_S<8+N_F N^2/(N^2-1)$, holding for all $N\ge 2$ if and only if $N_S\le N_F+8=104$. Crucially, however, an explicit repeated-block reducible stratum $X_a=x_a\mathrm{diag}(1,\dots,1,-(N-1))$ has ambient codimension $c=M(N^2-2)-2(N-1)$ and $q=(N-1)^2$ extra zero modes of $\Delta_D$ (for $M\ge 2$) while keeping $D_M$ invertible on $(4,0)$ for $N\ge 3$. Since $c-8q=14N-22>0$ for all $N\ge 3$ ($c/q\to 8$ from above), transverse integrability imposes the sharper necessary all-$N$ condition $N_S\le 8$: every $N_S\ge 9$ diverges for sufficiently large $N$ (with minimal Pati--Salam $N_S=68$ already diverging at all $N\ge 3$), leaving only the Standard Model ($N_S=4$) among the physical benchmarks surviving all three tested massless necessary conditions.
+  \item \emph{Universal $2d_V$ spinor shielding and ultralight-fermion dominance} (Theorem~\ref{thm:competition}). Across all five benchmark signatures $(1,0)$, $(0,1)$, $(2,0)$, $(1,1)$, and $(4,0)$, the massive saddle origin-curvature threshold obeys $(N_S/N_F)_{\mathrm{crit}}^{(p,q)}=2d_V m_{\mathrm{eff},0}^2(-g_2+\kappa_F\langle\mu^{-2}\rangle_F)$. Four-dimensional spinor multiplicity $d_V=4$ doubles the two-dimensional threshold to $2d_V=8>602/96$, shielding massive $602$-scalar $SO(10)$ at $m_S^2=1$, whereas dynamical fermions invert the heavy-fermion $r$-dominance of Paper~XI to ultralight-fermion $\langle\mu^{-2}\rangle_F$ dominance. On anticommutator $(1,0)$ ($D_M=\{H,\cdot\}$), unconstrained pure gravity already exhibits asymmetric $\Tr H\neq 0$ eigenvalue-potential stationary points, which a prescribed positive fermion-determinant weight ($\kappa_F=1/4$) further deepens while finite-$N$ reflection symmetry enforces $\langle\Tr H\rangle=0$.
+  \item \emph{Interacting $O(N_S)$ quartic scalar backreaction} (Theorem~\ref{thm:phi4}). Adding $O(N_S)$-invariant double-trace or single-trace quartic self-interaction $\lambda_S>0$ dynamically generates the saddle mass $m_{\mathrm{eff},0}^2=\frac{1}{2}(m_S^2+\sqrt{m_S^4+4\lambda_S})$, completely curing all massless $m_S^2\to 0$ origin and reducible-locus singularities ($m_{\mathrm{eff},0}^2=\sqrt{\lambda_S}>0$) and rescuing $602$-scalar collapse at perturbative coupling ($\lambda_S>\lambda_{\mathrm{crit}}\approx 0.8900$ on $(2,0)$ at $m_S^2=1$, $\lambda_S>\lambda_{\mathrm{crit}}\approx 0.4185$ on $(4,0)$ at $m_S^2=0.25$). Adaptive quadrature along the vertical steepest-descent line confirms $3.16\times 10^{-5}$ saddle-action relative error ($5.22\times 10^{-9}$ at one loop) at $N_S=602$, while the single-trace matrix gap equation converges to $m_{\mathrm{eff},0}^2$ at $D_M=0$ and develops non-uniform dressing (capable of either bulk-enhanced or edge-enhanced ordering) on inhomogeneous spectra.
+\end{enumerate}
+
+\paragraph{Scope and relation to Part~I.}
+As Part~II of this research program, Paper~XII is mathematically self-contained inside finite-dimensional Euclidean Barrett matrix geometries~\cite{Barrett2015,BarrettGlaser2016,KhalkhaliPagliaroli2021,PerezSanchez2022,XI}. It makes no continuum-limit claim connecting finite-$N$ matrix ensembles to the Lorentzian causal diamonds of Papers~I--VII or the continuum renormalization group of Papers~VIII--X~\cite{VIII,IX,X}; it imports from Papers~VIII--IX~\cite{VIII,IX} only the algebraic representation of the $96$-dimensional KO-dimension-$6$ internal triple $F$ and the benchmark real-scalar counts $N_S\in\{4,68,188,602\}$. All four theorems (Sections~\ref{sec:pfaffian}--\ref{sec:phi4}) are verified deterministically without Monte Carlo sampling by Scripts~1 and~2; Section~\ref{sec:hmc} (Script~3) supplies independent non-perturbative finite-$N$ HMC confirmation, including a direct un-integrated coupled $(H,\phi)$ check against the Hubbard--Stratonovich saddle action.
+
+\begin{table}[t]
+\centering
+\caption{Roadmap of Paper~XII: four exact analytic theorems (verified without Monte Carlo by Scripts~1 and~2) and the sign-problem-free four- and two-dimensional CPU HMC verification suite (Script~3).}
+\label{tab:roadmap}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{2.3cm}p{5.4cm}p{5.1cm}p{1.8cm}@{}}
+\toprule
+Result & Core statement & Quantitative content & Script \\
+\midrule
+Thm.~\ref{thm:pfaffian} (Sec.~\ref{sec:pfaffian}) &
+Chamseddine--Connes Pfaffian classification across $14$ $(p,q)\otimes F$ signatures; three-tier chiral dichotomy. &
+$6$ skew, $8$ sym ($0.0$ err), $2$ chiral ($(4,0),(0,4)$); Tier~1 global Schur $\ge 0.415$; Tier~2 seed~$501$ $\pm 1$ flip; Tier~3 $\mathrm{CPLX}$ witnesses. &
+Script~1 \\
+\addlinespace[2pt]
+Thm.~\ref{thm:virial} (Sec.~\ref{sec:virial}) &
+Exact finite-$N$ virial identity; radial origin bound $N_S\le 104$; repeated-block obstruction $N_S\le 8$. &
+$K=N_F N^2$ ($<4.2\times 10^{-13}$); endpoints $8,9,104,105$; repeated-block $c/q\to 8^+$ excludes PS~$68$ at $N\ge 3$. &
+Script~1 \\
+\addlinespace[2pt]
+Thm.~\ref{thm:competition} (Sec.~\ref{sec:competition}) &
+Universal $2d_V$ spinor shielding, light-fermion $\langle\mu^{-2}\rangle_F$ dominance, $(1,0)$ saddle competition. &
+$14$ generators across $5$ sigs ($1.8\times 10^{-15}$); $N=32$ $(1,0)$ Newton saddles ($<8\times 10^{-15}$); $14.9\times$ $\kappa_F=\frac{1}{4}$ lift ($\mu=0.25$). &
+Script~2 \\
+\addlinespace[2pt]
+Thm.~\ref{thm:phi4} (Sec.~\ref{sec:phi4}) &
+Double-trace and single-trace $O(N_S)$ $\phi^4$ gap equations, massless IR cure, steepest-descent quadrature. &
+$m_{\mathrm{eff},0}^2=\sqrt{\lambda_S}$; $N_S=602$ action err $3.16\times 10^{-5}$ ($5.22\times 10^{-9}$ 1-loop); non-uniform single-trace dressing. &
+Script~2 \\
+\addlinespace[2pt]
+HMC suite (Sec.~\ref{sec:hmc}) &
+Sign-free 4D $(4,0)$ and 2D $(2,0)$ CPU HMC: $g_2=0$ fermion condensate, 4D shielding, $\phi^4$ rescue, direct $(H,\phi)$ check. &
+$80$ chains ($20$ points $\times 4$), $0$ divergences, primary $\widehat{R}\le 1.0183$, virial $|z|\le 2.23$, C5/C6 $\tau_2$ diff $2.9\times 10^{-4}$. &
+Script~3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Chiral fermion Pfaffians and the sign-problem dichotomy}\label{sec:pfaffian}
+
+\subsection{Product real spectral triples and the Chamseddine--Connes bilinear form}
+
+Let $(\Acal_M,\Hcal_M,D_M,J_M,\gamma_M)$ be a Barrett matrix geometry~\cite{Barrett2015} of signature $(p,q)$ ($1\le p+q\le 4$) on $\Hcal_M=V\otimes M_N(\mathbb{C})$ with Clifford dimension $d_V=2^{\lfloor(p+q)/2\rfloor}$ and KO-dimension $s_M=(q-p)\bmod 8$. In the exact Gaussian-integer representation of Paper~XI~\cite{XI}, $J_M=U_M K$ with $U_M=C\otimes S_N$ ($S_N$ the matrix transpose swap on $M_N(\mathbb{C})$), and
+\begin{equation}\label{eq:DM}
+  D_M = \sum_{a=1}^{n_H} W_a\otimes\{H_a,\cdot\} + \sum_{b=1}^{n_L} (i W_b')\otimes[i K_b,\cdot],
+\end{equation}
+where $H_a\in\Herm(N)$ and $K_b\in\Herm_0(N)$ (traceless Hermitian $N\times N$ matrices). We tensor $(\Acal_M,\Hcal_M,D_M,J_M,\gamma_M)$ with the $n_g$-generation KO-dimension-$6$ Pati--Salam internal spectral triple $F=(\Acal_F,\Hcal_F,D_F,J_F,\gamma_F)$ of complex dimension $N_F=32 n_g$ ($N_F=96$ for $n_g=3$, with $J_F=U_F K$, $J_F^2=+\one$, $J_F D_F=+D_F J_F$, $J_F\gamma_F=-\gamma_F J_F$, and $\{D_F,\gamma_F\}=0$). By Theorem~2.1 of Paper~XI, the product triple has KO-dimension $s_{\mathrm{tot}}=(s_M+6)\bmod 8$, real structure $J=U K=J_M\otimes(J_F\gamma_F^b)$ with twist $b=1\iff s_M\in\{2,3,6,7\}$, total Dirac operator $D_{\mathrm{tot}}=D_M\otimes\one_F+\gamma_M\otimes D_F$ (even $p+q$) or $D_M\otimes\gamma_F+\one_M\otimes D_F$ (odd $p+q$), and chirality $\gamma_{\mathrm{tot}}=\gamma_M\otimes\gamma_F$ for even $p+q$.
+
+In Euclidean noncommutative geometry~\cite{Connes1996,Barrett2007,ChamseddineConnes2007}, the fermionic action for a Grassmann-valued spinor $\psi$ on a real spectral triple $(\Hcal,D,J,\gamma)$ is the bilinear form
+\begin{equation}\label{eq:SF}
+  S_F[\psi] = \frac{1}{2}\langle J\psi, D\psi\rangle = \frac{1}{2}\psi^T M \psi, \qquad M \equiv U^\dagger D,
+\end{equation}
+where $\langle u,v\rangle=u^\dagger v$ is conjugate-linear in the first entry. Using $D=D^\dagger$, $U U^*=\epsilon\one$, and $U D^*=\epsilon' D U$, the transpose of $M$ obeys
+\begin{equation}\label{eq:M-transpose}
+  M^T = D^T U^* = D^* (\epsilon U^\dagger) = \epsilon\epsilon' U^\dagger D U U^\dagger = (\epsilon\epsilon')\,M.
+\end{equation}
+Thus $S_F[\psi]$ is non-vanishing for Grassmann variables only if $\epsilon\epsilon'=-1$, in which case integrating out $\psi$ produces the Pfaffian $\Pf(M)$. When the triple is even with grading $\gamma$ ($\{D,\gamma\}=0$, $J\gamma=\epsilon''\gamma J$), restricting $\psi$ to the physical chiral subspace $\Hcal_+=\{\psi:\gamma\psi=+\psi\}$ yields $M_+=P_+^T M P_+$, which can be nonzero if and only if $J$ maps $\Hcal_+$ to $\Hcal_-$ (matching $D:\Hcal_+\to\Hcal_-$), i.e., $\epsilon''=-1$.
+
+\subsection{Three-tier sign-problem dichotomy}
+
+\begin{theorem}[Pfaffian classification and three-tier sign-problem dichotomy]\label{thm:pfaffian}
+Consider the $14$ product real spectral triples $(p,q)\otimes F$ ($1\le p+q\le 4$) with $n_g$-generation KO-dimension-$6$ Pati--Salam internal triple $F$ ($N_F=32 n_g$) and self-adjoint $J$-compatible fluctuated Dirac operators $D_A = D_{\mathrm{tot}} + A + \epsilon' J A J^{-1}$ (preserving $\{D_A,\gamma_{\mathrm{tot}}\}=0$ for even $p+q$).
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{KO-dimension selection.} Exactly six of the $14$ product signatures have $\epsilon\epsilon'=-1$ ($s_{\mathrm{tot}}\in\{1,2,3,4\}$): $(2,0)$, $(0,3)$, $(3,0)$, $(0,4)$, $(3,1)$, and $(4,0)$. The remaining eight have $\epsilon\epsilon'=+1$ ($M^T=+M$), so $\langle J\psi,D\psi\rangle\equiv 0$ identically for Grassmann spinors. Among the four even skew product signatures, $(2,0)$ and $(3,1)$ ($s_{\mathrm{tot}}=4,\ \epsilon''=+1$) have $\Pf(M_+)\equiv 0$, leaving \emph{only} four-dimensional Euclidean $(4,0)\otimes F$ and $(0,4)\otimes F$ ($s_{\mathrm{tot}}=2,\ \epsilon''=-1$) with a non-vanishing chiral Weyl Pfaffian.
+  \item \emph{Pure Barrett skew signatures and full-space positivity.} Without $F$, $s_M=(q-p)\bmod 8\in\{1,2,3,4\}$ selects seven pure-skew Barrett signatures: $(0,1)$, $(0,2)$, $(0,3)$, $(0,4)$, $(1,2)$, $(1,3)$, and $(4,0)$. In the fixed Gaussian-integer basis of~\cite{XI}, $(0,1)$ and $(0,2)$ have structural kernels ($\Pf\equiv 0$), $(1,2)$ and $(1,3)$ admit non-vanishing anticommutator Pfaffians, $(0,4)$ satisfies $\Pf(U_M^\dagger D_M)>0$ for invertible $D_M$ at all $N\ge 1$, $(4,0)$ satisfies $\mathrm{sgn}\,\Pf(U_M^\dagger D_M)=(-1)^N$ for invertible $D_M$, and $(0,3)$ has indefinite signs lying in $i\mathbb{R}$ at odd $N$ and $\mathbb{R}$ at even $N$ (hence real indefinite after fixed $i^{N\bmod 2}$ rephasing). Upon tensoring with $F$, the unfluctuated product operator $D_{\mathrm{tot}}$ satisfies $\Pf(U^\dagger D_{\mathrm{tot}})=+\det(D_{\mathrm{tot}}^2)^{1/4}\ge 0$ across all six skew product signatures for all $N\ge 1$. Moreover, on all four \emph{even} skew product signatures ($(4,0),(0,4)$ with $s_{\mathrm{tot}}=2$ and $(2,0),(3,1)$ with $s_{\mathrm{tot}}=4$), the doubled full-space Pfaffian satisfies $\Pf(U^\dagger D_A)=+\det(D_A^2)^{1/4}\ge 0$ for \emph{arbitrary} self-adjoint $J$-compatible $\gamma_{\mathrm{tot}}$-anticommuting fluctuations $D_A$ (including chiral gauge fields). On the two ungraded odd skew signatures $(0,3)\otimes F$ and $(3,0)\otimes F$, arbitrary $J$-compatible perturbations breaking the product doublet structure can flip the real sign.
+  \item \emph{Three-tier chiral Pfaffian hierarchy on $(4,0)\otimes F$ and $(0,4)\otimes F$.} Let $D_{\mathrm{fl}}=D_{\mathrm{even}}+\gamma_V\otimes D_{\mathrm{odd}}$ on $(4,0)\otimes F$ (or $(0,4)\otimes F$), where $\gamma_M=\gamma_V\otimes\one_{M_N}$, $\{D_{\mathrm{even}},\gamma_M\otimes\one_F\}=0$, and $D_{\mathrm{even}}$, $D_{\mathrm{odd}}$ are self-adjoint and $J$-commuting.
+  \begin{description}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item[Tier~1 (sufficient criterion for zero sign problem):] Suppose there exists an \emph{invertible} self-adjoint internal operator $\widetilde{D}_F$ with $\{\widetilde{D}_F,\gamma_F\}=0$ and $[J_F,\widetilde{D}_F]=0$ such that $[D_{\mathrm{even}},\gamma_F]=0$, $[D_{\mathrm{even}},D_F]=0$, and $[D_{\mathrm{even}},\widetilde{D}_F]=0$ (enforcing left--right vector-like intertwining even on $\ker D_F$; when $D_F$ is invertible one may take $\widetilde{D}_F=D_F$), while $D_{\mathrm{odd}}=\Phi_M\otimes D_F$ with $\Phi_M=\frac{1}{2}\{\phi,\cdot\}$ for any \emph{positive-definite} Hermitian spatial Higgs modulus $\phi\succ 0$ and \emph{arbitrary} $n_g$-generation complex non-diagonal Yukawa matrices $(Y_u,Y_d,Y_\nu,Y_e)$ and complex symmetric Majorana matrix $M_R$. This includes all fluctuating Barrett geometries $D_M$, unbroken $M_3(\mathbb{C})$ color $SU(3)_c$, unbroken $U(1)_{\mathrm{em}}$ inner fluctuations generated by the skew-Hermitian element $T_{\mathrm{em}}\in\pi_F(\Acal_{\SM})$ (with $[T_{\mathrm{em}},D_F]=0$ and $T_{\mathrm{em}}+J_F T_{\mathrm{em}}J_F^{-1}=i Q_{\mathrm{em}}$), their simultaneous combination, and vector $SU(2)_V$ at $D_F=0$. Then in the fixed archival basis ordering of~\cite{XI} (with basis-independent constancy of the real sign),
+    \begin{equation}\label{eq:tier1}
+      \Pf(M_+) = +\det(D_{\mathrm{fl}}^2)^{1/8} \ge 0,
+    \end{equation}
+    with strict positivity $\Pf(M_+)>0$ whenever $D_{\mathrm{fl}}$ is invertible (in particular whenever $D_F$ is invertible and $\phi\succ 0$).
+    \item[Tier~2 (strictly real with possible $\mathbb{Z}_2$ sign flips):] Under the same vector-like condition on $D_{\mathrm{even}}$, for any Hermitian spatial matrix $\phi\in\Herm(N)$ (including indefinite $\phi$), $\Pf(M_+)\in\mathbb{R}$ remains strictly real ($\operatorname{Im}\Pf(M_+)=0$). When $\phi$ is indefinite and $D_F\neq 0$, Kramers-pair zero crossings can occur and flip $\mathrm{sgn}\,\Pf(M_+)\in\{\pm 1\}$ (and invertible indefinite $\phi$ can even render $\Phi_M$ singular if two eigenvalues sum to zero).
+    \item[Tier~3 (complex-phase witnesses):] Relaxing the Tier~1 intertwining conditions via chiral weak $\mathbb{H}_L$ ($SU(2)_L$, both at $D_F\neq 0$ and at $D_F=0$ where $[A_L,\gamma_F]=0$ holds yet no invertible $\widetilde{D}_F$ commutes with $A_L$), chiral $\mathbb{C}$ ($U(1)_{R/\mathrm{lep}}$), mass-broken vector $SU(2)_V$ ($Y_u\neq Y_d$), or generic non-commuting spatial multi-Higgs fields $\Phi_1\otimes D_{F1}+\Phi_2\otimes D_{F2}$ can induce genuine complex phases $\Pf(M_+)\in\mathbb{C}\setminus\mathbb{R}$.
+  \end{description}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) follows from~\eqref{eq:M-transpose} and the KO-dimension sign table for $s_{\mathrm{tot}}=(q-p+6)\bmod 8$, since $\epsilon\epsilon'=-1$ holds precisely for $s_{\mathrm{tot}}\in\{1,2,3,4\}$ and $\epsilon''=-1$ uniquely selects $s_{\mathrm{tot}}=2$ among even skew triples ($(4,0)$ and $(0,4)$).
+
+For Part~(b) on even $s_{\mathrm{tot}}=2$, $J$ maps $\Hcal_+\to\Hcal_-$ while $D_A$ maps $\Hcal_\pm\to\Hcal_\mp$, so $M_{\mathrm{full}}=U^\dagger D_A$ is block diagonal on $\Hcal_+\oplus\Hcal_-$. Let $\{e_j\}_{j=1}^{m}$ ($m=2 N_F N^2$) be the archival coordinate orthonormal basis of $\Hcal_+$ and define the $J$-paired orthonormal basis $f_j=J e_j=U e_j^*$ of $\Hcal_-$. Using $J D_A=D_A J$ and antiunitarity $\langle J x, J y\rangle=\langle y,x\rangle$,
+\[
+  (M_-)_{jk} = \langle J f_j, D_A f_k\rangle = \langle J f_j, J D_A e_k\rangle = \langle D_A e_k, f_j\rangle = \langle J e_j, D_A e_k\rangle^* = (M_+^*)_{jk}.
+\]
+Hence in the $J$-paired basis $W_{\mathrm{pair}}=[E_+, U E_+^*]$, $M_{\mathrm{full}}^{\mathrm{pair}}=M_+\oplus M_+^*$ has $\Pf(M_{\mathrm{full}}^{\mathrm{pair}})=\Pf(M_+)\Pf(M_+^*)=|\Pf(M_+)|^2\ge 0$. Transforming back to the fixed archival tensor-product basis changes $\Pf$ by $\det(W_{\mathrm{pair}})^{-1}$; writing $W_{\mathrm{pair}}=[E_+,E_-]\,\mathrm{diag}(\one_m, E_-^\dagger U E_+^*)$, the $16 n_g$-fold internal multiplicity (a multiple of $4$, since $16 n_g\equiv 0\pmod 4$) makes both the chirality permutation determinant and $\det(E_-^\dagger U E_+^*)$ fourth powers of Gaussian-integer units in $\{\pm 1,\pm i\}$, giving $\det(W_{\mathrm{pair}})=+1$ (directly verified to $<10^{-12}$ in Script~1 at $N=1,2$ on $(4,0)$ and $(0,4)$), hence $\Pf(M_{\mathrm{full}})=|\Pf(M_+)|^2=+\det(D_A^2)^{1/4}\ge 0$ in the archival basis (note that the overall $+$ sign refers to this fixed basis ordering, while constancy of the sign is basis-independent).
+
+For pure $(4,0)$ and $(0,4)$ ($s_M=4,\ \epsilon_M=-1,\ \epsilon'_M=\epsilon''_M=+1$), writing $D_M=\bigl(\begin{smallmatrix}0&B^\dagger\\B&0\end{smallmatrix}\bigr)$ and $U_M=\mathrm{diag}(u_+,u_-)$ in the ordered $\gamma_M$-eigenbasis ($m=2N^2$) gives $\Pf(U_M^\dagger D_M)=(-1)^{m(m-1)/2}\det(u_-^\dagger)\det(B)$, where $(-1)^{m(m-1)/2}=(-1)^N$ and $\det(u_-^\dagger)=(\det C_-^\dagger)^{N^2}=(-1)^N$ cancel to $+1$. Because $J_M$ defines quaternionic structures $J_{M,\pm}=u_\pm K$ on $\Hcal_{M,\pm}$ commuting with $D_M$, $B:\Hcal_{M,+}\to\Hcal_{M,-}$ is quaternionic-linear; since $\mathrm{GL}_{N^2}(\mathbb{H})$ is path-connected, $\mathrm{sgn}\,\det(B)$ is constant across all invertible $D_M$ and evaluates at $H_1=\one_N$ to $(\det b_1)^{N^2}$, yielding $(-1)^N$ on $(4,0)$ and $+1$ on $(0,4)$. For pure $(0,3)$ ($s_M=3$, $\epsilon_M=-1$, $\epsilon'_M=+1$, $U_M=\sigma_2\otimes S_N$), $J_M D_M=D_M J_M$ with $J_M^2=-\one$ pairs eigenvalues into $N^2$ real Kramers doublets $\{v_k,J_M v_k\}$; in this orthonormal Kramers basis $W_K$, the Pfaffian is real ($\prod_k\lambda_k\in\mathbb{R}$) while $W_K^T U_M^\dagger W_K=\bigoplus_k\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$ (since $\langle J_M v_k,J_M v_k\rangle=+1$) gives $(\det W_K)^2=\det(U_M)=(\det\sigma_2)^{N^2}(\det S_N)^2=(-1)^N$, proving $\Pf(U_M^\dagger D_M)\in i^{N\bmod 2}\mathbb{R}$ for every $N\ge 1$. Moreover, both signs occur for every $N\ge 1$: taking only the identity-spin anticommutator generator with $H=\mathrm{diag}(h_1,\dots,h_N)$ gives Pfaffian ratio $2^{-N^2}\prod_{i,j=1}^N(h_i+h_j)$ relative to $H=\one_N$, which is strictly negative at $h_1=-\frac{1}{2}$, $h_2=\dots=h_N=1$ (where $h_1+h_1=-1$ while all other sums are $+\frac{1}{2}$ or $+2$). On even $s_{\mathrm{tot}}=4$ ($(2,0)\otimes F$ and $(3,1)\otimes F$), the quaternionic-linear factorization has half-dimension $m=16 n_g d_V N^2\equiv 0\pmod 4$ and $16 n_g$-fold internal doubling, fixing the orientation sign to $+1$ for arbitrary $J$-compatible $\gamma_{\mathrm{tot}}$-anticommuting $D_A$. For unfluctuated $D_{\mathrm{tot}}$ on the odd skew signatures $(0,3)\otimes F$ and $(3,0)\otimes F$, decomposing $D_F$ via a $J_F$-real positive eigenbasis splits $\Pf(U^\dagger D_{\mathrm{tot}})$ into $16 n_g$ decoupled identical-form blocks (each deformable to an invertible massive reference with common basis sign $\sigma_{\mathrm{odd}}$), canceling $\sigma_{\mathrm{odd}}^{16 n_g}=+1$; arbitrary non-product $J$-compatible perturbations break this doubling and can flip the sign.
+
+For Part~(c), Tier~1, define $D_\varepsilon\equiv D_F+\varepsilon\widetilde{D}_F$ and $D_{\mathrm{fl},\varepsilon}\equiv D_{\mathrm{even}}+\gamma_V\otimes\Phi_M\otimes D_\varepsilon$ for $\varepsilon>0$. Because $\det(D_F+\varepsilon\widetilde{D}_F)$ is a polynomial in $\varepsilon$ with nonzero leading coefficient $\det\widetilde{D}_F\neq 0$, there exist arbitrarily small $\varepsilon>0$ for which $D_\varepsilon$ is \emph{invertible}, self-adjoint, $\gamma_F$-anticommuting, $J_F$-commuting, and satisfies $[D_{\mathrm{even}},D_\varepsilon]=0$ (without assuming $[D_F,\widetilde{D}_F]=0$). Fix such an $\varepsilon>0$ (taking $\varepsilon=0$ when $D_F$ itself is already invertible). Because $J_F^2=+\one$, $[J_F,D_\varepsilon]=0$, and $\{D_\varepsilon,\gamma_F\}=0$, the strictly positive eigenspace of $D_\varepsilon$ has exact dimension $N_F/2=16 n_g$ and admits a $J_F$-real orthonormal eigenbasis $\{u_\alpha\}_{\alpha=1}^{16 n_g}$ ($D_\varepsilon u_\alpha=\mu_\alpha u_\alpha$ with $\mu_\alpha>0$, $J_F u_\alpha=+u_\alpha$). Defining the chiral basis $e_{\alpha,\pm}=\frac{1}{\sqrt{2}}(u_\alpha\pm\gamma_F u_\alpha)\in\Hcal_{F,\pm}$ gives $D_\varepsilon e_{\alpha,\pm}=\mu_\alpha e_{\alpha,\mp}$ and $J_F e_{\alpha,\pm}=e_{\alpha,\mp}$, i.e., in complex coordinates $U_F^\dagger e_{\alpha,\pm}=e_{\alpha,\mp}^*$. In the orthonormal basis $W_{\mathrm{ch}}=[W_+,W_-]$ of $\Hcal_+=(\Hcal_{M,+}\otimes\Hcal_{F,+})\oplus(\Hcal_{M,-}\otimes\Hcal_{F,-})$ built from $\{e_{\alpha,\pm}\}$, the intertwining conditions $[D_{\mathrm{even}},\gamma_F]=[D_{\mathrm{even}},D_\varepsilon]=0$ imply that $U_F^\dagger$ maps $e_{\alpha,+}\mapsto e_{\alpha,-}^*$ while $D_{\mathrm{even}}$ acts identically across the paired chiralities, so the chiral bilinear matrix takes the exact global form
+\begin{equation}\label{eq:H-alpha}
+  M_+^{\mathrm{ch}} = U_{\mathrm{eff}}^\dagger H_{\mathrm{tot}}, \qquad H_{\mathrm{tot}} = \begin{pmatrix} M_{\mathrm{pos}} & B_{\mathrm{tot}}^\dagger \\ B_{\mathrm{tot}} & -M_{\mathrm{pos}} \end{pmatrix} = H_{\mathrm{tot}}^\dagger,
+\end{equation}
+where $U_{\mathrm{eff}}=\mathrm{diag}(u_+\otimes\one_{16 n_g}, u_-\otimes\one_{16 n_g})$ defines a quaternionic structure $J_{\mathrm{eff}}=U_{\mathrm{eff}}K$ ($J_{\mathrm{eff}}^2=-\one$) commuting with $H_{\mathrm{tot}}$, and $M_{\mathrm{pos}}=\Phi\otimes\Lambda_\varepsilon$ with $\Phi=\one_{2}\otimes\Phi_M$ and $\Lambda_\varepsilon=\mathrm{diag}(\mu_1,\dots,\mu_{16 n_g})\succ 0$. Every eigenvalue $\lambda$ of $H_{\mathrm{tot}}$ is therefore real and Kramers-doubled $\{v,J_{\mathrm{eff}}v\}$, on which $\langle J_{\mathrm{eff}}\cdot,H_{\mathrm{tot}}\cdot\rangle=\bigl(\begin{smallmatrix}0&\lambda\\-\lambda&0\end{smallmatrix}\bigr)$, proving $\Pf(M_+)\in\mathbb{R}$ for every Hermitian $\Phi$ (establishing reality in both Tier~1 and Tier~2). Now suppose $\phi\succ 0$ (hence $\Phi\succ 0$ and $M_{\mathrm{pos}}\succ 0$) and let $H_{\mathrm{tot}}(u,v)^T=0$. Solving the top block gives $u=-M_{\mathrm{pos}}^{-1}B_{\mathrm{tot}}^\dagger v$, and substituting into the bottom block yields
+\begin{equation}\label{eq:schur}
+  \left(B_{\mathrm{tot}} M_{\mathrm{pos}}^{-1} B_{\mathrm{tot}}^\dagger + M_{\mathrm{pos}}\right)v = 0.
+\end{equation}
+Because $M_{\mathrm{pos}}\succ 0$, the global Schur complement $B_{\mathrm{tot}}M_{\mathrm{pos}}^{-1}B_{\mathrm{tot}}^\dagger+M_{\mathrm{pos}}$ is \emph{strictly positive definite} for every $B_{\mathrm{tot}}$ (including $[D_M,\Phi_M]\neq 0$ and combined unbroken color $M_3(\mathbb{C})$ and $U(1)_{\mathrm{em}}$ inner fluctuations). Hence $\ker(H_{\mathrm{tot}})=\{0\}$ along the entire linear homotopy $B_s=s B_{\mathrm{tot}}$, $s\in[0,1]$, keeping $\mathrm{sgn}\,\Pf(M_+^{\mathrm{ch}})$ strictly constant along $s\in[0,1]$. At $s=0$, $H_{\mathrm{tot}}=\mathrm{diag}(+M_{\mathrm{pos}},-M_{\mathrm{pos}})$ decouples into $16 n_g$ positive-mass blocks whose common per-doublet sign cancels as $(\pm 1)^{16 n_g}=+1$. Finally, writing $V_\pm$ for the unitary internal coordinate-change matrices from the fixed archival $\Hcal_{F,\pm}$ basis to $\{e_{\alpha,\pm}\}$, the relation $J_F e_{\alpha,+}=e_{\alpha,-}$ implies $V_-=P\overline{V_+}$ for a fixed archival particle--antiparticle permutation matrix $P$; because $V_+$ and $V_-$ each act with even multiplicity $d_V N^2/2=2 N^2$ on $\Hcal_{M,\pm}\otimes\Hcal_{F,\pm}$, transforming $M_+^{\mathrm{ch}}$ back to the fixed archival basis multiplies $\Pf$ by $(\det V_+\det V_-)^{-2 N^2}=(\det P)^{-2 N^2}|\det V_+|^{-4 N^2}=+1$, so all moving-basis phases cancel identically and the archival sign is fixed at the reference ($B=0$, $\Phi_M=\one$, $\Lambda_\varepsilon=\one$), yielding $\Pf(M_+)=+\det(D_{\mathrm{fl},\varepsilon}^2)^{1/8}>0$ in the fixed archival basis. Taking $\varepsilon\to 0^+$ along invertible perturbations yields $\Pf(M_+)=+\det(D_{\mathrm{fl}}^2)^{1/8}\ge 0$ by continuity of $\Pf(M_+)$ in the fixed archival basis. Explicit numerical witnesses in Table~\ref{tab:pfaffian} demonstrate real sign flips in Tier~2 and genuine complex phases in Tier~3.
+\end{proof}
+
+\begin{remark}
+Within the Standard Model gauge--Higgs sectors tested here, the unbroken low-energy gauge group $\mathrm{Gravity}\times SU(3)_c\times U(1)_{\mathrm{em}}$ with positive real Higgs modulus $\phi\succ 0$ and arbitrary three-generation complex CKM/PMNS and Majorana $M_R$ couplings is the largest physical subsector certified sign-problem-free by our Tier~1 sufficient criterion, while every chiral electroweak extension ($\mathbb{H}_L$, chiral $\mathbb{C}$) and mass-broken $SU(2)_V$ exhibits explicit complex-phase witnesses, reproducing the lattice chiral gauge sign problem inside finite noncommutative geometry.
+\end{remark}
+
+Script~1 (\texttt{verify\_pfaffian\_sign\_and\_virial.py}) verifies every component of Theorem~\ref{thm:pfaffian} using a scale-invariant log-magnitude Parlett--Reid Pfaffian ($\Pf(A)^2=\det(A)$ self-tested to $7.11\times 10^{-15}$, classifying matrices as numerically singular below relative pivot cutoff $10^{-14}$ with strict zero-trial guards): all $14$ product signatures on $F_1$ at both $N=1$ and $N=2$ (all $8$ symmetric signatures numerically verified $M^T=+M$ to relative error $0.0$ at $N=1,2$; full log-determinant error $\le 4.55\times 10^{-13}$, chiral log-determinant error $\le 2.14\times 10^{-13}$; arbitrary $J$-compatible $\gamma_{\mathrm{tot}}$-anticommuting fluctuations remain $\mathrm{REAL}+$ on all $4$ even skew signatures at $N=1,2$ while flipping sign on odd $(0,3)$ and $(3,0)$; direct $\det(W_{\mathrm{pair}})=+1$ verification to $<10^{-12}$); all $7$ pure-Barrett skew signatures; three-generation $96$-dimensional $(4,0)\otimes F_3$ at $N=1$ with full complex Yukawas and $3\times 3$ complex symmetric $M_R$ ($\mathrm{REAL}+$, log-det error $2.13\times 10^{-14}$); all five Tier~1 cases on $(4,0)\otimes F_1$ ($N=2$, $\dim\Hcal=512$, including genuine inner fluctuations from the skew-Hermitian generator $T_{\mathrm{em}}\in\pi_F(\Acal_{\SM})$ with $[T_{\mathrm{em}},D_F]=0$ and $T_{\mathrm{em}}+J_F T_{\mathrm{em}}J_F^{-1}=i Q_{\mathrm{em}}$, max chiral log-det error $1.71\times 10^{-13}$ on $SU(2)_V$ at $D_F=0$ and $1.14\times 10^{-13}$ on the combined row, and global Schur-complement minimum eigenvalues $0.4152>0$ on Higgs-only and $0.4692>0$ on combined Grav$+$QCD$+$QED$+$Higgs); the deterministic Tier~2 one-parameter sweep on seed~$501$ with total modulus $\phi(t)=\one_2+t\bigl(\begin{smallmatrix}1&0.3+0.2i\\0.3-0.2i&-1\end{smallmatrix}\bigr)$, staying strictly real ($|\operatorname{Im}\Pf|/|\Pf|\le 1.30\times 10^{-14}$, log-det error $1.35\times 10^{-11}<10^{-10}$) while flipping $+1$ ($t\in\{0,1,2,3\}$) to $-1$ ($t=5$); and all five Tier~3 complex-phase witnesses, including chiral $SU(2)_L$ at $D_F=0$ (Table~\ref{tab:pfaffian}).
+
+\begin{table}[t]
+\centering
+\caption{Three-tier chiral Pfaffian verification on four-dimensional $(4,0)\otimes F_1$ at $N=2$ ($\dim\Hcal=512$, $\dim\Hcal_+=256$; Script~1). Every row preserves $\Pf(M_{\mathrm{full}})=+\det(D_{\mathrm{fl}}^2)^{1/4}>0$.}
+\label{tab:pfaffian}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Tier & Fluctuation sector on $(4,0)\otimes F_1$ & Full $\Pf$ & Chiral $\Pf(M_+)$ & $|\operatorname{Im}\Pf|/|\Pf|$ \\
+\midrule
+Tier~1 & Unbroken $SU(3)_c$ ($M_3(\mathbb{C})$) + cplx $Y,M_R$ & $\mathrm{REAL}+$ & $\mathrm{REAL}+$ & $2.12\times 10^{-15}$ \\
+Tier~1 & Unbroken $U(1)_{\mathrm{em}}$ ($T_{\mathrm{em}}\in\pi_F(\Acal_{\SM})$) + cplx $Y,M_R$ & $\mathrm{REAL}+$ & $\mathrm{REAL}+$ & $1.05\times 10^{-15}$ \\
+Tier~1 & Positive real Higgs $\phi\succ 0$ + cplx $Y,M_R$ & $\mathrm{REAL}+$ & $\mathrm{REAL}+$ & $2.89\times 10^{-15}$ \\
+Tier~1 & Grav + QCD + QED ($T_{\mathrm{em}}$) + $\phi\succ 0$ + cplx $Y,M_R$ & $\mathrm{REAL}+$ & $\mathrm{REAL}+$ & $1.11\times 10^{-15}$ \\
+Tier~1 & Vector $SU(2)_V$ ($A_L=A_R$) at $D_F=0$ & $\mathrm{REAL}+$ & $\mathrm{REAL}+$ & $1.39\times 10^{-15}$ \\
+\midrule
+Tier~2 & Indefinite $\phi(t)=\one_2+t\phi_0$ ($t=0\to 5$, seed $501$) & $\mathrm{REAL}+$ & $\mathrm{REAL}\pm$ ($+1\to -1$) & $1.30\times 10^{-14}$ \\
+\midrule
+Tier~3 & Chiral weak $\mathbb{H}_L$ ($SU(2)_L$) + cplx $Y,M_R$ & $\mathrm{REAL}+$ & $\mathrm{CPLX}$ & $0.9974$ \\
+Tier~3 & Chiral weak $\mathbb{H}_L$ ($SU(2)_L$) at $D_F=0$ & $\mathrm{REAL}+$ & $\mathrm{CPLX}$ & $0.8863$ \\
+Tier~3 & Chiral $\mathbb{C}$ ($U(1)_{R/\mathrm{lep}}$) + cplx $Y,M_R$ & $\mathrm{REAL}+$ & $\mathrm{CPLX}$ & $0.9975$ \\
+Tier~3 & Broken $SU(2)_V$ ($A_L=A_R$) at $Y_u\neq Y_d$ & $\mathrm{REAL}+$ & $\mathrm{CPLX}$ & $0.7042$ \\
+Tier~3 & Non-commuting multi-Higgs $\phi_1 D_{F1}+\phi_2 D_{F2}$ & $\mathrm{REAL}+$ & $\mathrm{CPLX}$ & $0.7140$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact finite-N virial law and massless stability selection}\label{sec:virial}
+
+Equipped with Theorem~\ref{thm:pfaffian}, we define the sign-problem-free Euclidean matrix ensemble for a traceless $M$-matrix Barrett geometry ($M=n_H+n_L$; $M=1,2,8$ for $(1,0)/(0,1)$, $(2,0)$, and $(4,0)$, real matrix-measure dimension $d_{\mathrm{grav}}=M(N^2-1)$) coupled to $N_S$ real scalar matrices $\phi_a$ (bare mass $m_S^2\ge 0$, $O(N_S)$ double-trace quartic coupling $\lambda_S\ge 0$) and dynamical fermions with internal squared-mass spectrum $\{\mu_\alpha^2\}_{\alpha=1}^{N_F}$ (exponent $\kappa_F=1/8$ for the exact four-dimensional chiral Pfaffian on $(4,0)\otimes F$). In the large-$N_S$ Hubbard--Stratonovich saddle approximation~\eqref{eq:gap-dt} (which is \emph{exact} at every $N_S$ when $\lambda_S=0$ and verified directly against the un-integrated microscopic $(X,\phi)$ measure in Section~\ref{sec:hmc}), the effective partition function is
+\begin{equation}\label{eq:Z-full}
+  Z_{\mathrm{eff}} = \int_{\Herm_0(N)^M}\!\dd D_M\,\exp\!\bigl(-S_{\mathrm{grav}}[D_M]-S_{\mathrm{scal}}^{\mathrm{sad}}[D_M]-S_{\mathrm{ferm}}[D_M]\bigr),
+\end{equation}
+where $S_{\mathrm{grav}}[D_M]=N_F(g_2 T_2+g_4 T_4)$ ($T_{2k}=\Tr_{\Hcal_M}(D_M^{2k})$, $g_4>0$),
+\begin{align}
+  S_{\mathrm{scal}}^{\mathrm{sad}}[D_M] &= \frac{N_S}{2}\Tr_{\Herm(N)}\log\!\bigl(m_{\mathrm{eff}}^2+\Delta_D\bigr) - \frac{N_S N^2}{4\lambda_S}\bigl(m_{\mathrm{eff}}^2-m_S^2\bigr)^2, \label{eq:S-scal-def}\\
+  S_{\mathrm{ferm}}[D_M] &= -\kappa_F \Tr_{\Hcal_M\otimes\Hcal_F}\log\!\bigl(D_M^2\otimes\one_F+\one_M\otimes D_F^2\bigr), \label{eq:S-ferm-def}
+\end{align}
+with $\Delta_D(Y)=\sum_{a=1}^{M}[X_a,[X_a,Y]]$ the universal commutator Laplacian of Paper~XI~\cite{XI} and $m_{\mathrm{eff}}^2(D_M)$ solving the stationary gap equation~\eqref{eq:gap-dt} below (reducing to $m_{\mathrm{eff}}^2=m_S^2$ when $\lambda_S=0$). All three terms in~\eqref{eq:Z-full} scale homogeneously at $\mathcal{O}(N^2)$ in the planar limit. For the massless Gaussian limit ($m_S=\lambda_S=0$), we integrate over \emph{traceless} scalars $\phi_a\in\Herm_0(N)$ so that the trivial identity zero mode $\one_N$ of $\Delta_D$ is removed at the outset (leaving $\det'(\Delta_D)$ with $N^2-1$ modes for generic irreducible $D_M$).
+
+\begin{theorem}[Exact finite-size virial law, radial origin bound, and reducible-locus obstruction]\label{thm:virial}
+Let $Z_{\mathrm{eff}}$ be defined by~\eqref{eq:Z-full} with $g_4>0$.
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Exact massive virial identity.} Whenever $m_S^2>0$ or $\lambda_S>0$ (so $m_{\mathrm{eff}}^2+\Delta_D\succ 0$ everywhere) and either $D_F^2\succ 0$ or the massless fermion integral satisfies $Z_{\mathrm{eff}}\in(0,\infty)$ (requiring $\det D_M\not\equiv 0$ so the ensemble is non-vanishing), radial rescaling $D_M\mapsto\alpha D_M$ gives the exact finite-$N$ virial identity for~\eqref{eq:Z-full} (valid at every $N\ge 2$, including $\lambda_S>0$ by saddle stationarity $\partial S_{\mathrm{scal}}^{\mathrm{sad}}/\partial m_{\mathrm{eff}}^2=0$):
+  \begin{equation}\label{eq:virial-massive}
+  \begin{aligned}
+    2 N_F g_2\langle T_2\rangle + 4 N_F g_4\langle T_4\rangle
+    &+ N_S\left\langle\Tr_{\Herm(N)}\!\left(\frac{\Delta_D}{m_{\mathrm{eff}}^2+\Delta_D}\right)\right\rangle \\
+    &- 2\kappa_F\left\langle\Tr_{\Hcal_M\otimes\Hcal_F}\!\left(\frac{D_M^2\otimes\one_F}{D_M^2\otimes\one_F+\one_M\otimes D_F^2}\right)\right\rangle = d_{\mathrm{grav}}.
+  \end{aligned}
+  \end{equation}
+  For the exact \emph{microscopic} un-integrated interacting measure~\eqref{eq:S-dt} (holding $\phi_a$ fixed while rescaling $D_M\mapsto\alpha D_M$), the scalar trace in~\eqref{eq:virial-massive} is replaced by the exact conditional kinetic expectation $\langle\sum_{a=1}^{N_S}\langle\phi_a,\Delta_D\phi_a\rangle\rangle$.
+  \item \emph{Four-dimensional radial origin integrability ($N_S\le N_F+8$).} On $(4,0)\otimes F$ ($d_V=4$, $M=8$, $d_{\mathrm{grav}}=8(N^2-1)$, $\kappa_F=1/8$), the chiral Pfaffian scales under $D_M\mapsto\alpha D_M$ at $D_F=0$ as $\Pf(M_+)\propto\alpha^{K}$ with $K=2\kappa_F d_V N_F N^2=N_F N^2$. Along any irreducible angular ray ($\ker'\Delta_D=\{0\}$ and $\det D_M\neq 0$), the radial integrand near $D_M=0$ in the massless traceless-scalar Gaussian limit ($m_S=\lambda_S=0$, $D_F=0$) scales as $\alpha^{\Delta_{\mathrm{rad}}-1}\,\dd\alpha$ with
+  \begin{equation}\label{eq:delta-rad}
+    \Delta_{\mathrm{rad}} = d_{\mathrm{grav}} + N_F N^2 - N_S(N^2-1) = (N_F - N_S + 8)N^2 + (N_S - 8).
+  \end{equation}
+  At finite $N\ge 2$, $\Delta_{\mathrm{rad}}>0$ if and only if $N_S<8+\frac{N_F N^2}{N^2-1}$. Consequently, radial origin integrability holds for \emph{all} $N\ge 2$ if and only if
+  \begin{equation}\label{eq:NS-bound}
+    N_S \le N_F + 8 \quad \xrightarrow{\,N_F=96\,}\quad N_S \le 104,
+  \end{equation}
+  with $\Delta_{\mathrm{rad}}=N_F=96>0$ at the exact endpoint $N_S=104$.
+  Whenever the full massless integral converges with $Z\in(0,\infty)$,~\eqref{eq:virial-massive} reduces to $2 N_F g_2\langle T_2\rangle+4 N_F g_4\langle T_4\rangle=(N_F-N_S+8)N^2+(N_S-8)$, yielding $\langle T_4\rangle=\Delta_{\mathrm{rad}}/(4 N_F g_4)$ at $g_2=0$ ($\mathcal{O}(N^2)$ for $N_S<N_F+8$, $\mathcal{O}(1)$ at $N_S=104$; note that Part~(c) below renders this conditional vacuous at large $N$ for $N_S\ge 9$, including $N_S=104$, where $Z=\infty$ in the massless Gaussian limit).
+  \item \emph{Reducible-locus obstructions and the sharper $N_S\le 8$ repeated-block bound.} Away from $D_M=0$, massless traceless Gaussian scalars impose additional transverse integrability conditions along reducible strata in the ambient flat tuple space $\Herm_0(N)^M$: if the union of $U(N)$-conjugates of a reducible stratum has ambient codimension $c$ and $\Delta_D$ develops $q$ extra zero modes (beyond the generic kernel) bounded above by $C r_\perp^2$ at transverse distance $r_\perp$, then transverse integrability requires $N_S<c/q$ whenever $\Pf(M_+)$ stays locally non-vanishing:
+  \begin{enumerate}
+    \renewcommand{\labelenumii}{(\arabic{enumii})}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item Generic $k\oplus(N-k)$ block split ($1\le k\le N-1$, $M\ge 2$): $q=1$, ambient codimension $c=2(M-1)k(N-k)$, giving $N_S<2(M-1)(N-1)$ at $k=1$.
+    \item Generic maximal torus (simultaneously diagonal, $M\ge 2$): $q=N-1$, ambient codimension $c=(M-1)N(N-1)$, giving $N_S<(M-1)N$. (For $M=1$, generic simple-spectrum matrices already have $N$ commutant zero modes; after factoring out the generic diagonal kernel, an isolated eigenvalue collision contributes $|\delta|^{2-2N_S}\,\dd\delta$ including the Vandermonde factor $\delta^2$, diverging for all $N_S\ge 2$.)
+    \item \emph{Repeated-block line stratum:} $X_a=x_a H$ with $H=\mathrm{diag}(1,\dots,1,-(N-1))$ ($N\ge 3$). Its $U(N)$-conjugate union in $\Herm_0(N)^M$ has dimension $M+2(N-1)$, leaving ambient codimension $c=M(N^2-2)-2(N-1)$, while its Hermitian commutant $U(N-1)\times U(1)$ yields $q=(N-1)^2$ extra zero modes of $\Delta_D$ for $M\ge 2$ (and on $M=1$, $q=(N-1)^2+1-N=(N-1)(N-2)$ newly lifted modes beyond the $N$ generic diagonal modes, giving $c=N^2-2N$ and reduced obstruction $N_S<\frac{N^2-2N}{(N-1)(N-2)}$, e.g.\ $8/6$ at $N=4$), whose eigenvalues are all bounded above by $C r_\perp^2$ by min--max. On $(4,0)$ ($M=8$), choosing a single nonzero anticommutator generator keeps every eigenvalue sum $h_i+h_j\in\{2,2-N,-2(N-1)\}$ strictly nonzero for all $N\ge 3$, so $D_M$ is invertible and $\Pf(M_+)$ stays bounded away from zero locally. Transverse integrability for $M\ge 2$ therefore imposes the \emph{necessary} condition
+    \begin{equation}\label{eq:rep-bound}
+      N_S < \frac{M(N^2-2)-2(N-1)}{(N-1)^2} \qquad (M\ge 2,\ N\ge 3).
+    \end{equation}
+  \end{enumerate}
+  Because $c/q\to 8$ \emph{from above} ($c-8q=14N-22>0$), $N_S\le 8$ passes this necessary obstruction test at every finite $N\ge 3$ (leaving global integrability at $N_S=8$ open), whereas every integer $N_S\ge 9$ diverges for sufficiently large $N$ ($N_S=9$ first fails at $N=15$, and minimal Pati--Salam $N_S=68$ already diverges for every $N\ge 3$, e.g., at $N=10$, $c=766$ vs.\ $68q=5{,}508$). Among the physical benchmarks, only the Standard Model ($N_S=4$) passes all three tested massless obstruction conditions (global sufficiency across all higher-degeneracy strata is left open). Conversely, any $m_S^2>0$ or $\lambda_S>0$ removes all origin and reducible-locus singularities at every $N\ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under $D_M\mapsto\alpha D_M$ ($\alpha>0$), $\dd D_M\mapsto\alpha^{d_{\mathrm{grav}}}\dd D_M$, $T_{2k}\mapsto\alpha^{2k}T_{2k}$, and $\Delta_D\mapsto\alpha^2\Delta_D$. Differentiating $Z_{\mathrm{eff}}(\alpha)\equiv Z_{\mathrm{eff}}$ at $\alpha=1$ gives $0=d_{\mathrm{grav}}-\langle\partial_\alpha(S_{\mathrm{grav}}+S_{\mathrm{scal}}^{\mathrm{sad}}+S_{\mathrm{ferm}})|_{\alpha=1}\rangle$. For $S_{\mathrm{scal}}^{\mathrm{sad}}$, envelope stationarity $\partial S_{\mathrm{scal}}^{\mathrm{sad}}/\partial m_{\mathrm{eff}}^2=0$ reduces the total $\alpha$-derivative to the fixed-$m_{\mathrm{eff}}^2$ derivative $N_S\Tr(\Delta_D/(m_{\mathrm{eff}}^2+\Delta_D))$, yielding~\eqref{eq:virial-massive} (and holding $\phi_a$ fixed in the microscopic integral~\eqref{eq:S-dt} differentiates only the $\alpha^2$ kinetic term). On $(4,0)\otimes F$, $\dim\Hcal_+=2 N_F N^2$ so $\Pf(M_+)$ is homogeneous of degree $\frac{1}{2}\dim\Hcal_+=N_F N^2$, giving~\eqref{eq:delta-rad}--\eqref{eq:NS-bound}.
+
+For Part~(c), a block-diagonal $k\oplus(N-k)$ tuple omits $2 M k(N-k)$ real entries and the $U(N)/(U(k)\times U(N-k))$ conjugation sweep adds $2k(N-k)$ tangential directions, leaving ambient codimension $c=2(M-1)k(N-k)$ with $q=1$ extra kernel vector $\mathrm{diag}((N-k)\one_k,-k\one_{N-k})$. On the maximal torus, $c=M(N^2-1)-M(N-1)-N(N-1)=(M-1)N(N-1)$ with $q=N-1$. On the repeated-block line stratum $X_a=x_a H$, the $U(N)$-orbit of $H$ has dimension $N^2-((N-1)^2+1)=2(N-1)$ and the ray $(x_1,\dots,x_M)$ adds $M$ parameters, so the ambient codimension in $\Herm_0(N)^M$ is $c=M(N^2-1)-(M+2(N-1))=M(N^2-2)-2(N-1)$. For $M\ge 2$, the commutant of $H$ inside $\Herm_0(N)$ has dimension $q=(N-1)^2$ of newly lifted nonzero modes (while for $M=1$, factoring out the $N$ generic diagonal zero modes leaves $q=(N-1)(N-2)$ newly lifted modes). At transverse distance $r_\perp$, every vector $Y$ in that $q$-dimensional subspace satisfies $\langle Y,\Delta_D Y\rangle=\mathcal{O}(r_\perp^2)\|Y\|^2$, so the Courant--Fischer min--max theorem bounds all $q$ newly lifted eigenvalues of $\Delta_D$ above by $C r_\perp^2$, bounding $(\det'\Delta_D)^{-N_S/2}$ below by $C' r_\perp^{-q N_S}$ and yielding the necessary condition $q N_S < c$, i.e.,~\eqref{eq:rep-bound} for $M\ge 2$. Because $H$ has eigenvalues $\{1,\dots,1,-(N-1)\}$, all pairwise sums $h_i+h_j\in\{2,2-N,-2(N-1)\}$ are nonzero for $N\ge 3$, so choosing one anticommutator generator nonzero keeps $D_M$ invertible and $\Pf(M_+)$ bounded away from zero in a neighborhood of the stratum (and by radial rescaling, in every neighborhood of the origin).
+\end{proof}
+
+Script~1 verifies $K=N_F N^2$ on $(4,0)\otimes F_1$ ($N_F=32$) at general $N=1,2$ ($\le 1.71\times 10^{-13}$) and traceless $N=2$ ($4.12\times 10^{-13}$), proves~\eqref{eq:virial-massive}--\eqref{eq:NS-bound} symbolically in SymPy (including $\Delta_{\mathrm{rad}}(N_F+8)=N_F$), and verifies all three reducible strata across $(0,1)$, $(2,0)$, and $(4,0)$ at $N=4$ (exact kernel counts including $6$ extra modes beyond the $4$ generic diagonal modes on $M=1$, $1\oplus 3$ slopes $1.99999993$ on $(2,0)$ and $1.99999997$ on $(4,0)$, repeated-block extra-mode slopes matching $2.0$ within $4.75\times 10^{-5}$ on $(0,1)$, $1.01\times 10^{-5}$ on $(2,0)$, and $3.37\times 10^{-6}$ on $(4,0)$, direct matrix diagonalization of $D_M=W_1\otimes\{H,\cdot\}$ giving $\min|\lambda(D_M)|=1.0,2.0$ at $N=3,4$, and analytic eigenvalue-sum confirmation $\min|h_i+h_j|=2.0$ at $N=10$; Table~\ref{tab:massless-4d}). Note that for fixed $N_F=96$, the radial origin threshold is $N_S/N_F\le 1+8/N_F=13/12$ (approaching $1$ only as $N_F\to\infty$), whereas the repeated-block stratum is far stronger at large $N$, requiring $N_S\le 8$ and showing that \emph{every} grand-unified scalar spectrum ($N_S=68,188,602$) strictly requires $m_S^2>0$ or $\lambda_S>0$ for non-perturbative finiteness.
+
+\begin{table}[t]
+\centering
+\caption{Massless four-dimensional $(4,0)\otimes F$ ($N_F=96$, traceless Gaussian scalars) radial origin integrability ($N_S\le 104$) versus the sharper repeated-block reducible-locus obstruction bound $N_S\le 8$ ($c/q\to 8$ from above; Theorem~\ref{thm:virial}; Script~1).}
+\label{tab:massless-4d}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrcccc@{}}
+\toprule
+Matter sector & $N_S$ & $N_F{-}N_S{+}8$ & Radial (all $N$) & $N_{\min}$ (blk/tor) & Rep.\ blk & Fail $N$ \\
+\midrule
+Pure 4D + chiral $F$ & $0$ & $+104$ & Convergent & $2$ / $2$ & Passes & --- \\
+Standard Model & $4$ & $+100$ & Convergent & $2$ / $2$ & Passes & --- \\
+Rep.-block endpoint & $8$ & $+96$ & Convergent & $2$ / $2$ & Passes & --- \\
+Beyond rep.\ endpoint & $9$ & $+95$ & Convergent & $2$ / $2$ & Divergent & $15$ \\
+Minimal PS ($\Phi+\Delta_R$) & $68$ & $+36$ & Convergent & $6$ / $10$ & Divergent & $3$ \\
+Radial endpoint & $104$ & $0$ & Conv.\ ($\mathcal{O}(1)$) & $9$ / $15$ & Divergent & $3$ \\
+Beyond radial endpt. & $105$ & $-1$ & Div.\ ($N\ge 10$) & $9$ / $16$ & Divergent & $3$ \\
+Light-$\Sigma$ PS ($\Phi+\Sigma+\Delta_R$) & $188$ & $-84$ & Divergent & $15$ / $27$ & Divergent & $3$ \\
+$SO(10)$ ($602$-scalar) & $602$ & $-498$ & Divergent & $45$ / $87$ & Divergent & $3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Universal spinor shielding and boson--fermion competition}\label{sec:competition}
+
+When $m_{\mathrm{eff},0}^2>0$ and $D_F^2\succ 0$, expanding the effective saddle action~\eqref{eq:Z-full} to quadratic order around $D_M=0$ determines whether the trivial geometry $D_M=0$ is locally stable (collapsed phase) or unstable (condensed geometry).
+
+\begin{theorem}[Universal spinor-dimension shielding and ultralight-fermion dominance]\label{thm:competition}
+For every Barrett signature $(p,q)$ with traceless generators $X_a\in\Herm_0(N)$ ($a=1,\dots,M$) and Clifford dimension $d_V=2^{\lfloor(p+q)/2\rfloor}$:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Exact generator norms and universal saddle threshold.} Each unit-norm traceless generator ($\Tr X_a^2=1$) satisfies $T_2=\Tr_{\Hcal_M}(D_M^2)=2 d_V N$ while $\Tr_{\Herm(N)}(\Delta_D)=2N$ is independent of $d_V$. Expanding the full saddle action~\eqref{eq:Z-full} around $D_M=0$ yields the exact local instability boundary
+  \begin{equation}\label{eq:universal-thr}
+    \left(\frac{N_S}{N_F}\right)_{\mathrm{crit}}^{(p,q)} = 2\,d_V\,m_{\mathrm{eff},0}^2\left(-g_2 + \kappa_F\left\langle\frac{1}{\mu^2}\right\rangle_{\!F}\right), \qquad \left\langle\frac{1}{\mu^2}\right\rangle_{\!F} \equiv \frac{1}{N_F}\sum_{\alpha=1}^{N_F}\frac{1}{\mu_\alpha^2}.
+  \end{equation}
+  In particular, at $g_2=-1$, $m_{\mathrm{eff},0}^2=1$, and $\kappa_F=0$, the pure-boson threshold equals $2$ on one-dimensional $(1,0)$ and $(0,1)$, $4$ on two-dimensional $(2,0)$ and $(1,1)$, and $8$ on four-dimensional $(4,0)$, placing $602/96=6.271<8$ \emph{below} the four-dimensional origin-collapse threshold.
+  \item \emph{Inversion from heavy-fermion to ultralight-fermion dominance.} Whereas the dynamical internal amplitude of Paper~XI depends on the participation ratio $r=(\sum\mu_\alpha^2)^2/(N_F\sum\mu_\alpha^4)$ dominated by the heaviest modes, the dynamical fermion determinant~\eqref{eq:S-ferm-def} shifts~\eqref{eq:universal-thr} via $\langle\mu^{-2}\rangle_F$, which is dominated by the lightest internal fermion modes and diverges as $\mu_{\min}\to 0$ (rendering $D_M=0$ locally unstable for any non-vanishing massive fermion ensemble in the limit $\mu_{\min}\to 0$, provided $\det D_M\not\equiv 0$).
+  \item \emph{Anticommutator $(1,0)$ saddle structure and prescribed determinant-weight competition.} On the one-dimensional anticommutator Barrett geometry $(1,0)$ ($D_M=\{H,\cdot\}$, eigenvalues $\lambda_i+\lambda_j$; distinct from commutator $(0,1)$, where $D_M=i[iK,\cdot]=-[K,\cdot]$ is shift-invariant with $N$ structural diagonal zero modes), $(1,0)\otimes F$ has $s_{\mathrm{tot}}=5$ ($\epsilon\epsilon'=+1$), so Theorem~\ref{thm:pfaffian}(a) yields no Chamseddine--Connes Grassmann Pfaffian; to illustrate scalar-vs-fermion competition in a tractable eigenvalue model, we insert the prescribed positive determinant weight $\det(D_M^2\otimes\one_F+\one_M\otimes D_F^2)^{\kappa_F}$ with $\kappa_F=1/4$ (mimicking the full-space $\det^{1/4}$ exponent of skew signatures). The scalar determinant $+\frac{N_S}{2}\sum_{i,j}\log(m_{\mathrm{eff}}^2+(\lambda_i-\lambda_j)^2)$ is invariant under $H\mapsto H+c\one_N$ and attracts $\lambda_i\to\lambda_j$, whereas the determinant weight $-\kappa_F N_F\sum_{i,j}\log((\lambda_i+\lambda_j)^2+\mu^2)$ repels pairs with $\lambda_i+\lambda_j=0$. On unconstrained $H\in\Herm(N)$ at $g_2=-1$, bare gravity already possesses degenerate asymmetric $\Tr H\neq 0$ stationary points of the eigenvalue effective potential $F_{\mathrm{eff}}(\lambda)$ (while exact finite-$N$ reflection symmetry $H\mapsto -H$ enforces $\langle\Tr H\rangle=0$ in the full ensemble), and adding the $\kappa_F=1/4$ determinant weight widens the objective preference for the asymmetric branch; in the traceless ensemble ($\Tr H=0$), the $602$-scalar collapsed saddle is lifted by $1.83\times$ at $\mu=0.50$ and $14.9\times$ at $\mu=0.25$ ($\kappa_F=1/4$), and by $3.57\times$ at $\lambda_S=2.0$ and $24.0\times$ at $\lambda_S=10.0$ ($\phi^4$, or $15.0\times$ at bare $m_S^2=0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any traceless $H\in\Herm_0(N)$ with $\Tr H^2=1$ and unitary Pauli word $W$ ($W^\dagger W=\one_{d_V}$), $\Tr_{\Hcal_M}(W\otimes(H\otimes\one\pm\one\otimes H^T))^2 = d_V(2N\Tr H^2\pm 2(\Tr H)^2)=2 d_V N$, while $\Tr_{\Herm(N)}([H,[H,\cdot]])=\sum_{i,j}(\lambda_i-\lambda_j)^2=2N\Tr H^2-2(\Tr H)^2=2N$. Expanding the \emph{full} double-trace saddle action~\eqref{eq:S-scal-def} around $D_M=0$ (where $m_{\mathrm{eff}}^2=m_{\mathrm{eff},0}^2+\delta m^2$ with $\delta m^2=\mathcal{O}(X^2)$), the first-order term in $\delta m^2$ vanishes identically by gap stationarity~\eqref{eq:gap-dt} (the variation of the logarithm cancels the quadratic auxiliary term), leaving $S_{\mathrm{scal}}^{\mathrm{sad}}(X)=S_{\mathrm{scal}}^{\mathrm{sad}}(0)+\frac{N_S}{2 m_{\mathrm{eff},0}^2}\Tr\Delta_D+\mathcal{O}(X^4)$. Expanding $-\kappa_F\sum_\alpha\Tr_{\Hcal_M}\log(D_M^2+\mu_\alpha^2)=\mathrm{const}-\kappa_F(\sum_\alpha\mu_\alpha^{-2})T_2+\mathcal{O}(X^4)$ gives total quadratic coefficient $2N\bigl[d_V N_F(g_2-\kappa_F\langle\mu^{-2}\rangle_F)+\frac{N_S}{2 m_{\mathrm{eff},0}^2}\bigr]$, whose zero is~\eqref{eq:universal-thr}.
+\end{proof}
+
+Script~2 (\texttt{verify\_phase\_competition\_and\_phi4\_gap.py}) verifies~\eqref{eq:universal-thr} symbolically in SymPy and numerically across all $14$ generators of $(1,0)$, $(0,1)$, $(2,0)$, $(1,1)$, and $(4,0)$ (max relative error $1.78\times 10^{-15}$). For a parametric two-scale internal spectrum ($12$ heavy modes at $\mu=1$, $84$ light modes at $\mu=\varepsilon$), decreasing $\varepsilon$ from $1$ to $0.01$ drops Paper~XI's heavy-fermion ratio $r$ from $1.000$ to $0.1252$ while $\langle\mu^{-2}\rangle_F$ rises from $1.000$ to $8{,}750.1$ (pushing the four-dimensional threshold~\eqref{eq:universal-thr} from $9.00$ to $8{,}758.1$). On anticommutator $(1,0)$ at $N=32$ (eigenvalue effective-potential Newton stationary points including the Vandermonde Jacobian $-\sum_{i<j}\log(\lambda_i-\lambda_j)^2$, converged to scaled gradient $<8\times 10^{-15}$, Table~\ref{tab:10-newton}), unconstrained pure gravity ($\kappa_F=0$) already admits an asymmetric stationary point at $\langle H\rangle=+0.3508$ with $F_{\mathrm{eff}}=-20{,}645.2$ versus traceless $-10{,}403.4$ (gap $10{,}241.8$); adding the prescribed determinant weight ($\kappa_F=1/4$, $\mu=0.2$) pushes $\langle H\rangle$ to $+0.4097$ and widens the effective-potential gap nearly fourfold to $40{,}596.8$ ($-9{,}128.7$ vs.\ $+31{,}468.1$). In the traceless $(1,0)$ sector, $602$ Gaussian scalars collapse $\tau_2$ from $0.2502$ to $0.002370$ ($105.6\times$), while adding the $\kappa_F=1/4$ determinant weight ($\mu=0.25$) lifts $\tau_2$ by $14.9\times$ to $0.03522$ (versus $1.83\times$ at $\mu=0.50$) and adding $\phi^4$ ($\lambda_S=10$) lifts $\tau_2$ by $24.0\times$ to $0.05681$ (versus $3.57\times$ at $\lambda_S=2$, and $15.0\times$ even at bare $m_S^2=0$).
+
+\begin{table}[t]
+\centering
+\caption{Deterministic finite-$N$ ($N=32$, $N_F=96$, $g_2=-1$, $g_4=1$) eigenvalue effective-potential Newton stationary points on anticommutator $(1,0)$ ($D_M=\{H,\cdot\}$; scaled gradient $<8\times 10^{-15}$ on every row; Script~2). $F_{\mathrm{eff}}$ includes the $U(N)$ Vandermonde Jacobian $-\sum_{i<j}\log(\lambda_i-\lambda_j)^2$; rows with $\kappa_F=1/4$ use the prescribed positive determinant weight of Theorem~\ref{thm:competition}(c).}
+\label{tab:10-newton}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Configuration on $(1,0)$ ($N=32$) & $N_S$ & $m_S^2$ & $\lambda_S$ & $\langle H\rangle$ & $\tau_2$ & $\Delta\lambda$ & $F_{\mathrm{eff}}$ \\
+\midrule
+Unconstrained pure gravity ($\kappa_F=0$) & $0$ & $1.0$ & $0.0$ & $0.3508$ & $0.49485$ & $0.1302$ & $-20{,}645.2$ \\
+Unconstrained + det.\ wt.\ ($\kappa_F=1/4,\ \mu=0.2$) & $0$ & $1.0$ & $0.0$ & $0.4097$ & $0.67297$ & $0.0994$ & $-9{,}128.7$ \\
+Traceless + det.\ wt.\ ($\kappa_F=1/4,\ \mu=0.2$) & $0$ & $1.0$ & $0.0$ & $0.0000$ & $0.33858$ & $1.1353$ & $+31{,}468.1$ \\
+\midrule
+Traceless pure gravity & $0$ & $1.0$ & $0.0$ & $0.0000$ & $0.25018$ & $0.8598$ & $-10{,}403.4$ \\
+Traceless SM ($N_S=4$, Gauss) & $4$ & $1.0$ & $0.0$ & $0.0000$ & $0.24668$ & $0.8559$ & $-9{,}990.9$ \\
+Traceless minimal PS ($N_S=68$, Gauss) & $68$ & $1.0$ & $0.0$ & $0.0000$ & $0.18544$ & $0.7857$ & $-4{,}102.0$ \\
+Traceless light-$\Sigma$ PS ($N_S=188$, Gauss) & $188$ & $1.0$ & $0.0$ & $0.0000$ & $0.04682$ & $0.5194$ & $+2{,}186.5$ \\
+Traceless $SO(10)$ ($N_S=602$, Gauss) & $602$ & $1.0$ & $0.0$ & $0.0000$ & $0.00237$ & $0.1246$ & $+3{,}967.6$ \\
+Traceless $SO(10)$ + det.\ wt.\ ($\kappa_F=1/4,\ \mu=0.50$) & $602$ & $1.0$ & $0.0$ & $0.0000$ & $0.00433$ & $0.1682$ & $+37{,}731.1$ \\
+Traceless $SO(10)$ + det.\ wt.\ ($\kappa_F=1/4,\ \mu=0.25$) & $602$ & $1.0$ & $0.0$ & $0.0000$ & $0.03522$ & $0.4218$ & $+68{,}331.4$ \\
+Traceless $SO(10)$ + $\phi^4$ ($\lambda_S=2.0$) & $602$ & $1.0$ & $2.0$ & $0.0000$ & $0.00847$ & $0.2349$ & $+139{,}912.0$ \\
+Traceless $SO(10)$ + $\phi^4$ ($\lambda_S=10.0$) & $602$ & $1.0$ & $10.0$ & $0.0000$ & $0.05681$ & $0.5484$ & $+292{,}644.2$ \\
+Traceless $SO(10)$ massless + $\phi^4$ ($m_S^2=0$) & $602$ & $0.0$ & $10.0$ & $0.0000$ & $0.03551$ & $0.4576$ & $+203{,}108.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Interacting quartic scalar backreaction}\label{sec:phi4}
+
+We now replace the free Gaussian scalar matrices of Paper~XI with interacting $O(N_S)$-symmetric quartic potentials in both double-trace and single-trace planar normalizations, integrated with normalized Gaussian reference measure $\mathcal{D}\phi=(2\pi)^{-N_S N^2/2}\prod_{a=1}^{N_S}\dd\phi_a$ on $\Herm(N)^{N_S}$:
+\begin{align}
+  S_{\phi,\mathrm{dt}} &= \frac{1}{2}\sum_{a=1}^{N_S}\langle\phi_a,(m_S^2+\Delta_D)\phi_a\rangle + \frac{\lambda_S}{4 N_S N^2}\!\left(\sum_{a=1}^{N_S}\Tr\phi_a^2\right)^2, \label{eq:S-dt}\\
+  S_{\phi,\mathrm{st}} &= \frac{1}{2}\sum_{a=1}^{N_S}\langle\phi_a,(m_S^2+\Delta_D)\phi_a\rangle + \frac{\lambda_S}{4 N_S N}\Tr\!\left[\left(\sum_{a=1}^{N_S}\phi_a^2\right)^2\right]. \label{eq:S-st}
+\end{align}
+
+\begin{theorem}[Double-trace and single-trace quartic scalar gap equations]\label{thm:phi4}
+Let $m_S^2\ge 0$ and $\lambda_S>0$, and let $\{d_k\}_{k=1}^{N^2}\subset[0,\infty)$ be the spectrum of $\Delta_D$ on $\Herm(N)$ (including the identity zero mode $d_1=0$).
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Exact double-trace Hubbard--Stratonovich representation and massless IR cure.} Introducing one real auxiliary field $u$ and shifting its contour to $2i u=\sigma_*+iy$ with $\sigma_*>0$ \emph{prior} to integrating out $\phi_a$ (so $\operatorname{Re}(m_S^2+\sigma_*+iy)>0$ guarantees absolute convergence even at $m_S^2=0$) linearizes~\eqref{eq:S-dt} identically:
+  \begin{equation}\label{eq:Z-dt-hs}
+    Z_{\phi,\mathrm{dt}}[D_M] = \sqrt{\frac{N_S N^2}{4\pi\lambda_S}}\int_{-\infty}^{\infty}\!\dd y\,\exp\!\bigl(-N_S\,\Phi(\sigma_*+iy)\bigr),
+  \end{equation}
+  where $\Phi(z)=\frac{1}{2}\sum_{k=1}^{N^2}\log(m_S^2+z+d_k)-\frac{N^2}{4\lambda_S}z^2$, and $m_{\mathrm{eff}}^2=m_S^2+\sigma_*$ is the unique strictly positive solution of the double-trace gap equation
+  \begin{equation}\label{eq:gap-dt}
+    m_{\mathrm{eff}}^2 = m_S^2 + \frac{\lambda_S}{N^2}\sum_{k=1}^{N^2}\frac{1}{m_{\mathrm{eff}}^2 + d_k}.
+  \end{equation}
+  Because $d_1=0$, $G(x)\equiv x-m_S^2-\frac{\lambda_S}{N^2}\sum_k(x+d_k)^{-1}$ satisfies $G'(x)=1+\frac{\lambda_S}{N^2}\sum_k(x+d_k)^{-2}>1$, $G(0^+)=-\infty$, and $G(+\infty)=+\infty$, so a unique positive root $m_{\mathrm{eff}}^2(D_M)>0$ exists for every $D_M$, including $m_S^2=0$ and $D_M=0$, where
+  \begin{equation}\label{eq:meff0}
+    m_{\mathrm{eff},0}^2 = \frac{m_S^2 + \sqrt{m_S^4 + 4\lambda_S}}{2}, \qquad m_{\mathrm{eff},0}^2\big|_{m_S^2=0} = \sqrt{\lambda_S} > 0.
+  \end{equation}
+  Thus any $\lambda_S>0$ dynamically generates a finite mass gap, completely curing both the origin singularity and all reducible-locus singularities of Theorem~\ref{thm:virial}(c). The vertical line $z=\sigma_*+iy$ is tangent to the steepest-descent contour at $y=0$ with strictly positive curvature $\partial_y^2\operatorname{Re}\Phi(\sigma_*+iy)|_{y=0}=\frac{N^2}{2\lambda_S}+\frac{1}{2}\sum_k(m_{\mathrm{eff}}^2+d_k)^{-2}>0$ (while $\operatorname{Im}\Phi$ varies away from $y=0$), and the large-$N_S$ saddle action~\eqref{eq:S-scal-def} satisfies the exact envelope-theorem force identity $\nabla_{X_a}S_{\mathrm{scal}}^{\mathrm{sad}}=\frac{N_S}{2}\nabla_{X_a}\Tr\log(m_{\mathrm{eff}}^2+\Delta_D)|_{m_{\mathrm{eff}}^2\,\mathrm{fixed}}$.
+  \item \emph{Critical $\lambda_S$ saddle rescue thresholds.} At $g_2=-1$ and $\kappa_F=0$, restoring saddle origin instability ($N_S/N_F<2 d_V m_{\mathrm{eff},0}^2$) for $N_S$ scalars requires
+  \begin{equation}\label{eq:lam-crit}
+    \lambda_S > \lambda_{\mathrm{crit}} = \max\!\bigl(0,\; m_*^2(m_*^2 - m_S^2)\bigr), \qquad m_*^2 \equiv \frac{N_S}{2 d_V N_F}.
+  \end{equation}
+  For $SO(10)$ ($N_S=602$, $N_F=96$) at $m_S^2=1$, this yields $\lambda_{\mathrm{crit}}=6.6954$ in 1D ($d_V=1$), perturbative $\lambda_{\mathrm{crit}}=0.8900$ in 2D ($d_V=2$), and $\lambda_{\mathrm{crit}}=0$ in 4D ($d_V=4$; $\lambda_{\mathrm{crit}}=0.4185$ at $m_S^2=0.25$ and $0.6144$ at $m_S^2=0$).
+  \item \emph{Single-trace matrix Schwinger--Dyson gap equation.} Introducing an $N\times N$ Hermitian auxiliary matrix $\Sigma\in\Herm(N)$ for~\eqref{eq:S-st} yields the large-$N_S$ saddle action $S_{\mathrm{st}}^{\mathrm{eff}}=\frac{N_S}{2}\Tr_{\Herm(N)}\log(m_S^2+\Delta_D+\frac{1}{2}\{\Sigma,\cdot\})-\frac{N_S N}{4\lambda_S}\Tr\Sigma^2$ and matrix gap equation
+  \begin{equation}\label{eq:gap-st}
+    \Sigma = \frac{\lambda_S}{N}\sum_{k=1}^{N^2}\frac{V_k^2}{\omega_k},
+  \end{equation}
+  where $\{(\omega_k,V_k)\}_{k=1}^{N^2}$ are the eigenvalues and orthonormal Hermitian eigenmatrices of $m_S^2+\Delta_D+\frac{1}{2}\{\Sigma,\cdot\}$. At $D_M=0$, basis completeness $\sum_k V_k^2=N\one_N$ implies the exact isotropic solution $\Sigma=(m_{\mathrm{eff},0}^2-m_S^2)\one_N$, so~\eqref{eq:S-st} has the \emph{exact same} origin dynamical mass~\eqref{eq:meff0} and origin saddle threshold~\eqref{eq:lam-crit} as~\eqref{eq:S-dt}. For diagonal single-matrix backgrounds $H=\mathrm{diag}(\lambda_1,\dots,\lambda_N)$,~\eqref{eq:gap-st} reduces to $\sigma_i=\frac{\lambda_S}{N}\sum_j\bigl(m_S^2+(\lambda_i-\lambda_j)^2+\frac{1}{2}(\sigma_i+\sigma_j)\bigr)^{-1}$: symmetric equal-row-sum spectra (such as $N=2$ with $(-a,a)$) still yield uniform dressing $\Sigma=\sigma_0\one_N$, whereas generic inhomogeneous spectra break isotropy and can produce either interior-enhanced or edge-enhanced dressing depending on the coupled self-consistent resolvent sums.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any fixed $R=\sum_a\Tr\phi_a^2\ge 0$, the Gaussian identity
+\[
+  \exp\!\left(-\frac{\lambda_S}{4 N_S N^2}R^2\right)
+  = \sqrt{\frac{N_S N^2}{\pi\lambda_S}}\int_{-\infty}^{\infty}\!\dd u\,\exp\!\left(-\frac{N_S N^2}{\lambda_S}u^2-i u R\right)
+\]
+admits an exact contour shift $2i u=\sigma_*+iy$ ($\sigma_*>0$) by Cauchy's theorem since the integrand decays as $\exp(-\frac{N_S N^2}{4\lambda_S}y^2)$ on horizontal segments. With $\sigma_*>0$ fixed, $\operatorname{Re}(m_S^2+\sigma_*+iy+d_k)\ge\sigma_*>0$ for every $k$ (even at $m_S^2=0$), so Fubini's theorem justifies integrating out $\phi_a$ under $\mathcal{D}\phi$ to obtain~\eqref{eq:Z-dt-hs}. Differentiating $\Phi(z)$ gives~\eqref{eq:gap-dt} and the strictly positive curvature along $y$ at $y=0$. Substituting~\eqref{eq:meff0} into~\eqref{eq:universal-thr} yields~\eqref{eq:lam-crit}. For~\eqref{eq:S-st}, writing $\Tr(\Sigma\sum_a\phi_a^2)=\frac{1}{2}\sum_a\langle\phi_a,\{\Sigma,\phi_a\}\rangle$ and varying $\mathcal{L}_\Sigma\equiv m_S^2+\Delta_D+\frac{1}{2}\{\Sigma,\cdot\}$ gives $\delta\Tr_{\Herm(N)}\log\mathcal{L}_\Sigma=\sum_k\omega_k^{-1}\langle V_k,\frac{1}{2}\{\delta\Sigma,V_k\}\rangle=\Tr(\delta\Sigma\sum_k\omega_k^{-1}V_k^2)$, producing~\eqref{eq:gap-st}. Completeness of any orthonormal basis $\{V_k\}$ of $\Herm(N)$ gives $\sum_k(V_k^2)_{ab}=\sum_{c,k}(V_k)_{ac}(V_k^*)_{bc}=\sum_c\delta_{ab}\delta_{cc}=N\delta_{ab}$, reducing~\eqref{eq:gap-st} at $\Delta_D=0$ identically to~\eqref{eq:meff0}.
+\end{proof}
+
+Script~2 verifies every component of Theorem~\ref{thm:phi4}: the SymPy root and monotonicity proof; the envelope-theorem force identity on $(2,0)$ at $m_S^2=0$, $\lambda_S=2$ against central finite differences (relative error $3.45\times 10^{-10}$); exact 1D adaptive quadrature of~\eqref{eq:Z-dt-hs} on $(2,0)$ at $N=4$, $m_S^2=0.25$, $\lambda_S=1.5$ across $N_S\in\{4,68,188,602\}$ (Table~\ref{tab:phi4-quad}, showing $3.16\times 10^{-5}$ relative error in the \emph{saddle action} $S_{\mathrm{saddle}}$ and $5.22\times 10^{-9}$ in the one-loop action $S_{\mathrm{1loop}}$ at $N_S=602$, while the $\mathcal{O}(1)$ Gaussian fluctuation prefactor gives $Z_{\mathrm{saddle}}/Z_{\mathrm{exact}}=1.1689$); critical $\lambda_{\mathrm{crit}}$ values across 1D, 2D, and 4D (Table~\ref{tab:phi4-crit}); and the single-trace matrix gap equation~\eqref{eq:gap-st}, converging from a non-isotropic starting guess at $D_M=0$ so that $m_S^2\one_N+\Sigma$ reaches $m_{\mathrm{eff},0}^2\one_N$ (equivalently $\Sigma\to(m_{\mathrm{eff},0}^2-m_S^2)\one_N$; error $8.88\times 10^{-16}$, residual $4.66\times 10^{-15}$), giving uniform dressing (error $0.0$, residual $8.10\times 10^{-15}$) on symmetric $N=2$ $(-1,1)$, $1.223\times$ bulk-center over edge dressing ($\sigma_{\mathrm{bulk}}=0.9674$ vs.\ $\sigma_{\mathrm{edge}}=0.7913$, residual $3.66\times 10^{-15}$) on an equally spaced $N=8$ grid, reversed $1.483\times$ edge-over-center dressing ($\sigma_{\mathrm{edge}}=0.6624$ vs.\ $\sigma_{\mathrm{center}}=0.4468$, residual $2.72\times 10^{-15}$) on a left-clustered $N=5$ spectrum $(-10,-9.99,0,6,12)$ shifted to zero mean, and converging on non-commuting $(2,0)$ ($N=4$) to residual $7.11\times 10^{-15}$ ($\sigma\in[0.4906,0.7029]$).
+
+\begin{table}[t]
+\centering
+\caption{Critical double-trace (and single-trace) saddle quartic coupling $\lambda_{\mathrm{crit}}$ required to restore origin instability ($g_2=-1$, $\kappa_F=0$) for light-$\Sigma$ PS ($N_S=188$) and $SO(10)$ ($N_S=602$) across 1D, 2D, and 4D (Theorem~\ref{thm:phi4}(b); Script~2).}
+\label{tab:phi4-crit}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{$m_S^2=0.00$ (massless)} & \multicolumn{2}{c}{$m_S^2=0.25$} & \multicolumn{2}{c}{$m_S^2=1.00$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Dimension & $d_V$ & $\lambda_{\mathrm{crit}}(188)$ & $\lambda_{\mathrm{crit}}(602)$ & $\lambda_{\mathrm{crit}}(188)$ & $\lambda_{\mathrm{crit}}(602)$ & $\lambda_{\mathrm{crit}}(188)$ & $\lambda_{\mathrm{crit}}(602)$ \\
+\midrule
+1D: $(1,0)/(0,1)$ & $1$ & $0.9588$ & $9.8308$ & $0.7140$ & $9.0470$ & $0.0000$ & $6.6954$ \\
+2D: $(2,0)/(1,1)$ & $2$ & $0.2397$ & $2.4577$ & $0.1173$ & $2.0658$ & $0.0000$ & $0.8900$ \\
+4D: $(4,0)/(0,4)$ & $4$ & $0.0599$ & $0.6144$ & $0.0000$ & $0.4185$ & $0.0000$ & $0.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exact finite-$N_S$ 1D quadrature~\eqref{eq:Z-dt-hs} versus large-$N_S$ saddle action $S_{\mathrm{saddle}}=N_S\Phi(\sigma_*)$ and one-loop action $S_{\mathrm{1loop}}=S_{\mathrm{saddle}}+0.156097$ on $(2,0)$ at $N=4$, $m_S^2=0.25$, $\lambda_S=1.5$ ($m_{\mathrm{eff}}^2=0.852438$; Script~2).}
+\label{tab:phi4-quad}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$N_S$ & $S_{\mathrm{saddle}}$ & $S_{\mathrm{1loop}}$ & $S_{\mathrm{exact}}$ (quad) & $Z_{\mathrm{sad}}/Z_{\mathrm{exact}}$ & Act.\ err (sad) & Act.\ err (1-loop) \\
+\midrule
+$4$   & $32.847843$   & $33.003939$   & $33.000294$   & $1.1647$ & $4.62\times 10^{-3}$ & $1.10\times 10^{-4}$ \\
+$68$  & $558.413329$  & $558.569425$  & $558.569198$  & $1.1687$ & $2.79\times 10^{-4}$ & $4.07\times 10^{-7}$ \\
+$188$ & $1543.848615$ & $1544.004711$ & $1544.004629$ & $1.1688$ & $1.01\times 10^{-4}$ & $5.34\times 10^{-8}$ \\
+$602$ & $4943.600352$ & $4943.756448$ & $4943.756422$ & $1.1689$ & $3.16\times 10^{-5}$ & $5.22\times 10^{-9}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sign-free four-dimensional and two-dimensional HMC verification}\label{sec:hmc}
+
+Because Theorem~\ref{thm:pfaffian}(c) establishes $\Pf(M_+)=+\det(D_{\mathrm{tot}}^2)^{1/8}>0$ on four-dimensional $(4,0)\otimes F$ ($N_F=96$) for invertible $D_{\mathrm{tot}}$, we test Theorems~\ref{thm:virial}--\ref{thm:phi4} directly via seeded multi-chain CPU Hamiltonian Monte Carlo~\cite{Neal2011} (Script~3, \texttt{verify\_4d\_chiral\_fermion\_and\_phi4\_hmc.py}). All $20$ parameter points ($80$ independent chains total, four cold/hot chains per point) use exact unit-temperature traceless Hermitian gravitational momenta $P=\frac{1}{2}(A+A^\dagger)-\frac{1}{N}\Tr(\cdots)\one_N$ on $\mathfrak{su}(N)^8$ (removing the unconstrained trace modes hypothesized in Paper~XI's traceful Suite~A3 to cause slow edge mixing), with full Hermitian scalar momenta $P_\Phi\in\Herm(N)^{N_S}$ on the direct coupled ensemble~C5. The $76$ integrated-action chains use a $40$-step $0.35\,\Delta t$ burn-in warmup and randomized symplectic leapfrog lengths $n_{\mathrm{leap}}\pm 2$ (eliminating periodic orbit resonances while preserving detailed balance after burn-in), whereas the four direct un-integrated C5 chains use fixed $n_{\mathrm{leap}}=8$ and fixed step sizes $(\Delta t,\Delta t_\phi)$ throughout. Both branches enforce a trajectory safeguard rejecting intermediate coordinates with $\max|X_{ij}|>50$ or $|\Delta H|>100$ (formally restricting the accessible support to the box $\|X\|_\infty\le 50$; this safeguard never triggered on any of the $80$ chains). Before sampling, Script~3 verifies analytic gradients against central finite differences on four-dimensional $(4,0)$ with dynamical fermions and massless $\phi^4$ along both an L-type ($2.96\times 10^{-10}$) and an H-type ($5.87\times 10^{-10}$) generator, and on both the gravitational $X$ ($1.35\times 10^{-10}$) and explicit scalar $\Phi$ ($4.84\times 10^{-11}$) sectors of the direct coupled $(X,\Phi)$ action. Across all $80$ chains we observe \emph{zero divergences}, four-chain row-mean acceptance rates $0.850$--$0.993$ (individual-chain range $0.831$--$1.000$), exact finite-$N$ virial conservation~\eqref{eq:virial-massive} within $|z|\le 2.23$ on every row (maximum $2.225$, rounding to $2.22$ on~B6), primary split-$\widehat{R}\le 1.0183$~\cite{Gelman2013,Vehtari2021} (maximum $1.01825$ on~B5; secondary $\min|\lambda(D_M)|$ split-$\widehat{R}\le 1.0062$, maximum $1.00611$ on~C1; a numerical near-constancy guard requiring per-half variance $>10^{-24}$---suited to the $\mathcal{O}(10^{-5}\text{--}10^2)$ archived observable scales---is checked before pooling within-chain variances), and exact Geyer~(1992)~\cite{Geyer1992} initial-positive-sequence effective sample size (pairing $(\rho_0,\rho_1),(\rho_2,\rho_3),\dots$ across all $n$ half-chain lags via FFT with the Stan antithetic floor $\tau\ge 1/\log_{10}(S)$~\cite{Vehtari2021}) in $\mathrm{ESS}\in[154.6,14{,}408.2]$ on primary $\tau_2$ (minimum $154.5$ across all observables including the virial); negative lag-1 antithetic autocorrelation allows $\mathrm{ESS}>S$ (tightening standard errors relative to the nominal draw count $S$), while the Stan upper cap $S\log_{10}(S)$---saturated on C5/C6 ($14{,}408.2$) and C1 ($5{,}126.6$)---limits that tightening.
+
+\subsection{Suite A: Four-dimensional fermion-driven condensate at pure quartic coupling}
+
+To separate dynamical fermion backreaction from any bare gravitational double-well, Suite~A simulates symmetric even-$N$ four-dimensional $(4,0)\otimes F$ ($N=4$, $d_{\mathrm{grav}}=120$, $N_F=96$, $1{,}400$ HMC steps per chain with $350$ burn-in) at \emph{pure quartic coupling} $g_2=0$, $g_4=1$ (Table~\ref{tab:hmc-A}). In pure quartic gravity without matter (row~A1), the measure virial $d_{\mathrm{grav}}=120$ still maintains a small positive quartic moment ($\tau_2=0.05139\pm 0.00013$, $\mathbb{E}[\min|\lambda(D_M)|]=0.0149\pm 0.0001$). Switching on $N_F=96$ dynamical chiral fermions with light internal scale $\mu_F=0.05$ (row~A2) expands $\tau_2$ by $4.88\times$ to $0.25093\pm 0.00019$ and lifts the mean lowest Dirac singular value $\mathbb{E}[\min|\lambda(D_M)|]$ by $26.3\times$ to $0.3899\pm 0.0004$ without any negative $g_2$ (note that at finite $\mu_F=0.05$ the massive density remains positive arbitrarily close to $D_M=0$, so this represents strong finite-$N$ eigenvalue repulsion rather than a hard support gap). Adding massive scalar matrices ($m_S^2=0.25$) reveals clean monotonic boson--fermion competition (rows~A3--A6): the Standard Model ($N_S=4$) and minimal Pati--Salam ($N_S=68$) retain $99.1\%$ and $87.8\%$ of the fermion-driven $\tau_2$, light-$\Sigma$ ($N_S=188$) drops to $66.4\%$, and $602$-scalar $SO(10)$ suppresses $\tau_2$ to $0.05420$ while still maintaining an $11.2\times$ higher $\mathbb{E}[\min|\lambda(D_M)|]$ ($0.1669$ vs.\ $0.0149$) than pure quartic gravity.
+
+\begin{table}[t]
+\centering
+\caption{Suite~A: Four-dimensional $(4,0)\otimes F$ ($N=4$, $N_F=96$, $d_{\mathrm{grav}}=120$, $4$ chains $\times 1{,}400$ steps, $350$ burn-in) pure-quartic ($g_2=0, g_4=1$) fermion-driven condensate and scalar competition ($m_S^2=0.25$ for $N_S>0$; Script~3; $0$ divergences).}
+\label{tab:hmc-A}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Row (4D, $g_2=0$) & $N_S$ & $\mu_F$ & $\tau_2$ & $\min|D_M|$ & Virial ($120$, $|z|$) & $\widehat{R}_{\tau_2}$ & Acc \\
+\midrule
+A1: Pure quartic & $0$ & --- & $0.05139\pm 0.00013$ & $0.0149\pm 0.0001$ & $120.80\pm 0.55$ ($1.45$) & $1.0020$ & $0.967$ \\
+A2: Chiral ferm.\ only & $0$ & $0.05$ & $0.25093\pm 0.00019$ & $0.3899\pm 0.0004$ & $122.43\pm 2.34$ ($1.04$) & $0.9999$ & $0.891$ \\
+A3: SM + ferm & $4$ & $0.05$ & $0.24865\pm 0.00019$ & $0.3882\pm 0.0003$ & $117.89\pm 2.40$ ($0.88$) & $1.0037$ & $0.888$ \\
+A4: Min.\ PS + ferm & $68$ & $0.05$ & $0.22026\pm 0.00031$ & $0.3664\pm 0.0004$ & $122.85\pm 3.70$ ($0.77$) & $1.0069$ & $0.909$ \\
+A5: Light-$\Sigma$ + ferm & $188$ & $0.05$ & $0.16653\pm 0.00009$ & $0.3148\pm 0.0002$ & $119.35\pm 1.17$ ($0.56$) & $0.9997$ & $0.925$ \\
+A6: $SO(10)$ + ferm & $602$ & $0.05$ & $0.05420\pm 0.00004$ & $0.1669\pm 0.0001$ & $120.76\pm 0.98$ ($0.77$) & $1.0010$ & $0.917$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Suite B: Four-dimensional spinor shielding, collapse, and quartic scalar rescue}
+
+Suite~B tests Theorems~\ref{thm:competition} and~\ref{thm:phi4} in the condensed four-dimensional double-well regime ($N=4$, $g_2=-1$, $g_4=1$, Table~\ref{tab:hmc-B}). At $m_S^2=1.0$, four-dimensional spinor shielding ($2d_V=8>602/96=6.271$) holds non-perturbatively: SM ($4$) and minimal PS ($68$) shift $\tau_2$ by only $-0.2\%$ and $-4.9\%$, and even $602$-scalar $SO(10)$ (row~B4) drops by only $2.45\times$ ($0.49387\to 0.20128$, retaining $\mathbb{E}[\min|D_M|]=0.2784$), in sharp contrast to $37.4\times$ collapse in two dimensions and $105.6\times$ on traceless $(1,0)$. Lowering $m_S^2$ to $0.25$ pushes $602/96=6.271$ far past the four-dimensional saddle threshold $2 d_V m_S^2=2.0$, triggering a $106.5\times$ collapse (row~B5: $\tau_2=0.00464\pm 0.00005$, $\min|D_M|=0.0041$). Turning on chiral fermions at $\mu_F=0.25$ (row~B6) lifts the collapsed phase by $3.57\times$ ($\tau_2=0.01656$), while switching on perturbative $O(N_S)$ double-trace $\phi^4$ at $\lambda_S=1.0>\lambda_{\mathrm{crit}}=0.4185$ (row~B7, without fermions) dynamically generates $m_{\mathrm{eff}}^2=1.0536$ and rescues $\tau_2$ by $47.7\times$ to $0.22124\pm 0.00013$ ($\min|D_M|=0.3088$). Most strikingly, at \emph{strictly massless} bare coupling $m_S^2=0$ with $\lambda_S=2.0$ (row~B8), the dynamical mass $m_{\mathrm{eff}}^2=1.3016$ cures the infrared singularity and restores a condensed geometry at $\tau_2=0.27524\pm 0.00009$ ($59.3\times$ above row~B5, $\min|D_M|=0.3812$, virial $117.91\pm 1.11$ vs.\ $120$).
+
+\begin{table}[t]
+\centering
+\caption{Suite~B: Four-dimensional $(4,0)\otimes F$ ($N=4$, $N_F=96$, $g_2=-1, g_4=1$, $d_{\mathrm{grav}}=120$) spinor shielding at $m_S^2=1.0$, collapse at $m_S^2=0.25$, chiral fermion lift, perturbative $\phi^4$ rescue, and massless IR cure (Script~3; $0$ divergences).}
+\label{tab:hmc-B}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Row (4D, $g_2=-1$) & $N_S$ & $m_S^2$ & $\lambda_S$ & $\tau_2$ & $\min|D_M|$ & $m_{\mathrm{eff}}^2$ & Virial ($|z|$) & $\widehat{R}_{\tau_2}$ \\
+\midrule
+B1: Pure 4D & $0$ & $1.00$ & $0$ & $0.49387\pm 0.00018$ & $0.5903$ & $1.000$ & $119.61$ ($0.18$) & $1.0004$ \\
+B2: SM (Gauss) & $4$ & $1.00$ & $0$ & $0.49289\pm 0.00018$ & $0.5899$ & $1.000$ & $123.53$ ($1.61$) & $1.0006$ \\
+B3: Min.\ PS (Gauss) & $68$ & $1.00$ & $0$ & $0.46989\pm 0.00032$ & $0.5730$ & $1.000$ & $114.27$ ($1.46$) & $1.0040$ \\
+B4: $SO(10)$ (shielded) & $602$ & $1.00$ & $0$ & $0.20128\pm 0.00021$ & $0.2784$ & $1.000$ & $119.47$ ($0.61$) & $0.9999$ \\
+B5: $SO(10)$ (collapsed) & $602$ & $0.25$ & $0$ & $0.00464\pm 0.00005$ & $0.0041$ & $0.250$ & $118.66$ ($1.06$) & $1.0182$ \\
+B6: B5 + ferm ($\mu_F=0.25$) & $602$ & $0.25$ & $0$ & $0.01656\pm 0.00003$ & $0.0084$ & $0.250$ & $119.24$ ($2.22$) & $1.0004$ \\
+B7: B5 + $\phi^4$ (rescue) & $602$ & $0.25$ & $1.0$ & $0.22124\pm 0.00013$ & $0.3088$ & $1.054$ & $122.07$ ($2.20$) & $0.9992$ \\
+B8: Massless $SO(10)$ + $\phi^4$ & $602$ & $0.00$ & $2.0$ & $0.27524\pm 0.00009$ & $0.3812$ & $1.302$ & $117.91$ ($1.88$) & $0.9994$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Suite C: Two-dimensional rescue and direct un-integrated coupled cross-check}
+
+Suite~C (Table~\ref{tab:hmc-C}) performs two final checks on traceless two-dimensional $(2,0)$ ($g_2=-1, g_4=1$). First, at $N=8$ ($d_{\mathrm{grav}}=126$), Gaussian $602$-scalar $SO(10)$ reproduces Paper~XI's $37.4\times$ collapse (rows~C1--C2: $0.33300\to 0.00890$), and adding perturbative double-trace $\phi^4$ above $\lambda_{\mathrm{crit}}=0.890$ rescues $\tau_2$ by $5.28\times$ at $\lambda_S=1.0$ (row~C3) and $15.8\times$ at $\lambda_S=4.0$ (row~C4). Second, to check the Hubbard--Stratonovich saddle action~\eqref{eq:S-scal-def} directly against the un-integrated microscopic $(H,\phi)$ measure~\eqref{eq:S-dt}, rows~C5 and~C6 simulate $(2,0)$ at $N=4$ ($d_{\mathrm{grav}}=30$), $N_S=16$, $m_S^2=0.25$, $\lambda_S=1.5$: row~C5 samples all $16$ explicit $4\times 4$ Hermitian scalar matrices $\phi_a$ jointly with $(H_1,H_2)$ via mass-preconditioned symplectic leapfrog (fixed $n_{\mathrm{leap}}=8$, step sizes $\Delta t=0.0055$, $\Delta t_\phi=0.06$, canonically equivalent to scalar kinetic mass $M_\phi=(\Delta t/\Delta t_\phi)^2$), while row~C6 samples the integrated saddle action~\eqref{eq:S-scal-def}. Across both primary gravitational moments the two ensembles agree within $1\sigma$: $\langle\tau_2\rangle=0.32450\pm 0.00009$ vs.\ $0.32459\pm 0.00009$ (relative difference $0.0287\%$, $0.76\sigma$) and $\langle\tau_4\rangle=0.16074\pm 0.00009$ vs.\ $0.16078\pm 0.00008$ ($0.0257\%$, $0.35\sigma$), with $\widehat{R}=0.9991/0.9992$ and microscopic vs.\ saddle virials $29.92\pm 0.53$ ($z=0.15$) and $29.99\pm 0.52$ ($z=0.03$) against exact $30$.
+
+\begin{table}[t]
+\centering
+\caption{Suite~C: Two-dimensional $(2,0)$ ($N_F=96$, $g_2=-1, g_4=1$) $\phi^4$ rescue at $N=8$ ($d_{\mathrm{grav}}=126$, $560$ steps, $160$ burn-in) and direct un-integrated coupled $(H,\phi)$ vs.\ HS saddle cross-check at $N=4, N_S=16$ ($d_{\mathrm{grav}}=30$, $1{,}400$ steps, $400$ burn-in; Script~3; $0$ divergences).}
+\label{tab:hmc-C}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcrrrrrrr@{}}
+\toprule
+Row (2D, $g_2=-1$) & $N$ & $N_S$ & $\lambda_S$ & $\tau_2$ & $\min|D_M|$ & $m_{\mathrm{eff}}^2$ & Virial ($|z|$) & $\widehat{R}_{\tau_2}$ \\
+\midrule
+C1: Pure 2D ($m_S^2=1$) & $8$ & $0$ & $0$ & $0.33300\pm 0.00007$ & $0.0316$ & $1.000$ & $122.70$ ($1.88$) & $0.9985$ \\
+C2: $SO(10)$ Gauss ($m_S^2=1$) & $8$ & $602$ & $0$ & $0.00890\pm 0.00004$ & $0.0024$ & $1.000$ & $126.74$ ($1.35$) & $0.9997$ \\
+C3: $SO(10)$ + $\phi^4$ ($m_S^2=1$) & $8$ & $602$ & $1.0$ & $0.04700\pm 0.00016$ & $0.0064$ & $1.605$ & $126.22$ ($0.24$) & $1.0056$ \\
+C4: $SO(10)$ + $\phi^4$ ($m_S^2=1$) & $8$ & $602$ & $4.0$ & $0.14089\pm 0.00015$ & $0.0220$ & $2.511$ & $126.95$ ($0.96$) & $1.0008$ \\
+\midrule
+C5: Direct $(H,\phi)$ ($m_S^2=0.25$) & $4$ & $16$ & $1.5$ & $0.32450\pm 0.00009$ & $0.0403$ & $1.229$ & $29.92$ ($0.15$) & $0.9991$ \\
+C6: HS saddle ($m_S^2=0.25$) & $4$ & $16$ & $1.5$ & $0.32459\pm 0.00009$ & $0.0397$ & $1.234$ & $29.99$ ($0.03$) & $0.9992$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and open problems}\label{sec:discussion}
+
+Taken together, Papers~XI and~XII establish a coherent, self-contained picture of how Standard Model and Pati--Salam matter backreacts on finite-dimensional Barrett matrix geometries:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\arabic{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Why four dimensions and unbroken low-energy gauge symmetries are special.} Among all $14$ Barrett signatures ($1\le p+q\le 4$) tensored with the KO-dimension-$6$ internal triple $F$, only four-dimensional $(4,0)$ and $(0,4)$ support a nonzero chiral Weyl Pfaffian (Theorem~\ref{thm:pfaffian}), and within the Standard Model gauge--Higgs sectors tested, the unbroken vector-like subsector $\mathrm{Gravity}\times SU(3)_c\times U(1)_{\mathrm{em}}$ with positive real Higgs modulus $\phi\succ 0$ and arbitrary three-generation complex Yukawa/Majorana couplings is the largest physical subsector certified sign-problem-free by our Tier~1 sufficient criterion.
+  \item \emph{Sharp non-perturbative massless obstruction versus fermion backreaction.} Massless four-dimensional radial origin integrability holds for all $N\ge 2$ iff $N_S\le N_F+8=104$, while the repeated-block reducible stratum imposes the much sharper necessary all-$N$ condition $N_S\le 8$ (Theorem~\ref{thm:virial}), excluding minimal Pati--Salam ($68$), light-$\Sigma$ ($188$), and $SO(10)$ ($602$) unless regulated by $m_S^2>0$ or $\lambda_S>0$. Furthermore, even at pure quartic gravity ($g_2=0$), dynamical chiral fermions strongly expand the geometric condensate and repel the lowest Dirac eigenvalues by more than an order of magnitude.
+  \item \emph{Four-dimensional shielding and quartic scalar self-regulation.} In massive ensembles, four-dimensional spinor multiplicity ($2d_V=8$, Theorem~\ref{thm:competition}) shields large scalar sectors far more effectively than one- or two-dimensional toy models, and adding perturbative $O(N_S)$ quartic self-interaction $\lambda_S>0$ (Theorem~\ref{thm:phi4}) dynamically generates $m_{\mathrm{eff},0}^2=\sqrt{\lambda_S}$ to cure all massless infrared singularities and rescue collapsed geometries across 1D, 2D, and 4D.
+\end{enumerate}
+
+Four concrete open problems define the next steps of Part~II: (a)~explicit Osterwalder--Schrader Hilbert-space and transfer-matrix Hamiltonian reconstruction $\hat{H}=-\ln\hat{T}$ for the unique uniform-in-volume reflection-positive nearest-neighbor ($R=1$) time-sliced quartic ensemble identified in Paper~XI (allowing finite-volume longer-range exceptions at small circumference), including coupling to the sign-free chiral fermions of Theorem~\ref{thm:pfaffian}; (b)~phase-reweighted or complex-Langevin exploration of the Tier~3 chiral electroweak ($SU(2)_L\times U(1)_Y$) phase factor; (c)~large-$N$ matrix-bootstrap (semidefinite-programming) bounds on the four-dimensional $(4,0)$ multi-matrix phase diagram and heat-kernel spectral dimension $d_s(\sigma)$ with dynamical chiral fermions; and (d)~non-perturbative HMC simulation of the full single-trace matrix quartic potential~\eqref{eq:S-st} at large $N$ to quantify how non-uniform eigenvalue-dependent mass dressing alters the critical phase boundary.
+
+\section*{Reproducibility and ancillary material}
+
+All results in this paper are reproduced deterministically by three standalone Python scripts in \texttt{anc/} (pure 7-bit ASCII; single-threaded BLAS enforced internally, \texttt{PYTHONHASHSEED=0} set externally; reference environment Python~3.12.10, NumPy~2.5.3, SciPy~1.18.1, SymPy~1.14.0 on Windows x86\_64). Same-environment reruns reproduce the archived JSON payloads byte-for-byte; an independent OpenBLAS Haswell dispatch on the same hardware also passes all deterministic script checks within their script-specified tolerances, which define the acceptance criteria for alternate BLAS or platform builds (exact algebraic, Pfaffian, and symbolic checks enforced to their script tolerances---$\le 10^{-10}$ for Tier~2 log-determinants and kernel counts, $\le 10^{-11}$--$10^{-12}$ for Tier~1 and dilation identities---finite-difference monitors to their script tolerances, and individual HMC Metropolis trajectories reflecting BLAS rounding while maintaining statistically consistent ensemble averages):
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item Theorems~\ref{thm:pfaffian} and~\ref{thm:virial}: \texttt{verify\_pfaffian\_sign\_and\_virial.py}\\ $\to$ \texttt{pfaffian\_sign\_and\_virial\_results.json};
+  \item Theorems~\ref{thm:competition} and~\ref{thm:phi4}: \texttt{verify\_phase\_competition\_and\_phi4\_gap.py}\\ $\to$ \texttt{phase\_competition\_and\_phi4\_gap\_results.json};
+  \item Section~\ref{sec:hmc} HMC verification: \texttt{verify\_4d\_chiral\_fermion\_and\_phi4\_hmc.py}\\ $\to$ \texttt{4d\_chiral\_fermion\_and\_phi4\_hmc\_results.json},
+\end{itemize}
+with SHA-256 digests recorded in \texttt{anc/SHA256SUMS.txt}.
+
+\paragraph{Disclosure.}
+Generative AI disclosure. The author used language models from OpenAI (Generative Pre-trained Transformer), Anthropic (Claude) and Google (Gemini) to assist with mathematical derivations, symbolic and numerical verification scripting, literature cross-checking, manuscript preparation, translation and language editing. The ancillary material provides deterministic symbolic checks and numerical or arbitrary-precision evaluations of the reported identities and benchmarks. The author assumes full responsibility for the entire content, accuracy and integrity of the manuscript. Generative AI tools are not listed as authors.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt plus 0.5pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{VIII} \AuthorName, \emph{Unified Fuzzy-Horizon Spectral Geometry, Exact Nonlinear Einstein-Frame Focusing, and Nonlocal Resummed Spectral-Action Gravity Bounds}, companion preprint~VIII (2026), Part~I archive \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{IX} \AuthorName, \emph{Mixed-Order Top-Down Pati--Salam Renormalization, Coleman--Weinberg Stability, Flavor-Matrix Proton Decay, and Thermal Leptogenesis in $\mathbf{10}_{\mathbb{C}}\oplus\overline{\mathbf{126}}_{\mathbb{C}}\oplus\mathbf{120}_H$ $SO(10)$}, companion preprint~IX (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{X} \AuthorName, \emph{Electroweak Vacuum Metastability Bounds, Conformal Reheating Safety, Beyond-$a_4$ Spectral Inflation Obstructions, and Multi-Messenger Cosmology of Fuzzy Pati--Salam Models}, companion preprint~X (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{XI} \AuthorName, \emph{Matter-Coupled Barrett Matrix Geometries: Internal Spectra, Scalar Determinants, and Reflection Positivity}, companion preprint~XI (2026), \href{https://github.com/ruina37520198-a11y/matrix-spectral-action-unification}{GitHub archive}.
+\bibitem{Barrett2015} J.~W.~Barrett, \emph{Matrix geometries and fuzzy spaces as finite spectral triples}, J.\ Math.\ Phys.\ \textbf{56} (2015) 082301, \href{https://arxiv.org/abs/1502.05383}{arXiv:1502.05383}.
+\bibitem{BarrettGlaser2016} J.~W.~Barrett and L.~Glaser, \emph{Monte Carlo simulations of random non-commutative geometries}, J.\ Phys.\ A \textbf{49} (2016) 245001, \href{https://arxiv.org/abs/1510.01377}{arXiv:1510.01377}.
+\bibitem{Barrett2007} J.~W.~Barrett, \emph{A Lorentzian version of the non-commutative geometry of the standard model of particle physics}, J.\ Math.\ Phys.\ \textbf{48} (2007) 012303, \href{https://arxiv.org/abs/hep-th/0608221}{arXiv:hep-th/0608221}.
+\bibitem{Connes1996} A.~Connes, \emph{Gravity coupled with matter and the foundation of non-commutative geometry}, Commun.\ Math.\ Phys.\ \textbf{182} (1996) 155--176, \href{https://arxiv.org/abs/hep-th/9603053}{arXiv:hep-th/9603053}.
+\bibitem{ChamseddineConnes2007} A.~H.~Chamseddine, A.~Connes, and M.~Marcolli, \emph{Gravity and the standard model with neutrino mixing}, Adv.\ Theor.\ Math.\ Phys.\ \textbf{11} (2007) 991--1089, \href{https://arxiv.org/abs/hep-th/0610241}{arXiv:hep-th/0610241}.
+\bibitem{ChamseddineConnesVanSuijlekom2013} A.~H.~Chamseddine, A.~Connes, and W.~D.~van Suijlekom, \emph{Beyond the spectral standard model: emergence of Pati--Salam unification}, JHEP \textbf{11} (2013) 132, \href{https://arxiv.org/abs/1304.8050}{arXiv:1304.8050}.
+\bibitem{KhalkhaliPagliaroli2021} M.~Khalkhali and N.~Pagliaroli, \emph{Phase transition in random noncommutative geometries}, J.\ Phys.\ A \textbf{54} (2021) 035202, \href{https://arxiv.org/abs/2006.02891}{arXiv:2006.02891}.
+\bibitem{PerezSanchez2022} C.~I.~P\'erez-S\'anchez, \emph{On multimatrix models motivated by random noncommutative geometry I: The functional renormalization group as a flow in the free algebra}, Ann.\ Henri Poincar\'e \textbf{22} (2021) 3095--3148, \href{https://arxiv.org/abs/2007.10914}{arXiv:2007.10914}.
+\bibitem{Neal2011} R.~M.~Neal, \emph{MCMC using Hamiltonian dynamics}, in \emph{Handbook of Markov Chain Monte Carlo}, edited by S.~Brooks, A.~Gelman, G.~L.~Jones, and X.-L.~Meng, Chapman \& Hall/CRC (2011) 113--162, \href{https://arxiv.org/abs/1206.1901}{arXiv:1206.1901}.
+\bibitem{Geyer1992} C.~J.~Geyer, \emph{Practical Markov chain Monte Carlo}, Statist.\ Sci.\ \textbf{7} (1992) 473--483.
+\bibitem{Gelman2013} A.~Gelman, J.~B.~Carlin, H.~S.~Stern, D.~B.~Dunson, A.~Vehtari, and D.~B.~Rubin, \emph{Bayesian Data Analysis}, 3rd ed., Chapman \& Hall/CRC (2013).
+\bibitem{Vehtari2021} A.~Vehtari, A.~Gelman, D.~Simpson, B.~Carpenter, and P.-C.~B\"urkner, \emph{Rank-normalization, folding, and localization: An improved $\widehat{R}$ for assessing convergence of MCMC}, Bayesian Anal.\ \textbf{16} (2021) 667--718, \href{https://arxiv.org/abs/1903.08008}{arXiv:1903.08008}.
+
+\end{thebibliography}
+\end{document}

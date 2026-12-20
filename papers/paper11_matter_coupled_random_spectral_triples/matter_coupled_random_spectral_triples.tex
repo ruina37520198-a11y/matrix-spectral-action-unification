@@ -1,0 +1,604 @@
+\pdfoutput=1
+\ifdefined\XeTeXversion\pdfoutput=0\relax\fi
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\DT}{\mathcal{D}}
+\newcommand{\SM}{\mathrm{SM}}
+\newcommand{\PS}{\mathrm{PS}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Lcut}{L_{\mathrm{cut}}}
+\newcommand{\tSSB}{t_{\mathrm{SSB}}}
+\newcommand{\mdof}{m_{\mathrm{dof}}}
+\newcommand{\Herm}{\mathrm{Herm}}
+
+\newcommand{\AuthorName}{ruina37520198-a11y}
+\newcommand{\AuthorAffiliation}{Independent Researcher, Taiwan}
+
+\hypersetup{
+  pdftitle={Matter-Coupled Barrett Matrix Geometries: Internal Spectra, Scalar Determinants, and Reflection Positivity},
+  pdfauthor={ruina37520198-a11y}
+}
+
+\title{\large\bfseries Matter-Coupled Barrett Matrix Geometries:\\[3pt]
+Internal Spectra, Scalar Determinants,\\[3pt]
+and Reflection Positivity}
+
+\author{\normalsize \AuthorName\\[3pt]\small\emph{\AuthorAffiliation}\\[2pt]\small\href{https://orcid.org/0009-0005-2916-6121}{ORCID: 0009-0005-2916-6121}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\textbf{Inputs:} We tensor Barrett matrix geometries of signature $(p,q)$ ($1\le p+q\le 4$) with the $96$-dimensional KO-dimension-$6$ Pati--Salam internal spectral triple of Papers~VIII--X, coupled via bosonic spectral actions, Gaussian scalar determinants, and periodic time-chain hopping kernels. \textbf{Results:} The product needs the grading twist $J_M\otimes J_F\gamma_F$ iff $s_M\in\{2,3,6,7\}$; first order holds on the SM algebra and, on Pati--Salam, iff $M_R=0$, $Y_\nu=Y_u$, and $Y_e=Y_d$; complex amplification enlarges the gauge Lie algebra from $12N^2+N$ to $15N^2-1$. Frozen matter enters via $2\operatorname{Tr}D_M^2\operatorname{Tr}D_F^2$ as an exact dilation at shifted quadratic coupling. For one dynamical internal amplitude, a finite-$N$ virial criterion and planar traceless $(0,1)$ solution give cut boundary $t_c(r)=-2\sqrt{2}(2-r)/(1-r)$ ($0<r<1$, squared-mass participation ratio $r$), no two-cut phase at $r=1$, and condensation at $t=-2\sqrt{5\sqrt{5}-11}$ inside the one-cut phase; Paper~IX spectra ($r<0.15$) shift $t_c$ by $<8.63\%$, a Paper~VIII fixture ($r=0.553$) by $62\%$. Gaussian scalars add an attractive determinant force ($O(d_V^3N^3)$ quartic trace cost). On periodic time chains, quartic link reflection positivity holds iff a finite crossing matrix is positive semidefinite: nearest-neighbour hopping is positive, whereas longer hopping, higher spectral powers, exponential cutoffs of either sign, and fluctuating lapses under site-through reflection show finite-volume violations. Two deterministic scripts and $108$ seeded HMC chains confirm all laws, near-zero filling, and monotone scalar compression. \textbf{Limitations:} Results are restricted to finite-$N$ Euclidean bosonic matrix ensembles with frozen or single-amplitude matter, without continuum Lorentzian reconstruction.
+\end{abstract}
+
+\noindent\textbf{Keywords:} finite spectral triples, random noncommutative geometry, Barrett matrix geometries, Pati--Salam internal geometry, matrix models, planar limit, reflection positivity\\[3pt]
+\noindent\textbf{MSC 2020:} 58B34, 15B52, 81T25, 81T17
+
+\section{Introduction and scope}\label{sec:intro}
+
+Papers~I--VII~\cite{I,II,III,IV,V,VI,VII} developed a local spin-two area-deficit framework for causal diamonds, with the horizon two-sphere of Papers~II--VII regulated by a finite angular shell cutoff. Papers~VIII--X~\cite{VIII,IX,X} replaced external species counts by an explicit three-generation Pati--Salam internal spectral triple $F$ of complex dimension $N_F=96$ and KO-dimension~$6$~\cite{ChamseddineConnesVanSuijlekom2013}, derived its flavor and cosmological consequences, and showed that on a smooth flat background, with the cosmological term subtracted and massless internal modes, the resummed spin-two kernel of the continuum spectral action $\Tr f(D^2/\Lambda^2)$ forces a spacelike spin-two pole for every completely monotonic cutoff with finite positive moments $f_2,f_4$. Paper~VIII also recorded that its paired-chirality horizon truncation, of complex dimension $2N(N+1)$, admits no unital commuting $M_N(\mathbb{C})$-bimodule structure for $N>2$, since $2N(N+1)/N^2=2+2/N\notin\mathbb{Z}$.
+
+Barrett's matrix geometries~\cite{Barrett2015} are finite real spectral triples on the bimodule $V\otimes M_N(\mathbb{C})$, with $V$ an irreducible Clifford module of signature $(p,q)$; random Dirac ensembles on them~\cite{BarrettGlaser2016,Glaser2017,KhalkhaliPagliaroli2021,PerezSanchez2022} are finite-dimensional matrix models with bi-tracial actions. They avoid the divisibility obstruction above by \emph{replacing} the horizon module, not by realizing its spectrum. The present paper asks what the internal geometry $F$ does when it is tensored with such a matrix geometry and the product is quantized. We separate three matter measures: a frozen internal Dirac operator, a dynamical global internal amplitude, and spatially varying scalar matrices; and, independently, we ask which time-sliced matrix spectral actions are reflection positive. The answers are four theorems (Table~\ref{tab:roadmap}).
+
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\roman{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Products and frozen matter} (Theorem~\ref{thm:product}, Corollary~\ref{cor:gauge}). For the fourteen Barrett signatures with $1\le p+q\le 4$, the product with $F$ is a real spectral triple of KO-dimension $s_M+6$ precisely for the grading twist $J=J_M\otimes(J_F\gamma_F^{b})$ with $b=1\iff s_M\in\{2,3,6,7\}$. First order holds on the Standard Model algebra and, on the Pati--Salam algebra, exactly when $M_R=0$, $Y_\nu=Y_u$, $Y_e=Y_d$. Complex matrix amplification enlarges the represented gauge Lie algebra from $12N^2+N$ to $15N^2-1$ dimensions. A frozen internal spectrum enters only through $\Tr D^4=N_FT_4+2T_2U_2+nU_4$ and is an exact dilation of the pure ensemble at a shifted quadratic coupling.
+  \item \emph{Dynamical internal spectra} (Theorem~\ref{thm:planar}, Proposition~\ref{prop:master}, Corollary~\ref{cor:rays}). One dynamical internal amplitude shifts the planar one-cut/two-cut boundary of the traceless one-matrix geometry to $t_c(r)=-2\sqrt2\,(2-r)/(1-r)$ for $0<r<1$, where $r\in(0,1]$ is the participation ratio of the squared internal masses; at $r=1$ the two-cut phase disappears. Paper~IX flavor spectra shift $t_c$ by less than $8.63\%$ relative to its pure value.
+  \item \emph{Spatially varying scalar matrices} (Theorem~\ref{thm:determinant}, Proposition~\ref{prop:factorization}). Gaussian scalar matrices coupled through commutators add a non-polynomial determinant with an attractive radial force that no redefinition of the quartic couplings can absorb, while the gravitational quartic trace is evaluated in $O(d_V^3N^3)$ operations.
+  \item \emph{Reflection positivity} (Theorem~\ref{thm:os}). On a periodic time chain with $g_4>0$, quartic link reflection positivity is equivalent to positive semidefiniteness of a finite crossing matrix; nearest-neighbour hopping is positive, while longer hopping, higher powers $\Tr\DT^{2k}$ ($k\ge 3$) and both signs of $\Tr e^{-\DT^2}$ admit explicit finite-volume violations of link reflection positivity, and a fluctuating lapse violates positivity for the site-through reflection of its link variables.
+\end{enumerate}
+
+\paragraph{Scope.} Paper~XI concerns finite-dimensional Euclidean Barrett ensembles and one explicitly defined periodic time extension. Paper~VIII supplies the $96$-dimensional internal representation, its Standard Model embedding, and the Pati--Salam block operator; Paper~IX supplies flavor benchmarks under its stated matching assumptions; Paper~X supplies the context for asking how the choice of spectral function affects positivity. The results concern coefficient-matrix cuts, determinants, and reflected norms in the measures defined here. They imply no correspondence with the causal diamonds of Papers~I--VII, no species scale from a frozen $N_F$ (a frozen internal spectrum is a change of variables, Theorem~\ref{thm:product}(iii)), and no continuum graviton-pole or cosmological conclusion. None of the four theorems (Theorems~\ref{thm:product}, \ref{thm:planar}, \ref{thm:determinant}, and~\ref{thm:os}) or their corollaries and propositions depends on Monte Carlo sampling: every number supporting Sections~\ref{sec:product}--\ref{sec:os} is an exact identity, a certified rational sign, a closed-form planar value, a deterministic finite-size equilibrium, or a deterministic quadrature value (Scripts~1 and~2). Section~\ref{sec:hmc} (Script~3) adds a supplementary, seeded Hamiltonian Monte Carlo (HMC) check: Suite~A1 reproduces the planar $(0,1)$ values of Theorem~\ref{thm:planar}(b), Suites~B1 and~B2 observe at $N=16$ and $N=12$ the monotone scalar compression proved at $N=2$ in Theorem~\ref{thm:determinant}(v) across the local curvature thresholds of Theorem~\ref{thm:determinant}(iv) on $(0,1)$ and traceless $(2,0)$, and Suites~A2 and~A3 explore $(1,1)$ and $(4,0)$, for which no planar phase-boundary theorem is proved here (only the finite-$N$ virial criterion of Theorem~\ref{thm:planar}(a) applies to all signatures); there they supply finite-size observations of near-zero depletion and filling at fixed couplings, not phase boundaries. Throughout, $N_F=\dim_{\mathbb{C}}\Hcal_F=96$ counts particle and conjugate sectors, and $N_S$ counts real Gaussian scalar matrices.
+
+\begin{table}[t]
+\centering
+\caption{Roadmap of Paper~XI: four theorems with their corollaries and propositions, the quantitative content of each, and the ancillary script that verifies it (see the Reproducibility section), plus the supplementary HMC suite.}
+\label{tab:roadmap}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{2.3cm}p{5.6cm}p{5.0cm}p{1.8cm}@{}}
+\toprule
+Result & Core statement & Quantitative content & Verification \\
+\midrule
+Thm.~\ref{thm:product}, Cor.~\ref{cor:gauge} (Sec.~\ref{sec:product}) &
+Barrett $(p,q)\otimes F$ real products, twist $b$, first order on SM and PS algebras, gauge Lie algebras, frozen quartic trace. &
+$14/14$ signatures; PS residuals $2\Vert M_R\Vert^2$ and, on the right-to-left particle arrow, $\Vert Y_\nu-Y_u\Vert^2+\Vert Y_e-Y_d\Vert^2$; $(13,14)$, $(50,59)$ at $N=1,2$. &
+Script~1 \\
+\addlinespace[2pt]
+Thm.~\ref{thm:planar}, Prop.~\ref{prop:master}, Cor.~\ref{cor:rays} (Sec.~\ref{sec:planar}) &
+Finite-$N$ virial criterion; planar cut boundary $t_c(r)$; master hyperbola; internal-ray selection. &
+$t_c(0)=-5.656854$; $\tSSB=-0.849329$; $r=0.021$--$0.1471$ (IX), $0.553$ (VIII two-ray), $1$ (flat). &
+Script~1 \\
+\addlinespace[2pt]
+Thm.~\ref{thm:determinant}, Prop.~\ref{prop:factorization} (Sec.~\ref{sec:determinant}) &
+Scalar-matrix determinant, radial bounds, finite-$N$ crossovers, quartic trace factorization. &
+Origin threshold $2$ vs.\ $N_S/N_F=4/96,\,68/96,\,602/96$; cost $O(d_V^3N^3)$. &
+Script~2 \\
+\addlinespace[2pt]
+Thm.~\ref{thm:os} (Sec.~\ref{sec:os}) &
+Crossing-matrix criterion; $R=1$ positivity; four failure witnesses. &
+$R=2$ minor $-1/144^2$; $T=8$, $R=3$ counterexample; sextic and $e^{-u}$ certificates; lapse $e^{-c}-1$ (site-through reflection). &
+Script~2 \\
+\addlinespace[2pt]
+HMC verification (Sec.~\ref{sec:hmc}) &
+Finite-$N$ HMC: Thm.~\ref{thm:planar}(b) on $(0,1)$; Thm.~\ref{thm:determinant} on $(0,1)$ and $(2,0)$; exploratory $(1,1)$ and $(4,0)$. &
+$108$ chains ($27$ points $\times 4$), $0$ divergences, estimable primary split-$\widehat{R}<1.0280$; $6.37\times$ 4D $\widehat\tau_2$ drop; $102.9\times$ and $37.4\times$ $602$-scalar $SO(10)$ compression. &
+Script~3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Real products and frozen internal spectra}\label{sec:product}
+
+\paragraph{Barrett geometries.} Let $V$ be an irreducible complex Clifford module with generators $\gamma^1,\dots,\gamma^{p+q}$, $(\gamma^a)^2=+1$ for $a\le p$ and $-1$ for $a>p$, of dimension $d_V=2^{\lfloor (p+q)/2\rfloor}$, with chirality $\gamma_V$ when $p+q$ is even and real structure $J_V=C\circ K$ ($K$ complex conjugation). The geometry has KO-dimension $s_M=q-p\bmod 8$ and signs $(\epsilon,\epsilon',\epsilon'')$ for $(J^2,\ JD=\epsilon'DJ,\ J\gamma=\epsilon''\gamma J)$. Its Hilbert space is $\Hcal_M=V\otimes M_N(\mathbb{C})$ with the Hilbert--Schmidt inner product, $n=\dim_{\mathbb{C}}\Hcal_M=d_VN^2$, the algebra $M_N(\mathbb{C})$ acts by left multiplication $L_a$, $J_M=J_V\otimes(X\mapsto X^\dagger)$, and $\gamma_M=\gamma_V\otimes\one$. Writing $R_bX=Xb$, the Dirac operators are~\cite{Barrett2015}
+\begin{equation}\label{eq:barrett-D}
+D_M=\sum_{a=1}^{n_H}\omega_a\otimes(L_{H_a}+R_{H_a})+\sum_{b=1}^{n_L}\widetilde\omega_b\otimes(L_{L_b}-R_{L_b}),
+\end{equation}
+with $\omega_a$ Hermitian, $\widetilde\omega_b$ anti-Hermitian, both odd products of generators satisfying $J_V\omega J_V^{-1}=\epsilon'\omega$, $H_a$ Hermitian and $L_b$ anti-Hermitian traceless. Then $n_H+n_L=2^{p+q-1}$ and the real coordinate dimension is $\mdof=(n_H+n_L)N^2-n_L$ (Table~\ref{tab:ko}).
+
+\paragraph{The internal geometry.} Following Paper~VIII, $\Hcal_F=P\oplus\bar P$ with $P=\mathbb{C}^4_{\mathrm{weak}}\otimes\mathbb{C}^4_{\mathrm{color}}\otimes\mathbb{C}^3_{\mathrm{gen}}$, and
+\begin{equation}\label{eq:DF}
+D_F=\begin{pmatrix}S&T^\dagger\\ T&\bar S\end{pmatrix},\qquad S=\begin{pmatrix}0&Y^\dagger\\ Y&0\end{pmatrix},\qquad T|_{\nu_R}=M_R=M_R^{T},
+\end{equation}
+where $Y$ maps right- to left-weak slots through the colour-blocked Yukawa matrices $Y_\nu,Y_u$ (up) and $Y_e,Y_d$ (down). The grading $\gamma_F$, real structure $J_F$ (exchange of $P$ and $\bar P$ composed with $K$) and $D_F$ have KO-dimension-$6$ signs $(+,+,-)$. The Standard Model algebra $\Acal_{\SM}=\mathbb{C}\oplus\mathbb{H}\oplus M_3(\mathbb{C})$ acts through Paper~VIII's embedding, with weak action $\mathrm{diag}(\lambda,\bar\lambda,q)$ on $P$ and colour action $\mathrm{diag}(\lambda,m)$ on $\bar P$; the grading-preserving Pati--Salam algebra is $\Acal_{\PS}=\mathbb{H}_R\oplus\mathbb{H}_L\oplus M_4(\mathbb{C})$. The algebra of the product is the represented image of $M_N(\mathbb{C})\otimes_{\mathbb{R}}\Acal$ on $\Hcal_M\otimes_{\mathbb{C}}\Hcal_F$, and we write $b^0=Jb^\dagger J^{-1}$.
+
+\begin{theorem}[Real product, first order, and frozen reduction]\label{thm:product}
+Let $(p,q)$ be one of the fourteen ordered pairs with $1\le p+q\le 4$, let $D_M$ be a Barrett Dirac operator~\eqref{eq:barrett-D}, and let $F$ be the internal geometry~\eqref{eq:DF}. Set $J=J_M\otimes(J_F\gamma_F^{b})$ with $b\in\{0,1\}$, the grading-twisted product real structure of~\cite{Vanhecke1999,DabrowskiDossena2011}, and
+\begin{equation}\label{eq:product-D}
+\begin{aligned}
+&D=D_M\otimes\one+\gamma_M\otimes D_F,\qquad \gamma=\gamma_M\otimes\gamma_F &&(p+q\ \text{even}),\\
+&D=D_M\otimes\gamma_F+\one\otimes D_F &&(p+q\ \text{odd}).
+\end{aligned}
+\end{equation}
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\roman{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{KO-dimension.} For $D_M\neq 0\neq D_F$ the data $(D,J,\gamma)$ satisfy the sign relations of KO-dimension $s=s_M+6\bmod 8$ if and only if $b=1$ for $s_M\in\{2,3,6,7\}$ and $b=0$ otherwise. For the other value of $b$, $JDJ^{-1}$ equals neither $D$ nor $-D$.
+  \item \emph{Order zero and order one.} Order zero holds for $M_N(\mathbb{C})\otimes_{\mathbb{R}}\Acal_{\SM}$ and $M_N(\mathbb{C})\otimes_{\mathbb{R}}\Acal_{\PS}$. Order one holds for every Barrett $D_M$ on $M_N(\mathbb{C})$, and the product order-one residual on $(\one\otimes a,\one\otimes b)$ is $\Gamma\otimes[[D_F,a],b^0]$ with $\Gamma=\gamma_M$ (even) or $\one$ (odd); all mixed residuals vanish. Hence order one holds on the Standard Model product for arbitrary generation matrices, while on the Pati--Salam product it holds if and only if
+  \begin{equation}\label{eq:ps-first-order}
+  M_R=0,\qquad Y_\nu=Y_u,\qquad Y_e=Y_d.
+  \end{equation}
+  For the central idempotent $P_0=(1,1,0)\in\Acal_{\PS}$, acting as $\mathrm{diag}(\one_P,0)$, one has $P_0^0=\one-P_0$ and $\Vert[[D_F,P_0],\one-P_0]\Vert_{\HS}^2=2\Vert M_R\Vert_F^2$.
+  \item \emph{Frozen internal spectrum.} With $T_j=\Tr_{\Hcal_M}D_M^j$ and $U_j=\Tr_{\Hcal_F}D_F^j$,
+  \begin{equation}\label{eq:trace4}
+  D^2=D_M^2\otimes\one+\one\otimes D_F^2,\qquad \Tr D^4=N_FT_4+2T_2U_2+nU_4 .
+  \end{equation}
+  For $g_2\in\mathbb{R}$, $g_4>0$, flat Lebesgue measure on the $\mdof$ real Barrett coordinates, and fixed $D_F$,
+  \begin{equation}\label{eq:frozen-Z}
+  Z=e^{-n(g_2U_2+g_4U_4)}\,(N_Fg_4)^{-\mdof/4}\,Z_{\mathrm{pure}}\!\left(\sqrt{N_F/g_4}\,\bigl(g_2+2g_4U_2/N_F\bigr),\,1\right),
+  \end{equation}
+  where $Z_{\mathrm{pure}}(t,1)=\int e^{-\Tr X^4-t\Tr X^2}\dd X$. The normalized law of $D_M$ is the pushforward of the pure law under $X\mapsto (N_Fg_4)^{-1/4}X$ at every $N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $J_F\gamma_F=-\gamma_FJ_F$ and $J_F^2=\one$, the antiunitary $J_F\gamma_F^b$ squares to $(-1)^b$, maps $D_F$ to $(-1)^bD_F$ and $\gamma_F$ to $-\gamma_F$. For even $p+q$ the two summands of~\eqref{eq:product-D} acquire the signs $\epsilon'_M=+1$ and $\epsilon''_M(-1)^b$ under conjugation by $J$, so a common sign requires $(-1)^b=\epsilon''_M$, i.e.\ $b=1$ exactly when $J_M\gamma_M=-\gamma_MJ_M$ ($s_M\in\{2,6\}$); then $J^2=\epsilon_M(-1)^b$ and $J\gamma=-\epsilon''_M\gamma J$. For odd $p+q$ the summands acquire $-\epsilon'_M$ and $(-1)^b$, so $(-1)^b=-\epsilon'_M$, i.e.\ $b=1$ exactly for $s_M\in\{3,7\}$; then $J^2=\epsilon_M(-1)^b$ and $JD=-\epsilon'_MDJ$. Comparing with the KO table gives $s=s_M+6$ in all cases (Table~\ref{tab:ko}); for the other $b$ exactly one summand changes sign, so $JDJ^{-1}\neq\pm D$. (ii) Each coefficient in~\eqref{eq:barrett-D} satisfies $[L_K\pm R_K,L_a]=L_{[K,a]}$ and $[L_{[K,a]},R_b]=0$, which is spatial order one; order zero is $[L_a,R_b]=0$. Both gradings commute with their algebras ($\Acal_{\PS}$ and $\Acal_{\SM}$ are even), so $(\one\otimes b)^0=\one\otimes J_Fb^\dagger J_F^{-1}$ independently of $b$, the stated factorization of residuals follows from~\eqref{eq:product-D}, and mixed residuals vanish because $\gamma_M$ commutes with the right action and $\gamma_F$ with the opposite internal algebra. Order zero and order one on a set of real-algebra generators extend to the generated algebra by the Leibniz rule in $a$, by $(b_1b_2)^0=b_2^0b_1^0$ in $b$, and by order zero. For the internal statement, the particle Yukawa commutator has colour coefficients in the span of the lepton and quark projectors and commutes with the opposite colour action, the conjugate Yukawa block commutes with the direct colour action, and the Majorana arrow joins two slots carrying the same character $\lambda$; this proves the Standard Model claim. For $\Acal_{\PS}$, the idempotent $P_0$ gives $[[D_F,P_0],\one-P_0]=\bigl(\begin{smallmatrix}0&-T^\dagger\\-T&0\end{smallmatrix}\bigr)$. With $T=0$, take $a$ the right-weak projector and $b$ an opposite colour matrix unit joining a quark slot to the lepton slot: on the right-to-left particle arrow the residual consists of the blocks $Y_\nu-Y_u$ and $Y_e-Y_d$, so its squared norm is $\Vert Y_\nu-Y_u\Vert_F^2+\Vert Y_e-Y_d\Vert_F^2$. If~\eqref{eq:ps-first-order} holds the particle arrow is colour blind and the conjugate arrow commutes with the direct colour algebra, which proves sufficiency. (iii) In either parity the two summands of $D$ anticommute and square to commuting operators, which gives~\eqref{eq:trace4}; the coefficient $2$ is the cross term of the product of the two commuting squares, $\Tr(2D_M^2\otimes D_F^2)$. Hence $S=g_2\Tr D^2+g_4\Tr D^4=N_Fg_4T_4+(N_Fg_2+2g_4U_2)T_2+n(g_2U_2+g_4U_4)$, and the linear substitution $D_M=(N_Fg_4)^{-1/4}X$ on the $\mdof$ coordinates gives~\eqref{eq:frozen-Z}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:product}(iii) holds for every finite $N$, including bare parameter changes that move the model across an existing pure phase boundary: the pure critical value $t_c$ pulls back to $g_{2,c}=t_c\sqrt{g_4/N_F}-2g_4U_2/N_F$. A frozen internal spectrum therefore carries no information beyond a translation and a dilation of the pure ensemble, and in particular defines no species scale. Replacing the coefficient $2$ in~\eqref{eq:trace4} by $6$ changes $\Tr D^4$ by $4T_2U_2\neq 0$ on every tested product.
+\end{remark}
+
+\begin{corollary}[Represented gauge Lie algebras and the two-sided coefficient span]\label{cor:gauge}
+Define the gauge Lie algebra as the image of $X\mapsto X+JXJ^{-1}$ on represented skew-adjoint elements of $M_N(\mathbb{K})\otimes_{\mathbb{R}}\Acal_{\SM}$, before unimodularity.
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\roman{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item For $\mathbb{K}=\mathbb{R}$ it is $\mathfrak{u}(N)\oplus\mathfrak{sp}(N)\oplus\mathfrak{u}(3N)$, of dimension $12N^2+N$, with trivial kernel.
+  \item For $\mathbb{K}=\mathbb{C}$ the represented algebra separates the characters $\lambda,\bar\lambda$ and spans $M_2(\mathbb{C})$ on the quaternionic block; its skew-adjoint part is $\mathfrak{u}(N)\oplus\mathfrak{u}(N)\oplus\mathfrak{u}(2N)\oplus\mathfrak{u}(3N)$, of dimension $15N^2$, the kernel is one common scalar $\mathfrak{u}(1)$, and the gauge Lie algebra has dimension $15N^2-1$.
+  \item The two-sided coefficient span $\Acal_{(2)}=\mathrm{span}_{\mathbb{C}}\{L_aR_b\}$ on $M_N(\mathbb{C})$ is all of $\mathrm{End}_{\mathbb{C}}(M_N(\mathbb{C}))$, of complex dimension $N^4$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+$\pi_M$ is $\mathbb{C}$-linear while $\pi_F$ is only $\mathbb{R}$-linear on $\mathbb{C}\oplus\mathbb{H}$, so $M_N(\mathbb{C})\otimes_{\mathbb{R}}\mathbb{C}\cong M_N(\mathbb{C})\oplus M_N(\mathbb{C})$ and $M_N(\mathbb{C})\otimes_{\mathbb{R}}\mathbb{H}\cong M_{2N}(\mathbb{C})$, giving represented blocks of sizes $N,N,2N,3N$. An element of the kernel acts identically from both ends of every represented bimodule arrow; testing matrix units forces scalar actions, and since the left-weak block meets both the lepton and the quark colour slots, all phases agree. In the real case the compact symplectic block has no centre and forces the common phase to vanish. Part~(iii) follows from $L_{E_{ij}}R_{E_{kl}}E_{jk}=E_{il}$.
+\end{proof}
+
+When order one fails, as on the Pati--Salam product, the inner fluctuations of~\cite{ChamseddineConnesVanSuijlekom2013b} take the form $D'=D+A_1+\epsilon'JA_1J^{-1}+A_2$ with $A_1=\sum_ia_i[D,b_i]$ and $A_2=\sum_j\widehat a_j[A_1,\widehat b_j]$, $\widehat a=JaJ^{-1}$. By Corollary~\ref{cor:gauge}(iii) the coefficients of $A_2$ lie in a span that, unlike the continuum case where $L_aR_b$ collapses to multiplication by a function, is the full endomorphism algebra of the spatial matrix module. The coefficients of $A_2$ are nevertheless composite in $(a_i,b_i)$; treating $\Acal_{(2)}$ as independent integration variables would change the measure, and we do not do so.
+
+\paragraph{Verification.} Script~1 verifies Theorem~\ref{thm:product} and Corollary~\ref{cor:gauge} in exact Gaussian-integer arithmetic at $N=2$ on a generation-one copy of $F$ with $(Y_\nu,Y_u,Y_e,Y_d)=(1,2,3,5)$, $M_R=1$ (Table~\ref{tab:ko}): all fourteen signatures select exactly the predicted $b$; the $24\times24$ Standard Model and $40\times40$ Pati--Salam generator pairs give zero residual for the Standard Model and for~\eqref{eq:ps-first-order}; the Majorana residual has squared norm $2$; the splitting residual has squared norm $5=1^2+2^2$ on the right-to-left particle arrow, and the reverse (left-to-right) particle arrow supplies another $5$, for $10$ in total, while the conjugate sector contributes nothing; the gauge dimensions are $(13,14)$ at $N=1$ and $(50,59)$ at $N=2$, by ranks of integer Gram matrices modulo $2^{31}-1$ confirmed by double-precision spectral gaps.
+
+\begin{table}[t]
+\centering
+\caption{KO rows of the Barrett products verified by Script~1. Signs are ordered as $(J^2,\,JD=\pm DJ,\,J\gamma=\pm\gamma J)$, with a dot where no grading exists (odd KO-dimension). The last two rows are the mixed cubic signatures $(2,1)$ and $(1,2)$.}
+\label{tab:ko}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+$(p,q)$ & $d_V$ & $s_M$ & $M$ signs & $n_H$ & $n_L$ & $\mdof$ & $b$ & $s$ & product signs \\
+\midrule
+$(1,0)$ & 1 & 7 & $+,+,\cdot$ & 1 & 0 & $N^2$ & 1 & 5 & $-,-,\cdot$ \\
+$(0,1)$ & 1 & 1 & $+,-,\cdot$ & 0 & 1 & $N^2-1$ & 0 & 7 & $+,+,\cdot$ \\
+$(2,0)$ & 2 & 6 & $+,+,-$ & 2 & 0 & $2N^2$ & 1 & 4 & $-,+,+$ \\
+$(1,1)$ & 2 & 0 & $+,+,+$ & 1 & 1 & $2N^2-1$ & 0 & 6 & $+,+,-$ \\
+$(0,2)$ & 2 & 2 & $-,+,-$ & 0 & 2 & $2N^2-2$ & 1 & 0 & $+,+,+$ \\
+$(3,0)$ & 2 & 5 & $-,-,\cdot$ & 3 & 1 & $4N^2-1$ & 0 & 3 & $-,+,\cdot$ \\
+$(0,3)$ & 2 & 3 & $-,+,\cdot$ & 1 & 3 & $4N^2-3$ & 1 & 1 & $+,-,\cdot$ \\
+$(4,0)$ & 4 & 4 & $-,+,+$ & 4 & 4 & $8N^2-4$ & 0 & 2 & $-,+,-$ \\
+$(3,1)$ & 4 & 6 & $+,+,-$ & 6 & 2 & $8N^2-2$ & 1 & 4 & $-,+,+$ \\
+$(2,2)$ & 4 & 0 & $+,+,+$ & 4 & 4 & $8N^2-4$ & 0 & 6 & $+,+,-$ \\
+$(1,3)$ & 4 & 2 & $-,+,-$ & 2 & 6 & $8N^2-6$ & 1 & 0 & $+,+,+$ \\
+$(0,4)$ & 4 & 4 & $-,+,+$ & 4 & 4 & $8N^2-4$ & 0 & 2 & $-,+,-$ \\
+\addlinespace[2pt]
+$(2,1)$ & 2 & 7 & $+,+,\cdot$ & 3 & 1 & $4N^2-1$ & 1 & 5 & $-,-,\cdot$ \\
+$(1,2)$ & 2 & 1 & $+,-,\cdot$ & 1 & 3 & $4N^2-3$ & 0 & 7 & $+,+,\cdot$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dynamical internal spectra and the planar cut boundary}\label{sec:planar}
+
+Let $D_F=\phi B$ with $B\neq 0$ a fixed self-adjoint admissible internal direction and $\phi\in\mathbb{R}$ a global amplitude with flat measure. Set
+\begin{equation}\label{eq:scaled}
+\begin{gathered}
+G=N_Fg_4,\qquad t=\frac{N_Fg_2}{\sqrt G},\qquad \widehat D_M=G^{1/4}D_M,\\
+h^2=\sqrt G\,\phi^2\,\frac{\Tr B^2}{N_F},\qquad r(B)=\frac{(\Tr B^2)^2}{N_F\Tr B^4}.
+\end{gathered}
+\end{equation}
+By Cauchy--Schwarz $0<r\le\mathrm{rank}(B)/N_F\le 1$, with $r=\mathrm{rank}(B)/N_F$ exactly when the nonzero eigenvalues of $B^2$ are equal; $r$ is the participation ratio of the squared internal masses. Writing $\widehat\tau_j=n^{-1}\Tr\widehat D_M^j$, Theorem~\ref{thm:product}(iii) gives the exact dimensionless action
+\begin{equation}\label{eq:ray-action}
+\frac{S}{n}=\widehat\tau_4+t\,\widehat\tau_2+\bigl(t+2\widehat\tau_2\bigr)h^2+\frac{h^4}{r}.
+\end{equation}
+
+\begin{theorem}[Virial criterion and planar cut boundary]\label{thm:planar}
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Finite size.} In the pure geometry measure ($\phi=0$) of any Barrett signature, let $X=\langle T_2\rangle/n>0$ and $Y=\langle T_4\rangle/n$. The effective potential of $\phi$ obtained by integrating the geometry has negative curvature at $\phi=0$ if and only if
+  \begin{equation}\label{eq:virial}
+  Y-X^2>\frac{\mdof}{4d_VN^2N_Fg_4}.
+  \end{equation}
+  For the traceless one-matrix geometry $(0,1)$ the right side is $(1-N^{-2})/4$ in the scaled variables~\eqref{eq:scaled}, with planar limit $1/4$.
+  \item \emph{Planar traceless one-matrix geometry.} Let $D_M=\mathrm{ad}_H$ with $H$ traceless Hermitian and flat Hilbert--Schmidt measure. As $N\to\infty$ the empirical eigenvalue law of the coefficient matrix $G^{1/4}H$ converges weakly in probability (large deviations at speed $N^2$) to a unique equilibrium measure. For $0<r<1$ it has two cuts if and only if
+  \begin{equation}\label{eq:tc}
+  t<t_c(r)=-2\sqrt2\,\frac{2-r}{1-r},
+  \end{equation}
+  the two components touching at the origin at equality. For $r=1$ it has one cut for every finite $t$. The global amplitude condenses ($h^2>0$) exactly for $t<\tSSB$, where
+  \begin{equation}\label{eq:tssb}
+  \tSSB=-\Lcut-\tfrac12\Lcut^3=-2\sqrt{5\sqrt5-11}\approx -0.849329,\qquad \Lcut=\sqrt{2\sqrt5-4},
+  \end{equation}
+  which lies inside the one-cut phase for every $r$. The pure model is the case $r=0$ by continuation only; a nonzero finite-dimensional $B$ has $r>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Dilation of the $\mdof$ independent coordinates at $\phi=0$ gives the virial identity $\mdof=2N_Fg_2\langle T_2\rangle+4N_Fg_4\langle T_4\rangle$, the integration by parts being justified by quartic confinement. Differentiating $-\log Z_M(\phi)$ twice at $\phi=0$ gives $2n\Tr(B^2)(g_2+2g_4X)$, and eliminating $g_2$ yields
+\begin{equation}\label{eq:virial-identity}
+2N_FX\,(g_2+2g_4X)=\frac{\mdof}{n}-4N_Fg_4\,(Y-X^2),
+\end{equation}
+which is~\eqref{eq:virial}. For $(0,1)$, $d_V=1$, $\mdof=N^2-1$, and in scaled variables the threshold is $(1-N^{-2})/4$. The quantity $Y-X^2$ combines the sampling of the geometry and a uniformly chosen eigenvalue index; it is not $\mathrm{Var}(T_2/n)$. Since the finite integral is even in $\phi$, a negative curvature is a statement about the marginal effective potential.
+
+(b) Let $\rho$ be the scaled coefficient-eigenvalue law, $m_j=\int x^j\dd\rho$, $m_1=0$, $s=m_2$. The eigenvalues of $\widehat D_M$ are the differences $x_i-x_j$, so $\widehat\tau_2=2s$ and $\widehat\tau_4=2m_4+6s^2$. Minimizing~\eqref{eq:ray-action} over $y=h^2\ge 0$ gives $y_*=\frac r2(-t-4s)_+$ and the planar functional
+\begin{equation}\label{eq:planar-functional}
+\mathcal{E}(\rho)=2m_4+6s^2+2ts-\frac r4(-t-4s)_+^2-\iint\log|x-z|\,\dd\rho(x)\,\dd\rho(z).
+\end{equation}
+A single global amplitude contributes only subleading entropy, equivalently a one-dimensional Laplace integral at fixed $s$ with a possible boundary minimum at $y=0$. Quartic confinement gives tightness; truncation of the diagonal logarithm gives the large-deviation lower bound and centered ordered quantiles of smooth compactly supported approximants give the recovery bound~\cite{SaffTotik1997}. The moment part of~\eqref{eq:planar-functional} has second derivative $12$ or $12-8r>0$ in $s$, and the logarithmic energy is strictly convex on zero-mass signed measures by its Fourier representation $\propto\int_0^\infty|\widehat\nu(\xi)|^2\dd\xi/\xi$; hence the minimizer is unique and reflection symmetric. Its Euler equation is the quartic equilibrium equation for $V(x)=bx^4+ax^2$ with
+\begin{equation}\label{eq:euler-a}
+b=2,\qquad a=12s+2t+2r(-t-4s)_+ ,
+\end{equation}
+so $a=(12-8r)s+2(1-r)t$ on the condensed branch and $a\ge 4s$ on the uncondensed branch. The quartic equilibrium second moment is nonincreasing in $a$ (add the two minimization inequalities at different $a$), and the coefficient of $s$ is increasing on either branch, so the self-consistent solution is unique. With $\Lcut$ the squared outer endpoint, the one-cut resolvent $W(z)=\int(z-x)^{-1}\dd\rho(x)$ is
+\begin{equation}\label{eq:resolvent}
+W(z)=\tfrac12\Bigl[4bz^3+2az-\bigl(4bz^2+2a+2b\Lcut\bigr)\sqrt{z^2-\Lcut}\Bigr],
+\end{equation}
+and the coefficients of $z^{-1}$ and $z^{-3}$ give $1=a\Lcut/2+3b\Lcut^2/4$ and $s=a\Lcut^2/8+b\Lcut^3/4$~\cite{BIPZ1978}. The density $(4bx^2+2a+2b\Lcut)\sqrt{\Lcut-x^2}/(2\pi)$ vanishes at the origin exactly at the contact point $a=-2\sqrt b$, $\Lcut=2/\sqrt b$, $s=1/\sqrt b$; beyond it the squared endpoints are $-a/(2b)\pm1/\sqrt b$. Substituting $b=2$, $s=1/\sqrt2$, $a=-2\sqrt2$ into the condensed branch gives~\eqref{eq:tc}, on the correct branch because $t_c+4s=-2\sqrt2/(1-r)<0$; for $r<1$ decreasing $t$ decreases the self-consistent $a$. For $r=1$ the condensed branch gives $a=4s>0$ for every $t$, and the uncondensed branch also has $a\ge 4s$, so no contact occurs. At the amplitude bifurcation $t=-4s$ and $a=4s$; the one-cut equations give $s=\Lcut/4+\Lcut^3/8$ with $\Lcut^4+8\Lcut^2-4=0$, which is~\eqref{eq:tssb}. On the uncondensed branch $s=\sigma(a)$ with $\sigma$ nonincreasing and $2t=a-12\sigma(a)$, so $t+4s=a/2-2\sigma(a)$ is strictly increasing in $a$, and $a$ is strictly increasing in $t$; since the self-consistent law is unique, the amplitude condenses if and only if $t+4s<0$, i.e.\ exactly for $t<\tSSB$. There $\widehat\tau_2=2s=0.424664$ and the density numerator at the origin is $2a+4\Lcut=4.447144>0$.
+\end{proof}
+
+\begin{remark}
+In bare units $g_{2,c}=t_c\sqrt{g_4/N_F}$. Even in the two-cut phase $\mathrm{ad}_H$ has at least $N$ exact zero modes; the cuts in Theorem~\ref{thm:planar} refer to the coefficient matrix $G^{1/4}H$. Script~1 verifies the elimination~\eqref{eq:virial-identity}, the series of~\eqref{eq:resolvent} at infinity, the contact point, the two-cut endpoints, \eqref{eq:tc}, the branch condition, the $r=1$ statement, and the radicals in~\eqref{eq:tssb} symbolically.
+\end{remark}
+
+\begin{proposition}[Multi-matrix critical branches]\label{prop:master}
+Suppose a pure Barrett ensemble has a planar variational principle in the normalization~\eqref{eq:scaled} with $\widehat\tau_2$ an admissible moment variable. Eliminating $h$ adds $-\frac r4(-t-2\widehat\tau_2)_+^2$ to the action per spatial Hilbert dimension, and at any condensed stationary law the geometry Euler equation is the pure one at
+\begin{equation}\label{eq:u-shift}
+u=(1-r)\,t-2r\,\widehat\tau_2 ,
+\end{equation}
+while $u=t$ on an uncondensed branch. If a pure critical law at $u_c=t_c^{(p,q)}(0)$ has a unique critical moment $x_c=\widehat\tau_{2,c}^{(p,q)}(0)$, $u_c+2x_c<0$, and the two deformed globally minimizing branches meet continuously at this same critical law, then for $0\le r<1$
+\begin{equation}\label{eq:master}
+t_c^{(p,q)}(r)=\frac{t_c^{(p,q)}(0)+2r\,\widehat\tau_{2,c}^{(p,q)}(0)}{1-r}.
+\end{equation}
+For $(0,1)$, $(u_c,x_c)=(-4\sqrt2,\sqrt2)$ and~\eqref{eq:master} reduces to~\eqref{eq:tc}.
+\end{proposition}
+
+\begin{proof}
+Differentiate the eliminated action $t\widehat\tau_2-\frac r4(-t-2\widehat\tau_2)^2$ in $\widehat\tau_2$ to obtain~\eqref{eq:u-shift}, and evaluate at the same critical law; the branch condition is $t_c+2x_c=(u_c+2x_c)/(1-r)<0$. The formula is therefore a conditional location: in the condensed region the correction subtracts $2r(\delta\widehat\tau_2)^2$ from the second variation, so stability of the deformed branches is part of the hypothesis and is not inherited from the pure ensemble.
+\end{proof}
+
+The hypotheses of Proposition~\ref{prop:master} concern continuity of the equilibrium law and its second moment; they do not assign an Ehrenfest order to every cut transition. For first-order coexistence one must compare the actual minima of $I(x)+tx-\frac r4(-t-2x)_+^2$, with $I$ the constrained pure free energy: competing minima $x_1\neq x_2$ require stationarity and equal values, and distinct moments generally have distinct $u$, so a stationary-branch hyperbola does not locate such a crossing. At $r=1$ the condensed Euler equation is $u=-2x$; the no-two-cut conclusion of Theorem~\ref{thm:planar} uses the explicit $(0,1)$ equilibrium.
+
+\begin{corollary}[Several internal rays and hierarchy selection]\label{cor:rays}
+Let the dynamical internal operator range over a fixed finite-dimensional real linear space of admissible directions with full-support flat measure. Radial minimization at fixed direction $B$ produces the term $-\frac14 r(B)(-t-2\widehat\tau_2)_+^2$ per spatial Hilbert dimension, and wherever the amplitude condenses the planar limit selects $r_{\max}=\max r(B)$ over the unit sphere $\Tr B^2=1$; angular degeneracy contributes subleading entropy. For a Dirac direction $P$ and a Majorana direction $Q$, normalized by $\Tr P^2=\Tr Q^2=1$ (Dirac directions are block diagonal and Majorana directions block off-diagonal in $P\oplus\bar P$, so $\Tr PQ=\Tr P^3Q=\Tr PQ^3=0$), and $v=h_M^2/(h_D^2+h_M^2)\in[0,1]$,
+\begin{equation}\label{eq:two-ray}
+\begin{gathered}
+\frac{1}{N_F\,r(v)}=A(1-v)^2+C\,v(1-v)+E\,v^2,\\
+(A,C,E)=\bigl(\Tr P^4,\ 4\Tr P^2Q^2+2\Tr PQPQ,\ \Tr Q^4\bigr),
+\end{gathered}
+\end{equation}
+so $r_{\max}$ is attained at an endpoint or at the interior stationary point of this quadratic.
+\end{corollary}
+
+\begin{table}[t]
+\centering
+\caption{Participation ratios $r$ and planar cut boundaries $t_c(r)$ from~\eqref{eq:tc} (Script~1). At $t=-6.5$ a row is two-cut when $t_c>-6.5$. Rows labelled IX~$M_I$ keep the leading top and neutrino modes from Paper~IX's stored $y_\nu/y_t$ ratios at $M_I$ with multiplicities $12$ and $4$ and set all other modes to zero; IX full-matrix rows use the complete Buttazzo-matched Witness~A Yukawa and Majorana matrices at $M_I=2.73\times 10^{12}\,\mathrm{GeV}$; the illustrative spectrum is an input, not a Paper~IX fit.}
+\label{tab:hierarchy}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{8.6cm}rrc@{}}
+\toprule
+Internal direction & $r$ & $t_c(r)$ & two-cut at $t=-6.5$ \\
+\midrule
+pure control (continuation) & $0$ & $-5.656854$ & yes \\
+VIII fixture, common Dirac and Majorana scale & $0.0369479$ & $-5.765368$ & yes \\
+three equal Majorana masses, six active modes & $0.0625000$ & $-5.845416$ & yes \\
+top quark only, twelve active modes & $0.1250000$ & $-6.060915$ & yes \\
+IX Witness A, $M_I$ truncation & $0.1356414$ & $-6.100711$ & yes \\
+IX Witness B, $M_I$ truncation & $0.1357962$ & $-6.101298$ & yes \\
+IX Witness C, $M_I$ truncation & $0.1370744$ & $-6.106145$ & yes \\
+IX Witness A full matrix, Dirac ray & $0.1357924$ & $-6.101283$ & yes \\
+IX Witness A full matrix, Majorana ray & $0.0209533$ & $-5.717388$ & yes \\
+IX Witness A full matrix, two-ray maximum & $0.1470972$ & $-6.144663$ & yes \\
+illustrative hierarchical spectrum & $0.1656148$ & $-6.218261$ & yes \\
+VIII fixture, independent Dirac and Majorana scales (two-ray maximum) & $0.5533579$ & $-9.161074$ & no \\
+all $96$ squared masses equal & $1$ & none & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:hierarchy} evaluates Corollary~\ref{cor:rays} on the series fixtures. The Paper~VIII fixture is the fixed operator of Paper~VIII's ancillary script (seed $20261207$, Majorana block scaled by $100$); its two-ray coefficients are $(A,C,E)=(0.018824467,\,0.091449694,\,0.282807231)$, and since $C-2A>0$ and $2E-C>0$ the maximum lies at the Dirac endpoint, $r_{\max}=1/(96A)=0.5533579$. This is a maximum in a specified plane, not a bound on anarchic matrices. For the full Paper~IX Witness~A matrices the coefficients are $(0.076710226,\,0.041363742,\,0.497136237)$ and the maximum is interior, at $v_*=0.1052210$, with $r_{\max}=0.1470972$; the Paper~IX $M_I$-truncation, Dirac-ray, and two-ray rows therefore shift $t_c$ by $7.85$--$8.62\%$ relative to $-4\sqrt2$ (the Majorana ray by $1.07\%$), compared with $61.9\%$ for the two-ray Paper~VIII fixture and an unbounded shift for a flat spectrum. In this ensemble a hierarchical internal spectrum keeps the coefficient-matrix gap open at couplings where flatter spectra close it. Script~1 also solves the finite-$N$ equilibrium equations
+\begin{equation}\label{eq:finite-saddle}
+8x_i^3+2ax_i-\frac2N\sum_{j\neq i}\frac{1}{x_i-x_j}=0,\qquad a=12s+2t+2r(-t-4s)_+,\qquad s=\frac1N\sum_ix_i^2,
+\end{equation}
+by Newton iteration on reflection-symmetric ordered configurations at $G=1$, $t=-16$: for $r=1/2$ ($t_c=-8.485$, two-cut) the smallest positive coefficient eigenvalue is $0.8655701091$ ($N=32$) and $0.8393695832$ ($N=64$), and for $r=1$ (one-cut) it is $0.0266914151$ and $0.0133309195$, consistent with $1/N$ scaling at these two sizes; residuals are below $6\times 10^{-14}$. These finite-$N$ solutions test discrete stationarity at a fixed coupling; the phase boundary itself is fixed by the planar variational argument.
+
+\section{Spatially varying scalar matrices}\label{sec:determinant}
+
+Let $\mathfrak{h}_N=\Herm_N$ with $(X,Y)=\tr(XY)$, and define the nonnegative operator $\Delta_D$ on $\mathfrak{h}_N$ by polarization of
+\begin{equation}\label{eq:laplacian-def}
+(X,\Delta_DX)=\frac{1}{d_VN}\Tr_{\Hcal_M}\bigl([D_M,\one_V\otimes L_X]^\dagger[D_M,\one_V\otimes L_X]\bigr).
+\end{equation}
+For $D_M=\sum_aG_a\otimes(L_{H_a}+\eta_aR_{H_a})$ with orthogonal Hermitian Clifford coefficients, $\tr_VG_aG_b=d_V\delta_{ab}$, $H_a$ Hermitian and $\eta_a=\pm1$, one has $[D_M,L_X]=\sum_aG_a\otimes L_{[H_a,X]}$ for both signs of $\eta_a$, hence
+\begin{equation}\label{eq:laplacian}
+\Delta_DX=\sum_a[H_a,[H_a,X]]
+\end{equation}
+for every Barrett signature (anti-Hermitian coefficient conventions are absorbed into the two factors).
+
+\begin{theorem}[Scalar determinant, radial bounds, and finite-size crossovers]\label{thm:determinant}
+Let $m^2>0$ and integrate $N_S$ independent scalar matrices $\Phi_i\in\mathfrak{h}_N$ with measure $\dd^{N^2}\Phi/(2\pi)^{N^2/2}$ in orthonormal real coordinates and action $\frac12\sum_i(\Phi_i,(\Delta_D+m^2)\Phi_i)$. Then
+\begin{equation}\label{eq:Seff-scalar}
+S_{\mathrm{eff}}=N_F(g_2T_2+g_4T_4)+\frac{N_S}{2}\Tr_{\mathfrak{h}_N}\log(m^2+\Delta_D).
+\end{equation}
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\roman{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Non-rescalability.} Let $N\ge 2$ and $D_M=\sigma D_0$ with $\Delta_0\neq 0$, $z=\sigma^2$, and $\delta_j\ge0$ the eigenvalues of $\Delta_0$. The determinant part per $N_S/2$, relative to its value at the origin, is $L(z)=\sum_j\log(1+z\delta_j/m^2)$, with $L'>0$, $L''<0$, $L'''>0$. Since every redefinition of $(N_F,g_2,g_4)$ yields at most a quadratic polynomial in $z$, the determinant cannot be absorbed into the quartic action.
+  \item \emph{Radial bounds.} With $\ell=\mathrm{rank}\,\Delta_0$ and $Q=\sum_j\delta_j$,
+  \begin{equation}\label{eq:radial-bounds}
+  \begin{gathered}
+  \log(1+zQ/m^2)\le L(z)\le\ell\log\bigl(1+zQ/(\ell m^2)\bigr),\\
+  L(z)=\ell\log z+\sum_{\delta_j>0}\log(\delta_j/m^2)+o(1)\quad(z\to\infty).
+  \end{gathered}
+  \end{equation}
+  \item \emph{Attractive force.} For $D_M=\mathrm{ad}_H$ with eigenvalues $\lambda_a$ of $H$, the geometry-dependent scalar action is $S_{\mathrm{sc}}=N_S\sum_{a<b}\log\bigl(1+(\lambda_a-\lambda_b)^2/m^2\bigr)$, and every pair contribution to the force $F_a=-\partial_{\lambda_a}S_{\mathrm{sc}}=-2N_S\sum_{b\neq a}(\lambda_a-\lambda_b)/(m^2+(\lambda_a-\lambda_b)^2)$ is attractive, opposite to the Vandermonde repulsion.
+  \item \emph{Local curvature.} The linear Taylor coefficient at $z=0$ of $S_{\mathrm{eff}}/N_F$ is $g_2T_2(D_0)+(N_S/N_F)\,Q/(2m^2)$; for $g_2<0$ and $Q>0$ it changes sign at $N_S/N_F=-2m^2g_2T_2(D_0)/Q$. For $D_M=\mathrm{ad}_H$, $Q=T_2(D_0)$, so at $m^2=1$, $g_2=-1$ the threshold is $2$: the real scalar counts of Paper~VIII for the Standard Model ($N_S/N_F=4/96$) and the minimal single-bidoublet Pati--Salam model ($\Phi+\Delta_R$, $68/96$; adding a light complex $(15,2,2)$ gives $188/96=1.9583$, still below $2$) lie below it, and the $SO(10)$ content $\mathbf{10}_{\mathbb{C}}\oplus\overline{\mathbf{126}}_{\mathbb{C}}\oplus\mathbf{120}\oplus\mathbf{210}$ ($20+252+120+210=602$ real scalars, $602/96=6.2708$) lies above it. On the traceless $(2,0)$ sub-ensemble ($H_1,H_2\in\mathfrak{h}_N^0$, $d_V=2$), $T_2(D_0)=4N\sum_{a=1}^2\tr H_a^2=2Q$, so the threshold at $m^2=1$, $g_2=-1$ is $4$, yielding the same separation. Here $N_S$ is identified with the number of real scalar field components of each benchmark sector in Papers~VIII--X.
+  \item \emph{Spread compression at $N=2$.} For the traceless one-matrix model $D_M=\mathrm{ad}_H$, $N=2$, with $g_4>0$, $g_2\in\mathbb{R}$, and flat Hilbert--Schmidt measure on $H$, let $z=(\lambda_1-\lambda_2)^2$. The law of $z$ is proportional to $z^{1/2}e^{-2N_F(g_2z+g_4z^2)}(1+z/m^2)^{-N_S}\dd z$, and $\partial_{N_S}\mathbb{E}[z]=-\mathrm{Cov}\bigl(z,\log(1+z/m^2)\bigr)<0$, extending $N_S$ continuously.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Orthogonal diagonalization of $\Delta_D+m^2$ on the real space $\mathfrak{h}_N$ gives one factor $(m^2+\delta_j)^{-1/2}$ per real mode and scalar, which is~\eqref{eq:Seff-scalar}; for $\mathrm{ad}_H$ the $N$ diagonal modes have $\delta=0$ and each unordered pair contributes two real modes with $\delta=(\lambda_a-\lambda_b)^2$. At $m=0$ the identity mode makes the Gaussian divergent. (i) The derivatives are $\sum_j\delta_j^k(-1)^{k+1}(k-1)!/(m^2+z\delta_j)^k$. (ii) The lower bound follows by expanding $\prod_j(1+z\delta_j/m^2)$, the upper bound from Jensen's inequality on the $\ell$ positive modes, and the asymptotics are immediate. (iii) Differentiate. (iv) Expand $L$ to first order in $z$. (v) The density of $z$ follows from the Weyl integration formula; differentiating $\mathbb{E}[z]$ in $N_S$ gives minus the covariance of $z$ and $\log(1+z/m^2)$, which is positive because both are increasing functions of $z$.
+\end{proof}
+
+\begin{remark}
+The second derivative of $\log(m^2+x^2)$ is $2(m^2-x^2)/(m^2+x^2)^2$, which changes sign: the determinant is neither convex in the individual eigenvalues nor a universal rescaling of every gap, and no common Gibbs crossover ratio follows from Theorem~\ref{thm:determinant}. In canonical $(0,1)$ variables with $\widehat m^2=m^2\sqrt{N_Fg_4}$ the pair kernel $-\log|u|+\frac{N_S}{2}\log(u^2+\widehat m^2)$ has Fourier multiplier proportional to $|\xi|^{-1}\bigl(1-N_Se^{-\widehat m|\xi|}\bigr)$ on zero-mass signed measures, so this Fourier argument gives strict convexity of the planar energy only for $0\le N_S\le 1$; for $N_S>1$ it does not establish uniqueness of the equilibrium. Expanding the determinant at large $\widehat m$ and applying the quartic contact condition to the continued contact branch gives the formal expansion $t_c(N_S,\widehat m)=-4\sqrt2-N_S/(2\widehat m^2)+\sqrt2N_S/(2\widehat m^4)+O(\widehat m^{-6})$; we do not prove that this branch remains the global minimizer, nor exclude preemption, for $N_S>1$.
+\end{remark}
+
+\begin{proposition}[Quartic trace factorization]\label{prop:factorization}
+For a Barrett operator $D_M=\sum_aG_a\otimes(L_{H_a}+\eta_aR_{H_a})$ and $j\in\{2,4\}$,
+\begin{equation}\label{eq:subset-formula}
+T_j=\sum_{a_1,\dots,a_j}\tr_V(G_{a_1}\cdots G_{a_j})\sum_{I\subseteq[j]}\Bigl(\prod_{l\notin I}\eta_{a_l}\Bigr)\tr\bigl(H_I^{\rightarrow}\bigr)\,\tr\bigl(H_{I^c}^{\leftarrow}\bigr),
+\end{equation}
+where $H_I^{\rightarrow}$ is the product of the left factors in word order and $H_{I^c}^{\leftarrow}$ the product of the remaining factors in reverse order. Grouping into $d_VN\times d_VN$ left and transposed-right block matrices $A$, $B$, the cyclic expansion of $T_4$ with multiplicities $1,4,4,4,2,1$ on $A^4,A^3B,A^2B^2,AB^3,ABAB,B^4$ evaluates every adjacent mixed trace as $\tr_V[(\tr_NA^i)(\tr_NB^j)]$ and the alternating term as $\sum_{i,j,k,l\le d_V}\tr_N(A_{ij}A_{kl})\tr_N(B_{jk}B_{li})$, at total cost $O(d_V^3N^3)$ for $d_V\le 4$, without forming the $n\times n$ operator (dense products of the $n\times n$ operator would cost $O(d_V^3N^6)$).
+\end{proposition}
+
+\begin{proof}
+Use $R_AR_B=R_{BA}$, $[L_A,R_B]=0$ and $\Tr(L_AR_B)=\tr A\,\tr B$. The pair-trace array of the alternating term costs $O(d_V^4N^2)\le O(d_V^3N^3)$ for $d_V\le 4$ and the dense block products cost $O((d_VN)^3)$.
+\end{proof}
+
+The factorization applies to the polynomial gravitational action; it supplies no cubic-time algorithm for the general scalar log determinant~\eqref{eq:Seff-scalar}. Script~2 verifies Theorem~\ref{thm:determinant} at $N=2$, $H=\mathrm{diag}(-\frac12,\frac12)$, $m^2=1$, where $\mathrm{spec}\,\Delta=(0,0,1,1)$ and $L(z)=2\log(1+z)$, checks~\eqref{eq:Seff-scalar} against a brute-force real determinant, evaluates the derivative signs, the bounds~\eqref{eq:radial-bounds} at $z=\frac14,1,4$ (the upper bound is saturated and the lower bound strict at $N=2$; both are strict for $N=3$, $H=\mathrm{diag}(-1,0,2)$), the threshold $2$ and the three counts, and the exact $N=2$ spread: at $N_F=96$, $g_2=-1$, $g_4=1$, $m^2=1$, $\mathbb{E}[z]$ decreases from $0.502618$ ($N_S=0$) to $0.495683$ ($N_S=4$), $0.374525$ ($N_S=68$) and $0.003670$ ($N_S=602$). It also compares the direct trace, \eqref{eq:subset-formula} and the block contraction in exact Gaussian-integer arithmetic for $d_V=2,4$.
+
+\section{Time slicing and reflection positivity}\label{sec:os}
+
+Let $T=2L\ge 2$ and consider a periodic chain $t\in\mathbb{Z}_T$ whose spatial fields $X_t$ lie in a finite-dimensional real space of Hermitian operators with Hilbert--Schmidt metric and a full-support reflection-invariant product reference measure (flat with quartic confinement, or a specified positive confining density). Define
+\begin{equation}\label{eq:time-sliced}
+\DT=\sigma_1\otimes K\otimes\one+\sigma_2\otimes\mathrm{diag}(X_t),
+\end{equation}
+with $K$ a translation-invariant Hermitian hopping matrix with reflection-invariant magnitudes $w_d=|K_{0,d}|^2$. The nearest-neighbour choice is $K_{t,t+1}=i/2$, $K_{t,t-1}=-i/2$, entries added modulo $T$. Link reflection is $\theta t=-1-t\bmod T$, with positive half $\{0,\dots,L-1\}$; it has two seams, between $-1$ and $0$ and between $L-1$ and $L$. Osterwalder--Schrader (OS) positivity means $\int\overline{F(\theta X)}F(X)\,\dd\mu\ge 0$ for every bounded test function $F$ of the positive half~\cite{OsterwalderSchrader1973,OsterwalderSeiler1978,FILS1978}.
+
+\begin{theorem}[Quartic reflection criterion and finite-volume failures]\label{thm:os}
+Let $g_4>0$ and $g_2\in\mathbb{R}$ in the quartic statements (a), (b) and (c.iii).
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\alph{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Positive theorem.} For nearest-neighbour hopping, the measure $e^{-\Tr(g_2\DT^2+g_4\DT^4)}$ is link reflection positive for every $g_2$, every finite spatial matrix size and every even $T\ge2$.
+  \item \emph{Exact quartic classification.} For a nonzero spatial field space define the $L\times L$ crossing matrix
+  \begin{equation}\label{eq:crossing}
+  C_{ij}=|K_{i-1,-j}|^2,\qquad 1\le i,j\le L .
+  \end{equation}
+  The fixed-hopping quartic measure is link reflection positive if and only if $C\succeq0$. For hopping of maximal range $R>1$ the criterion fails on any open chain with a single seam and at least $R$ sites on each side of the seam (where $C_{ij}=w_{i+j-1}$) and on every even ring with $T\ge 3R$; on shorter open chains or at smaller circumference~\eqref{eq:crossing} is decisive, and it can hold for $R>1$.
+  \item \emph{Departures from the positive theorem.} For nearest-neighbour hopping: (c.i) every pure power $\Tr\DT^{2k}$ with $k\ge3$ and positive coefficient admits a finite periodic failure witness; (c.ii) both signs of $\pm f_0\Tr e^{-\DT^2/\Lambda^2}$, with a normalizable reflection-invariant product reference measure, admit a $T=4$ link-reflection witness at $\Lambda=1$ for every $f_0>0$; (c.iii) a positive fluctuating link amplitude (lapse) admits a quartic failure witness under the reflection $j\mapsto -1-j$ of link indices, which induces the site-through reflection $t\mapsto -t$ of the chain and is distinct from the link reflection $\theta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+With $B=\mathrm{diag}(X_t)$, the Pauli algebra gives $\DT^2=K^2+B^2+i\sigma_3[K,B]$, so
+\begin{equation}\label{eq:quartic-expansion}
+\tfrac12\Tr\DT^2=\Tr(K^2+B^2),\qquad \tfrac12\Tr\DT^4=\Tr(K^4+B^4+2K^2B^2)+\sum_{s,t}|K_{st}|^2\,\Vert X_t-X_s\Vert_{\HS}^2,
+\end{equation}
+the last sign being positive since $-\Tr[K,B]^2=\Vert[K,B]\Vert_{\HS}^2$. (a) For nearest-neighbour hopping and $T\ge4$ the on-site potential is $V(X)=(2g_2+2g_4)\tr X^2+2g_4\tr X^4$ and the one-link action is $g_4\Vert X-Y\Vert^2$. The transfer kernel $e^{-V(X)/2}e^{-g_4\Vert X-Y\Vert^2}e^{-V(Y)/2}$ is positive definite: the middle factor by its Gaussian Fourier transform, the outer factors by conjugation, and quartic confinement gives integrability for all $g_2$; the product over the two seams is positive definite. At $T=2$ the centered hopping cancels and the sites decouple. (b) Remove the reflected half-chain factors; the remaining crossing kernel is $\exp\bigl(8g_4\sum_{ij}C_{ij}\langle U_i,V_j\rangle_{\HS}\bigr)$ with $U_i=X_{i-1}$ and $V_j=X_{-j}$. If $C=P^{T}P$ it is a positive kernel by the tensor-power series of $e^{\langle x,y\rangle}$. If $v^{T}Cv<0$, test the half-configurations $0$ and $v\otimes X$ with $X\neq 0$: the two-point determinant after removing the half factors is $\exp(8g_4\Vert X\Vert^2v^{T}Cv)-1<0$, and replacing the point masses by normalized indicators of shrinking neighbourhoods transfers the failure to the continuous measure. On an open chain with a single seam and at least $R$ sites on each side, $C_{ij}=w_{i+j-1}$ has size at least $R\times R$, and the principal minor on $\{1,R\}$ is
+\begin{equation}\label{eq:hankel-minor}
+\det\begin{pmatrix}w_1&w_R\\ w_R&0\end{pmatrix}=-w_R^2<0 ;
+\end{equation}
+on a ring the entry $C_{RR}$ has ring distance $\min(2R-1,T-2R+1)>R$ when $T\ge 3R$, so the same minor applies. For $R=3$, $T=8$ and $(w_1,w_2,w_3)=(4,\frac1{10},1)$ the wrap-around gives
+\begin{equation}\label{eq:counterexample}
+C=\begin{pmatrix}4&\frac1{10}&1&0\\ \frac1{10}&1&0&1\\ 1&0&1&\frac1{10}\\ 0&1&\frac1{10}&4\end{pmatrix}\succ 0,
+\end{equation}
+whose minimum eigenvalue at $w_2=0$ is $(5-\sqrt{13})/2$ and moves by at most $\frac1{10}$ when $w_2$ is restored. Hence $C\succ0$ at $T=2R+2=8$: the ring failure for $T\ge 3R$ cannot be extended to $T\ge 2R+2$.
+
+(c.i) With $H_0=\sigma_1\otimes K$ and $V=\sigma_2\otimes B$ for scalar site fields, $[z^2]\Tr(H_0+zV)^{2k}=k\sum_{\ell=0}^{2k-2}\Tr(VH_0^{\ell}VH_0^{2k-2-\ell})$. Two fields at distance $d=k-1$ need at least $d$ hops on both legs of the closed walk, so on a sufficiently long ring only $\ell=d$ contributes at that distance, with spin trace $2(-1)^d$ and spatial factor $|(K^d)_{i,i+d}|^2=4^{-d}$: the quadratic coupling has genuine range $d\ge2$, and lower powers cannot cancel it. For a smooth positive definite kernel the normalized mixed second derivative at zero must be positive semidefinite (test differences of evaluation functionals at $0$ and $\varepsilon v$); the first derivatives vanish, and the crossing-derivative minor on $\{1,d\}$ has a zero lower diagonal and a nonzero off-diagonal entry, hence a negative determinant. A small finite-coupling certificate exists for $k=3$: at $T=4$, with half configurations $(0,x)$ and full field $(0,x,y,0)$, $\Tr\DT^{2k}=2\tr A^k$ for $A=(K+iB)^\dagger(K+iB)$, and the sixth traces at $(x,y)=(0,0),(0,2),(2,2),(2,-2)$ are $4,258,440,680$; at $g_6=10^{-3}$ the unit-diagonal kernel on $x\in\{0,2,-2\}$ has off-diagonal entries $a,a,b$ with $a=e^{-0.036}$, $b=e^{-0.24}$ and determinant $(1-b)(1+b-2a^2)<0$. (c.ii) With $E_{xy}=2\tr e^{-A}$ on the same configurations, the characteristic polynomials of $A$ are $\lambda^2(\lambda-1)^2$, $\lambda(\lambda^3-6\lambda^2+5\lambda-1)$, $(\lambda^2-5\lambda+1)^2$ and $(\lambda^2-7\lambda+1)(\lambda^2-3\lambda+1)$, which certify $E_{00}\in(5.4715,5.4716)$, $E_{02}\in(4.5340,4.5341)$, $E_{22}\in(3.2797,3.2798)$, $E_{2,-2}\in(3.2415,3.2416)$ (Newton sums through degree $64$ with Taylor remainder $8\cdot 9^{65}/65!$, since $0\preceq A\preceq 9$). For $+f_0E$ take $x\in\{2,-2\}$: $2E_{22}-2E_{2,-2}>0$; for $-f_0E$ take $x\in\{0,2\}$: $E_{00}+E_{22}-2E_{02}<0$. In both cases $S_{uu}+S_{vv}>2S_{uv}$, so the two-point Boltzmann determinant is negative. These certificates use the full exponential; no sextic truncation establishes either sign. (c.iii) On $T\ge 6$ even take $K_{j,j+1}=i\kappa e_j$ with $\kappa>0$ and localize the spatial fields at zero; for spatial multiplicity $d_s$, $\Tr\DT^4=2d_s\kappa^4\bigl(2\sum_je_j^4+4\sum_je_j^2e_{j+1}^2\bigr)$ by counting closed four-step walks. Under $j\mapsto-1-j$ with the second seam held fixed, the crossing factor is $\exp(-ce^2f^2)$, $c=8d_sg_4\kappa^4>0$, and any two distinct squared lapse values $a\neq a'$ in the support give the two-point determinant $e^{-c(a^2+a'^2)}-e^{-2caa'}<0$, which equals $e^{-c}-1$ for squared values $0,1$ and, for instance, $e^{-17c}-e^{-8c}$ for the strictly positive squared values $1,4$; removing positive row and column factors does not change its sign.
+\end{proof}
+
+All witnesses in Theorem~\ref{thm:os} are stated for one-dimensional site fields; they embed in any site space of Hermitian matrices that contains a rank-one projector $P$, through $X_t=x_tP$, since $\DT$ then splits into the scalar block and a field-independent block. Script~2 evaluates~\eqref{eq:quartic-expansion} against the direct trace, the transfer Gram matrix at $T=4$, $g_2=-\frac65$, $g_4=\frac12$, the counterexample~\eqref{eq:counterexample} by exact principal minors, the analytic minor $-1/144^2$ for $K_{t,t+1}=2i/3$, $K_{t,t+2}=-i/12$ at $T=6$, the integer traces and characteristic polynomials of (c.i)--(c.ii) with outward rational bounds, and the lapse walk polynomial. As an independent illustration it also forms deterministic Gauss--Hermite OS Gram matrices $G_{uv}=w_uw_ve^{-S(u,\theta v)}/Z$ on product grids, using at each site the three-node rule for the reference density $e^{-\mu x^2}$ (nodes $0,\pm\sqrt{3/(2\mu)}$): their minimum eigenvalues are $-8.8741861\times10^{-7}$ ($3^6$ grid, $R=2$ quartic with $K_{t,t+1}=2i/3$, $K_{t,t+2}=-i/12$, $g_2=-0.8$, $g_4=0.35$, $\mu=(6144,\frac32,\frac32)$ on the positive half and reflected values on the negative half), and, on $3^4$ grids with nearest-neighbour hopping and $\mu=\frac38$ (nodes $0,\pm2$), $-8.2244419\times10^{-4}$ (sextic, $g_6=10^{-3}$), $-1.6298059\times10^{-4}$ ($+\frac52\Tr e^{-\DT^2}$) and $-1.6490049\times10^{-3}$ ($-\frac52\Tr e^{-\DT^2}$). These grid values are deterministic quadrature numbers; the continuum statements rest on the localized point kernels above.
+
+\section{Non-perturbative finite-size Hamiltonian Monte Carlo verification}\label{sec:hmc}
+
+To test finite-$N$ realizations of Theorem~\ref{thm:planar}(b) on $(0,1)$ and Theorem~\ref{thm:determinant} on $(0,1)$ and traceless $(2,0)$ beyond the planar limit and $N=2$ quadrature, and to explore finite-size behavior on $(1,1)$ and $(4,0)$ where planar solutions remain open, Script~3 runs a deterministic seeded CPU Hamiltonian Monte Carlo (HMC)~\cite{Neal2011} verification suite (master seed $2026120800$) covering $27$ parameter points across five ensembles, with $4$ independent chains per point ($2$ disordered hot starts and $2$ ordered cold starts; $108$ chains and $123{,}040$ production trajectories in total). None of the proofs in Sections~\ref{sec:product}--\ref{sec:os} depends on these simulations; they provide an independent non-perturbative check, including multi-matrix signatures where analytic planar solutions remain open.
+
+\paragraph{Protocol and convergence diagnostics.}
+Before any Markov chain starts, Script~3 checks one seeded directional derivative of each of the five exact analytic gradients against fourth-order central finite differences ($\varepsilon=10^{-4}$, tolerance $10^{-9}$): relative errors are $1.80\times 10^{-11}$ (Suite~A1), $1.70\times 10^{-11}$ (Suite~A2), $8.69\times 10^{-13}$ (Suite~A3, using the $O(d_V^3N^3)$ block contraction of Proposition~\ref{prop:factorization}), $4.39\times 10^{-10}$ (Suite~B1), and $1.11\times 10^{-11}$ (Suite~B2, using dense $N^2$-dimensional Cholesky factorization of $m^2+\Delta_D$). Warm-up and leapfrog counts per trajectory are: A1, $400/10$; A2, $500/14$ ($N=16$) and $350/10$ ($N=32$); A3, $500/14$; B1, $400/10$; B2, $280/8$. Step-size adaptation is confined strictly to the first half of warm-up and frozen during the second half of warm-up and all production trajectories. Multi-matrix Suites~A2 and~A3 draw leapfrog counts uniformly from $[\max(4,n_{\mathrm{leap}}-2),\,n_{\mathrm{leap}}+2]$ to avoid harmonic-mode periodicities, while Suites~A1, B1, and~B2 use fixed counts. Acceptance tests use unclipped log-uniform comparisons and explicitly reject non-finite or numerically failed proposals (counting failed HMC trajectories as divergences); thus the frozen production kernels preserve the joint target density. In Suite~A with $r>0$, each HMC trajectory is followed by reversible conditional one-dimensional Metropolis sweeps (with sign flips) on $p(h\mid\widehat D_M)\propto\exp\bigl[-n(t+2\widehat\tau_2)h^2-nh^4/r\bigr]$ from~\eqref{eq:ray-action} (at $r=0$, $h\equiv 0$ is fixed); each kernel preserves the joint target, though the fixed-order composition is not claimed to be reversible. Across all $123{,}040$ production trajectories there are zero divergences (defined as non-finite $\Delta H$, $|\Delta H|>100$, or numerical proposal failure), and chain-averaged acceptance rates span $0.726$--$0.921$.
+
+Convergence is audited via the uncapped Vehtari rank-normalized split-$\widehat{R}$ (maximum of the bulk and folded-tail values, which may fall slightly below $1$) and Geyer initial-monotone-sequence bulk and raw effective sample sizes (ESS, which may exceed the draw count for antithetic chains; $\mathrm{MCSE}=\mathrm{sd}/\sqrt{\mathrm{ESS}_{\mathrm{raw}}}$)~\cite{Vehtari2021}. The primary observables designated in Script~3 are $\widehat\tau_2$, $h^2$, and $f_0$ in Suite~A, together with $\kappa_D$ in Suites~A2--A3, and $\tau_2$, $\sigma_H^2$, $\Delta\lambda$, $\ell_d$ in Suite~B; the eigenvalue minima $\lambda_{\min}$ are secondary edge observables. Identically constant traces (detected by exact equality of all pooled draws: $5$ structurally fixed $h^2\equiv 0$ traces at $r=0$, and $5$ empirically zero-event $f_0=0$ traces over $640$ spectra in A2 $N=16$ and $560$ spectra in A3 $N=12$) receive \texttt{null} diagnostics in the JSON and are excluded from all diagnostic bounds and ESS ranges (any varying primary observable with unavailable diagnostics fails the convergence gate). Across all $27/27$ points every estimable primary observable satisfies $\widehat{R}<1.0280$, below our acceptance cutoff $1.05$, with bulk ESS $216$--$8{,}829$. This cutoff is looser than the $\widehat{R}<1.01$, bulk-ESS${}>400$ rule of thumb of~\cite{Vehtari2021}: four estimable primary entries ($\kappa_D$ in A2 at $r_{\mathrm{Dirac}}$ for $N=16,32$ and at $r=0.5534$ for $N=32$; $\Delta\lambda$ in pure B2) have $1.01<\widehat{R}<1.0280$, and four ($\kappa_D$ in A2 at $N=32$ for $r_{\mathrm{Dirac}}$ and $r=0.5534$; $\Delta\lambda$ in pure and SM B2) have bulk ESS $216$--$391$; the separations and reduction ratios reported below exceed their Monte Carlo errors by large factors. As an edge-diagnostic caveat, in the gapped four-dimensional $(4,0)$ runs ($r=0$ and $r_{\mathrm{Dirac}}$), the secondary extreme-edge observable $\min|\lambda(\widehat D_M)|$ (evaluated every tenth production step on the full $576\times 576$ operator) mixes slowly ($\widehat{R}=1.175$, bulk ESS $17.1$ at $r=0$; $\widehat{R}=1.596$, bulk ESS $7.2$ at $r_{\mathrm{Dirac}}$, both near $1.76$--$1.78$). Drift among unconstrained $\tr(H_a)$ trace sectors in the full traceful Hermitian domain $H_a\in\Herm(N)$ ($\mdof=8N^2-4$ in Suite~A3, versus traceless $\mathfrak{su}(N)^8$ restrictions that remove these trace modes) is a possible explanation. All estimable primary observables at those two points satisfy $\widehat{R}<1.0072$ (bulk ESS $514$--$3{,}261$), with zero near-zero events observed across $560$ measured spectra each, and the $r=1$ edge mean ($0.0065$, $\widehat{R}=0.997$, ESS $510$) is smaller by more than two orders of magnitude.
+
+\paragraph{Suite A: Near-zero depletion versus flat-spectrum filling.}
+Suite~A samples the dimensionless action~\eqref{eq:ray-action} ($G=1$) at four internal participation ratios (A3 omits the Paper~VIII fixture): pure control $r=0$, Paper~IX Witness~A's Dirac-ray value $r_{\mathrm{Dirac}}=0.13579241$ (distinct from its two-ray maximum $r_{\max}=0.1470972$), the two-ray Paper~VIII fixture $r=0.55335786$, and the flat spectrum $r=1$ (Table~\ref{tab:hmc-suite-a}).
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Suite~A1: Traceless $(0,1)$ ($0H+1L$ parameterized by traceless Hermitian $H=-iL$, $\mdof=N^2-1$, $N=16,32$, $t=-6.5$, $4\times 1{,}200$ production steps).} At $N=32$, HMC agrees with the exact planar values of Theorem~\ref{thm:planar} to $\max|\Delta\widehat\tau_2|<0.000556$ and $\max|\Delta h^2|<0.000359$ across all four $r$ values (estimable primary $\widehat{R}<1.0021$, bulk ESS $1{,}029$--$8{,}829$). The fraction of coefficient eigenvalues with $|\lambda(\widehat H)|<0.20$ stays at $4\times 10^{-5}$ ($r=0$) and $7.2\times 10^{-4}$ ($r_{\mathrm{Dirac}}$), matching the planar two-cut phase, then rises to $0.0716$ ($r=0.5534$, where $t_c=-9.16<-6.5$) and $0.2388$ ($r=1$). Between $N=16$ and $N=32$, $\min|\lambda(\widehat H)|$ sharpens toward the planar two-cut edges ($0.3246$ and $0.2150$) for $r=0,r_{\mathrm{Dirac}}$ and halves toward zero ($0.1286\to 0.0619$ and $0.0346\to 0.0165$) in the one-cut phase.
+  \item \emph{Suite~A2: Full Barrett $(1,1)$ ($1H+1L$, $\mdof=2N^2-1$, $N=16,32$, $t=-3.6$, $4\times 1{,}600$ and $4\times 800$ steps; exploratory multi-matrix ensemble).} With spectral kurtosis $\kappa_D=\widehat\tau_4/\widehat\tau_2^2$ and (at $N=16$, every tenth step on the full $512\times 512$ matrix $\widehat D_M$) near-zero Dirac fraction $|\lambda(\widehat D_M)|<0.25$, the sampled ensembles show strong near-zero depletion for $r\in\{0,r_{\mathrm{Dirac}},0.5534\}$ ($0/640$ spectra with near-zero events, mean $\min|\widehat D_M|=0.712,0.703,0.639$, $\kappa_D=1.130$--$1.149$), whereas at $r=1$ the origin fills ($f_0=0.2109$): $\widehat\tau_2$ drops by $3.16\times$ ($1.722\to 0.545$ at $N=16$, $1.721\to 0.544$ at $N=32$), $\kappa_D$ rises to $1.837$ ($1.842$ at $N=32$), and mean $\min|\widehat D_M|$ drops by $178\times$ to $0.0040$ (estimable primary $\widehat{R}<1.0280$). Because no $r\in(0.5534,1)$ is sampled, these runs show finite-size depletion versus filling at fixed $t$, not the sharpness or location of a transition.
+  \item \emph{Suite~A3: Full four-dimensional eight-matrix Barrett $(4,0)$ ($4H+4L$, $\mdof=8N^2-4=1{,}148$, $N=12$, $t=-10.0$, $4\times 1{,}400$ steps, thinned full $576\times 576$ $\widehat D_M$ diagonalization; exploratory single-$N$ ensemble).} Both $r=0$ and $r_{\mathrm{Dirac}}$ show strong near-zero depletion ($\widehat\tau_2=4.927$ and $4.915$, $\kappa_D=1.0351$ and $1.0355$, $0/560$ spectra with near-zero events, mean $\min|\widehat D_M|=1.779$ and $1.763$), whereas $r=1$ reduces $\widehat\tau_2$ by $6.37\times$ ($0.7734$), raises $\kappa_D$ to $1.8335$ and $h^2$ to $4.2258$, fills the near-zero window ($f_0=0.1688$), and reduces mean $\min|\widehat D_M|$ by $274\times$ to $0.0065$ (edge observable; see the caveat above).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Suite~A finite-$N$ HMC results (Script~3, $4$ cold/hot chains per row, $0$ divergences). For Suite~A1, $f_0$ and $\lambda_{\min}$ are the fraction $|\lambda(\widehat H)|<0.20$ and $\min|\lambda(\widehat H)|$ of the coefficient matrix, with planar $\widehat\tau_2^{\mathrm{pl}}$ from Theorem~\ref{thm:planar}; for Suites~A2 ($N=16$) and~A3 ($N=12$), they are $|\lambda(\widehat D_M)|<0.25$ and $\min|\lambda(\widehat D_M)|$ of the full Dirac matrix (dashes indicate uncomputed $2048\times 2048$ spectra at A2 $N=32$), and $\kappa_D=\widehat\tau_4/\widehat\tau_2^2$. Uncertainties are Monte Carlo standard errors ($\mathrm{sd}/\sqrt{\mathrm{ESS}_{\mathrm{raw}}}$); $\widehat{R}_{\mathrm{p}}$ is the maximum uncapped Vehtari split-$\widehat{R}$ over estimable primary observables ($\widehat\tau_2$, $h^2$, $f_0$, and $\kappa_D$ for A2--A3, excluding constant traces) and excludes the secondary edge observable $\lambda_{\min}$, whose split-$\widehat{R}$ is $1.175$ and $1.596$ in the two gapped $(4,0)$ rows.}
+\label{tab:hmc-suite-a}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+Ensemble & $r$ & $\widehat\tau_2\pm\mathrm{SE}$ & $\widehat\tau_2^{\mathrm{pl}}$ / $\kappa_D$ & $h^2\pm\mathrm{SE}$ & $f_0$ & $\lambda_{\min}$ & $\widehat{R}_{\mathrm{p}}$ \\
+\midrule
+$(0,1)$, $N=16$ & $0$ & $1.6254\pm 0.0006$ & $1.6250$ & $0$ & $0.0001$ & $0.4795$ & $1.001$ \\
+$t=-6.5$ & $r_{\mathrm{Dirac}}$ & $1.5078\pm 0.0006$ & $1.5066$ & $0.2365\pm 0.0002$ & $0.0008$ & $0.4137$ & $1.001$ \\
+ & $0.5534$ & $1.0267\pm 0.0004$ & $1.0267$ & $1.2308\pm 0.0005$ & $0.0747$ & $0.1286$ & $1.001$ \\
+ & $1$ & $0.4243\pm 0.0006$ & $0.4247$ & $2.8257\pm 0.0008$ & $0.2391$ & $0.0346$ & $1.001$ \\
+\addlinespace[2pt]
+$(0,1)$, $N=32$ & $0$ & $1.6256\pm 0.0005$ & $1.6250$ & $0$ & $0.0000$ & $0.4257$ & $1.002$ \\
+$t=-6.5$ & $r_{\mathrm{Dirac}}$ & $1.5063\pm 0.0004$ & $1.5066$ & $0.2364\pm 0.0001$ & $0.0007$ & $0.3466$ & $1.001$ \\
+ & $0.5534$ & $1.0267\pm 0.0003$ & $1.0267$ & $1.2303\pm 0.0002$ & $0.0716$ & $0.0619$ & $1.001$ \\
+ & $1$ & $0.4245\pm 0.0003$ & $0.4247$ & $2.8255\pm 0.0003$ & $0.2388$ & $0.0165$ & $1.002$ \\
+\midrule
+$(1,1)$, $N=16$ & $0$ & $1.7223\pm 0.0011$ & $1.1299$ & $0$ & $0.0000$ & $0.7119$ & $1.006$ \\
+$t=-3.6$ & $r_{\mathrm{Dirac}}$ & $1.7072\pm 0.0011$ & $1.1330$ & $0.0115\pm 0.0002$ & $0.0000$ & $0.7034$ & $1.018$ \\
+ & $0.5534$ & $1.6149\pm 0.0020$ & $1.1489$ & $0.0988\pm 0.0012$ & $0.0000$ & $0.6394$ & $1.006$ \\
+ & $1$ & $0.5453\pm 0.0004$ & $1.8372$ & $1.2541\pm 0.0005$ & $0.2109$ & $0.0040$ & $1.007$ \\
+\addlinespace[2pt]
+$(1,1)$, $N=32$ & $0$ & $1.7212\pm 0.0003$ & $1.1299$ & $0$ & --- & --- & $1.008$ \\
+$t=-3.6$ & $r_{\mathrm{Dirac}}$ & $1.7096\pm 0.0003$ & $1.1319$ & $0.0107\pm 0.0001$ & --- & --- & $1.028$ \\
+ & $0.5534$ & $1.6129\pm 0.0009$ & $1.1485$ & $0.1026\pm 0.0007$ & --- & --- & $1.014$ \\
+ & $1$ & $0.5443\pm 0.0004$ & $1.8422$ & $1.2557\pm 0.0004$ & --- & --- & $1.003$ \\
+\midrule
+$(4,0)$, $N=12$ & $0$ & $4.9272\pm 0.0012$ & $1.0351$ & $0$ & $0.0000$ & $1.7795$ & $1.007$ \\
+$t=-10.0$ & $r_{\mathrm{Dirac}}$ & $4.9153\pm 0.0014$ & $1.0355$ & $0.0107\pm 0.0002$ & $0.0000$ & $1.7634$ & $1.007$ \\
+ & $1$ & $0.7734\pm 0.0004$ & $1.8335$ & $4.2258\pm 0.0005$ & $0.1688$ & $0.0065$ & $1.003$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Suite B: Non-perturbative scalar-determinant spectral compression.}
+Suite~B samples the effective action~\eqref{eq:Seff-scalar} at bare couplings $N_F=96$, $g_2=-1$, $g_4=1$, $m^2=1$ across the four matter ratios $N_S/N_F\in\{0,\,4/96,\,68/96,\,602/96\}$ (Table~\ref{tab:hmc-suite-b}). In bare units $\tau_2=n^{-1}T_2$, pure $(0,1)$ has scaled coupling $t=-\sqrt{96}<-4\sqrt2$ and exact planar two-cut moment $\tau_2=-g_2/(4g_4)=1/4$: HMC at $N=16$ ($4\times 1{,}200$ steps, exact origin-curvature threshold $N_S/N_F=2$) gives $\tau_2=0.250015\pm 0.000080$ at $N_S=0$, compresses monotonically by $1.33\%$ at SM ($4/96$) and $25.9\%$ at minimal single-bidoublet Pati--Salam ($68/96$), and drops by $102.9\times$ to $\tau_2=0.002430\pm 0.000006$ at the $602$-scalar $SO(10)$ content ($602/96=6.2708>2$), with the eigenvalue spread $\lambda_{\max}(H)-\lambda_{\min}(H)$ shrinking from $0.8501$ to $0.1200$ ($\widehat{R}<1.0044$). On the traceless $(2,0)$ sub-ensemble ($H_1,H_2\in\mathfrak{h}_N^0$, $d_V=2$, $N=12$, $4\times 640$ steps), the exact origin-curvature threshold of Theorem~\ref{thm:determinant}(iv) is $N_S/N_F=4$: $\tau_2=4\,\overline{\mathrm{Var}}_{\mathrm{spec}}(H_a)$ decreases monotonically from $0.333157\pm 0.000134$ (pure) through $0.330787$ ($-0.71\%$, SM) and $0.291578$ ($-12.5\%$, minimal PS) and drops by $37.4\times$ to $0.008909\pm 0.000019$ at $602/96>4$, with the left-block spread $\lambda_{\max}(A_L)-\lambda_{\min}(A_L)$ ($A_L=\sigma_1\otimes H_1+\sigma_2\otimes H_2$) shrinking from $0.9514$ to $0.2381$ ($\widehat{R}<1.0197$). No ratio between $68/96$ and $602/96$ is sampled, so these runs do not locate a crossover.
+
+\begin{table}[t]
+\centering
+\caption{Suite~B finite-$N$ HMC scalar-determinant compression at $N_F=96$, $g_2=-1$, $g_4=1$, $m^2=1$ (Script~3, $4$ cold/hot chains per row, $0$ divergences). Bare $\tau_2=n^{-1}T_2$; $\sigma_H^2$ is $\mathrm{Var}_{\mathrm{spec}}(H)=\tau_2/2$ in B1 and $\overline{\mathrm{Var}}_{\mathrm{spec}}(H_a)=\tau_2/4$ in B2; $\Delta\lambda$ is the eigenvalue spread of $H$ (B1) or $A_L=\sigma_1\otimes H_1+\sigma_2\otimes H_2$ (B2); $\ell_d=N^{-2}\Tr_{\mathfrak{h}_N}\log(m^2+\Delta_D)$. Exact origin-curvature thresholds (Theorem~\ref{thm:determinant}(iv)) are $N_S/N_F=2$ (B1) and $4$ (B2).}
+\label{tab:hmc-suite-b}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcrrrrr@{}}
+\toprule
+Ensemble (thr.) & $N_S/N_F$ (sector) & $\tau_2\pm\mathrm{SE}$ & $\sigma_H^2$ & $\Delta\lambda$ & $\ell_d$ & $\widehat{R}_{\max}$ \\
+\midrule
+$(0,1)$, $N=16$ & $0/96$ (pure) & $0.250015\pm 0.000080$ & $0.125008$ & $0.8501$ & $0.20245$ & $1.004$ \\
+(threshold $2$) & $4/96$ (SM) & $0.246697\pm 0.000086$ & $0.123349$ & $0.8462$ & $0.20022$ & $1.003$ \\
+ & $68/96$ (min.\ PS) & $0.185198\pm 0.000094$ & $0.092599$ & $0.7746$ & $0.15707$ & $1.003$ \\
+ & $602/96$ ($SO(10)$) & $0.002430\pm 0.000006$ & $0.001215$ & $0.1200$ & $0.00242$ & $1.003$ \\
+\midrule
+$(2,0)$, $N=12$ & $0/96$ (pure) & $0.333157\pm 0.000134$ & $0.083289$ & $0.9514$ & $0.27130$ & $1.020$ \\
+(threshold $4$) & $4/96$ (SM) & $0.330787\pm 0.000137$ & $0.082697$ & $0.9485$ & $0.26970$ & $1.007$ \\
+ & $68/96$ (min.\ PS) & $0.291578\pm 0.000088$ & $0.072895$ & $0.9069$ & $0.24259$ & $1.002$ \\
+ & $602/96$ ($SO(10)$) & $0.008909\pm 0.000019$ & $0.002227$ & $0.2381$ & $0.00884$ & $1.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Comparison of the three matter measures and open problems}\label{sec:discussion}
+
+The three ways of letting the internal geometry fluctuate act on a Barrett ensemble in sharply different ways.
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\arabic{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Frozen $D_F$.} Exactly a translation of $g_2$ and a dilation of $D_M$ (Theorem~\ref{thm:product}(iii)); every pure phase boundary is pulled back, none is created, and $N_F$ only rescales the action.
+  \item \emph{One dynamical internal amplitude.} An $O(1)$ number of degrees of freedom shifts the $O(N^2)$ planar functional through the kinked double-trace term $-\frac r4(-t-4s)_+^2$, which no change of $(g_2,g_4)$ absorbs; the shift depends only on the participation ratio $r$ of the internal squared masses (Theorem~\ref{thm:planar}, Proposition~\ref{prop:master}). Hierarchical spectra with $r\approx 0.13$--$0.15$ move $t_c$ by under $9\%$, a flat spectrum removes the two-cut phase, and the amplitude condenses at $\tSSB=-0.849329$ inside the one-cut phase; at one coupling per ensemble, Section~\ref{sec:hmc} finds the same finite-size contrast (near-zero depletion for $r\le r_{\mathrm{Dirac}}$, near-zero filling and reduced $\widehat\tau_2$ at $r=1$) on $(0,1)$, $(1,1)$ and four-dimensional $(4,0)$ ensembles and matches the planar $(0,1)$ values; for the multi-matrix signatures this is an exploratory observation at fixed couplings, not a determination of $t_c^{(p,q)}(r)$, and no run probes $\tSSB$.
+  \item \emph{Spatially varying scalar matrices.} A non-polynomial determinant with an attractive radial force (Theorem~\ref{thm:determinant}); its local curvature threshold ($2$ for $(0,1)$, $4$ for traceless $(2,0)$ at $g_2=-1$, $m^2=1$) separates the scalar contents of the Standard Model and minimal single-bidoublet Pati--Salam sectors from the $602$-scalar $SO(10)$ content at common parameters, without implying a universal crossover ratio, and Section~\ref{sec:hmc} observes monotone compression at the four sampled ratios, culminating in $102.9\times$ and $37.4\times$ reductions at $N_S=602$ relative to pure gravity (without sampling intermediate ratios between $68/96$ and $602/96$).
+\end{enumerate}
+Independently, reflection positivity on a time-sliced chain singles out nearest-neighbour quartic truncations among the actions tested here: longer hopping, higher spectral powers and the exponential cutoff with either sign violate link reflection positivity in finite volume, and a fluctuating lapse violates positivity for the site-through reflection of its link variables (Theorem~\ref{thm:os}). Within this finite setting the exponential cutoff $e^{-u}$ at $\Lambda=1$, with a confining product reference measure, is therefore not reflection positive for either sign; other smooth cutoffs, such as $(1+cu)e^{-u}$, are not covered by our certificates. This is consistent with, but logically independent of, the continuum pole structure discussed in Papers~VIII and~X.
+
+What remains open: (a) planar solutions of the multi-matrix signatures, for which Proposition~\ref{prop:master} requires a continuous bifurcation and global minimality that we do not prove, and the first-order coexistence curves; (b) the planar theory with $N_S>1$ scalar matrices, where the convexity argument fails; (c) inner fluctuations without the first-order condition as genuine integration variables, which would require a measure on the composite term $A_2$; (d) reflection positivity for fluctuating hopping beyond the lapse witness and for Lorentzian or causal time slicing; and (e) any continuum limit relating these finite ensembles to the gravitational settings of Papers~I--X.
+
+\section*{Reproducibility and ancillary material}
+
+All Paper~XI results are reproduced deterministically by three standalone scripts in \texttt{anc/}: Scripts~1 and~2 verify all analytic theorems single-threaded in under five seconds each with no Monte Carlo sampling (Paper~VIII's internal fixture and Paper~IX's Buttazzo-matched Witness~A boundary vector and stored $y_\nu/y_t$ ratios at $M_I$ are embedded as provenance-documented inputs), and Script~3 runs the seeded CPU HMC verification suite of Section~\ref{sec:hmc} ($108$ chains, $\approx 3\,\mathrm{min}$ on $8$ single-threaded workers):
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item Theorems~\ref{thm:product} and~\ref{thm:planar}, Corollaries~\ref{cor:gauge} and~\ref{cor:rays}, Proposition~\ref{prop:master}:\\
+  \texttt{verify\_product\_axioms\_and\_hierarchy\_transition.py},\\
+  output \texttt{product\_axioms\_and\_hierarchy\_transition\_results.json};
+  \item Theorems~\ref{thm:determinant} and~\ref{thm:os}, Proposition~\ref{prop:factorization}:\\
+  \texttt{verify\_os\_positivity\_and\_matter\_determinant.py},\\
+  output \texttt{os\_positivity\_and\_matter\_determinant\_results.json};
+  \item Section~\ref{sec:hmc} finite-$N$ HMC Suites~A and~B:\\
+  \texttt{verify\_finite\_n\_hmc\_coupled\_geometry.py},\\
+  output \texttt{finite\_n\_hmc\_coupled\_geometry\_results.json},
+\end{itemize}
+with SHA-256 digests recorded in \texttt{anc/SHA256SUMS.txt}.
+
+\paragraph{Disclosure.}
+Generative AI disclosure. The author used language models from OpenAI (Generative Pre-trained Transformer), Anthropic (Claude) and Google (Gemini) to assist with mathematical derivations, symbolic and numerical verification scripting, literature cross-checking, manuscript preparation, translation and language editing. The ancillary material provides deterministic symbolic checks and numerical or arbitrary-precision evaluations of the reported identities and benchmarks. The author assumes full responsibility for the entire content, accuracy and integrity of the manuscript. Generative AI tools are not listed as authors.
+
+\begin{thebibliography}{99}
+\footnotesize\raggedright
+\setlength{\itemsep}{1.5pt plus 0.4pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{I} \AuthorName, \emph{Exact Cutoff Thresholds and Null-Sheet Variance Obstructions for Positive-Ordered Focusing Clocks}, companion preprint~I (2026), Part~I archive \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{II} \AuthorName, \emph{Finite-Dimensional Fuzzy-Horizon Regulators for One-Loop Euclidean Nariai Gravity}, companion preprint~II (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{III} \AuthorName, \emph{Spin-Two Fuzzy-Horizon Regularization of a Gaussian-Sampled Second-Order Area Deficit for Causal Diamonds}, companion preprint~III (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{IV} \AuthorName, \emph{A Local Spin-Two Area-Deficit Readout for Causal Diamonds}, companion preprint~IV (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{V} \AuthorName, \emph{Retarded Switching, Canonical State Matching, and Semibounded Nonlinear Area-Deficit Squares for Causal Diamonds}, companion preprint~V (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{VI} \AuthorName, \emph{Characteristic-Cone Preparation, Marked Second-Order Ward Identities, and Local Algebra Affiliation for Causal-Diamond Spin-Two Area-Deficit Squares}, companion preprint~VI (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{VII} \AuthorName, \emph{Matter-Coupled Causal-Diamond Area-Deficit Squares, Non-Abelian Characteristic Ward Identities, and Species-Scale Survival Bounds}, companion preprint~VII (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{VIII} \AuthorName, \emph{Unified Fuzzy-Horizon Spectral Geometry, Exact Nonlinear Einstein-Frame Focusing, and Nonlocal Resummed Spectral-Action Gravity Bounds}, companion preprint~VIII (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{IX} \AuthorName, \emph{Mixed-Order Top-Down Pati--Salam Renormalization, Coleman--Weinberg Stability, Flavor-Matrix Proton Decay, and Thermal Leptogenesis in $\mathbf{10}_{\mathbb{C}}\oplus\overline{\mathbf{126}}_{\mathbb{C}}\oplus\mathbf{120}_H$ $SO(10)$}, companion preprint~IX (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{X} \AuthorName, \emph{Electroweak Vacuum Metastability Bounds, Conformal Reheating Safety, Beyond-$a_4$ Spectral Inflation Obstructions, and Multi-Messenger Cosmology of Fuzzy Pati--Salam Models}, companion preprint~X (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{Barrett2015} J. W. Barrett, \href{https://doi.org/10.1063/1.4927224}{Matrix geometries and fuzzy spaces as finite spectral triples}, J. Math. Phys. \textbf{56}, 082301 (2015), \href{https://arxiv.org/abs/1502.05383}{arXiv:1502.05383}.
+\bibitem{BarrettGlaser2016} J. W. Barrett and L. Glaser, \href{https://doi.org/10.1088/1751-8113/49/24/245001}{Monte Carlo simulations of random non-commutative geometries}, J. Phys. A \textbf{49}, 245001 (2016), \href{https://arxiv.org/abs/1510.01377}{arXiv:1510.01377}.
+\bibitem{Glaser2017} L. Glaser, \href{https://doi.org/10.1088/1751-8121/aa7424}{Scaling behaviour in random non-commutative geometries}, J. Phys. A \textbf{50}, 275201 (2017), \href{https://arxiv.org/abs/1612.00713}{arXiv:1612.00713}.
+\bibitem{KhalkhaliPagliaroli2021} M. Khalkhali and N. Pagliaroli, \href{https://doi.org/10.1088/1751-8121/abd190}{Phase transition in random noncommutative geometries}, J. Phys. A \textbf{54}, 035202 (2021), \href{https://arxiv.org/abs/2006.02891}{arXiv:2006.02891}.
+\bibitem{PerezSanchez2022} C. I. P\'erez-S\'anchez, \href{https://doi.org/10.4171/JNCG/482}{Computing the spectral action for fuzzy geometries: from random noncommutative geometry to bi-tracial multimatrix models}, J. Noncommut. Geom. \textbf{16}, 1137--1178 (2022), \href{https://arxiv.org/abs/1912.13288}{arXiv:1912.13288}.
+\bibitem{ChamseddineConnesVanSuijlekom2013} A. H. Chamseddine, A. Connes and W. D. van Suijlekom, \href{https://doi.org/10.1007/JHEP11(2013)132}{Beyond the Spectral Standard Model: Emergence of Pati--Salam unification}, JHEP \textbf{11} (2013) 132, \href{https://arxiv.org/abs/1304.8050}{arXiv:1304.8050}.
+\bibitem{ChamseddineConnesVanSuijlekom2013b} A. H. Chamseddine, A. Connes and W. D. van Suijlekom, Inner fluctuations in noncommutative geometry without the first order condition, J. Geom. Phys. \textbf{73}, 222--234 (2013), \href{https://arxiv.org/abs/1304.7583}{arXiv:1304.7583}.
+\bibitem{Vanhecke1999} F. J. Vanhecke, On the product of real spectral triples, Lett. Math. Phys. \textbf{50}, 157--162 (1999), \href{https://arxiv.org/abs/math-ph/9902029}{arXiv:math-ph/9902029}.
+\bibitem{DabrowskiDossena2011} L. D\k{a}browski and G. Dossena, Product of real spectral triples, Int. J. Geom. Methods Mod. Phys. \textbf{8}, 1833--1848 (2011), \href{https://arxiv.org/abs/1011.4456}{arXiv:1011.4456}.
+\bibitem{BIPZ1978} E. Br\'ezin, C. Itzykson, G. Parisi and J.-B. Zuber, \href{https://doi.org/10.1007/BF01614153}{Planar diagrams}, Commun. Math. Phys. \textbf{59}, 35--51 (1978).
+\bibitem{SaffTotik1997} E. B. Saff and V. Totik, \emph{Logarithmic Potentials with External Fields}, Grundlehren der mathematischen Wissenschaften \textbf{316}, Springer, Berlin (1997).
+\bibitem{OsterwalderSchrader1973} K. Osterwalder and R. Schrader, \href{https://doi.org/10.1007/BF01645738}{Axioms for Euclidean Green's functions}, Commun. Math. Phys. \textbf{31}, 83--112 (1973).
+\bibitem{OsterwalderSeiler1978} K. Osterwalder and E. Seiler, \href{https://doi.org/10.1016/0003-4916(78)90039-8}{Gauge field theories on a lattice}, Ann. Phys. \textbf{110}, 440--471 (1978).
+\bibitem{FILS1978} J. Fr\"ohlich, R. Israel, E. H. Lieb and B. Simon, \href{https://doi.org/10.1007/BF01940327}{Phase transitions and reflection positivity. I. General theory and long range lattice models}, Commun. Math. Phys. \textbf{62}, 1--34 (1978).
+\bibitem{Neal2011} R. M. Neal, \href{https://doi.org/10.1201/b10905-6}{MCMC using Hamiltonian dynamics}, in \emph{Handbook of Markov Chain Monte Carlo}, edited by S. Brooks, A. Gelman, G. L. Jones and X.-L. Meng, Chapman \& Hall/CRC, Boca Raton (2011), pp.~113--162, \href{https://arxiv.org/abs/1206.1901}{arXiv:1206.1901}.
+\bibitem{Vehtari2021} A. Vehtari, A. Gelman, D. Simpson, B. Carpenter and P.-C. B\"urkner, \href{https://doi.org/10.1214/20-BA1221}{Rank-normalization, folding, and localization: An improved $\widehat{R}$ for assessing convergence of MCMC (with Discussion)}, Bayesian Anal. \textbf{16}, 667--718 (2021), \href{https://arxiv.org/abs/1903.08008}{arXiv:1903.08008}.
+
+\end{thebibliography}
+
+\end{document}

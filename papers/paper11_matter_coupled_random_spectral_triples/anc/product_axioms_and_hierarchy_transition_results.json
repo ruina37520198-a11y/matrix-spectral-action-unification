@@ -1,0 +1,1637 @@
+{
+  "schema_version": "paper11.script1.v1",
+  "script": "verify_product_axioms_and_hierarchy_transition.py",
+  "threads": 1,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0"
+  },
+  "checks": [
+    {
+      "id": "F_KO6_signs",
+      "method": "exact Gaussian-integer sparse arithmetic",
+      "expected": [
+        1,
+        1,
+        -1
+      ],
+      "actual": [
+        1,
+        1,
+        -1
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "KO_rows_twist_b",
+      "method": "exact sparse products, both b tested",
+      "expected": "b=1 iff s_M in {2,3,6,7}; for the other b, J D J^-1 is neither D nor -D; 14/14 rows",
+      "actual": "14/14 rows",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "TrD4_cross_term_2",
+      "method": "exact traces on all 14 product rows",
+      "expected": "Tr D^4 = N_F T4 + 2 T2 U2 + n U4; coeff 6 off by 4 T2 U2",
+      "actual": "residual 0 on 14/14",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "SM_order_one",
+      "method": "all 24x24 SM generator pairs, Y=(1,2,3,5), M_R=1",
+      "expected": 0.0,
+      "actual": 0.0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "PS_P0_opposite",
+      "method": "J P0 J^-1 = 1 - P0",
+      "expected": 0.0,
+      "actual": 0.0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "PS_Majorana_residual",
+      "method": "||[[D_F,P0],1-P0]||_HS^2 = 2||M_R||_F^2",
+      "expected": 2.0,
+      "actual": 2.0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "PS_splitting_residual",
+      "method": "right-to-left particle subblock ||.||^2 = |Ynu-Yu|^2+|Ye-Yd|^2",
+      "expected": 5.0,
+      "actual": 5.0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "PS_order_one_iff",
+      "method": "all 40x40 PS generator pairs with M_R=0, Ynu=Yu, Ye=Yd",
+      "expected": 0.0,
+      "actual": 0.0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "product_order_one",
+      "method": "all pairs of real-algebra generators (M_2(C) x 1) u (1 x A_SM), 4 rows",
+      "expected": 0.0,
+      "actual": 0.0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "A2_span_full",
+      "method": "span{L_E R_E'} on M_2(C)",
+      "expected": 16,
+      "actual": 16,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "gauge_lie_dims",
+      "method": "rank mod 2^31-1 and double eigen gap of integer Gram matrices",
+      "expected": "(13,14) at N=1, (50,59) at N=2",
+      "actual": [
+        [
+          13,
+          14
+        ],
+        [
+          50,
+          59
+        ]
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "frozen_dilation",
+      "method": "SymPy",
+      "expected": "0",
+      "actual": "0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "virial_elimination",
+      "method": "SymPy",
+      "expected": "0",
+      "actual": "0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "virial_threshold_01",
+      "method": "SymPy",
+      "expected": "(1-N^-2)/4 -> 1/4",
+      "actual": "(N**2 - 1)/(4*N**2) -> 1/4",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "amplitude_elimination",
+      "method": "SymPy",
+      "expected": "0",
+      "actual": "0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "condensed_euler_u",
+      "method": "SymPy",
+      "expected": "u=(1-r)t-2r tau2",
+      "actual": "0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "one_cut_resolvent",
+      "method": "SymPy series at infinity",
+      "expected": "W = 1/z + s/z^3 + ...",
+      "actual": {
+        "z^-1": "L*(3*L*b + 2*a)/4",
+        "z^-3": "L**2*(2*L*b + a)/8"
+      },
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "central_contact",
+      "method": "SymPy",
+      "expected": "a=-2sqrt(b), L=2/sqrt(b), s=1/sqrt(b), rho(0)=0",
+      "actual": true,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "two_cut_endpoints",
+      "method": "SymPy",
+      "expected": "squared endpoints -a/(2b) +- 1/sqrt(b)",
+      "actual": true,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "t_c_formula",
+      "method": "SymPy",
+      "expected": "-2sqrt2(2-r)/(1-r)",
+      "actual": "2*sqrt(2)*(2 - r)/(r - 1)",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "branch_condition",
+      "method": "SymPy",
+      "expected": "t_c+4s = -2sqrt2/(1-r) < 0",
+      "actual": "0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "r1_result",
+      "method": "SymPy, symbolic s > 0 and t",
+      "expected": "r=1: a = 4s on the condensed branch; a = 12s+2t = 4s+2(t+4s) >= 4s on the uncondensed branch; hence a >= 4s > 0 for every t: no central contact",
+      "actual": {
+        "condensed": "4*s_pos",
+        "uncondensed_minus_4s": "8*s_pos + 2*t"
+      },
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "master_hyperbola_01",
+      "method": "SymPy",
+      "expected": "0",
+      "actual": "0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "a_equals_12s_plus_2u",
+      "method": "SymPy",
+      "expected": "0",
+      "actual": "0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "t_SSB",
+      "method": "SymPy radicals",
+      "expected": "-L-L^3/2 = -2sqrt(5sqrt5-11) = -0.849329",
+      "actual": -0.849328882116,
+      "tolerance": 5.1e-07,
+      "passed": true
+    },
+    {
+      "id": "t_SSB_inside_one_cut",
+      "method": "SymPy",
+      "expected": "tau2=0.424664, density numerator 4.447144 > 0",
+      "actual": [
+        0.424664441058,
+        4.44714376201
+      ],
+      "tolerance": 5.1e-07,
+      "passed": true
+    },
+    {
+      "id": "r_VIII_common",
+      "method": "double precision, fixed seed",
+      "expected": 0.0369479053,
+      "actual": 0.03694790529,
+      "tolerance": 2e-09,
+      "passed": true
+    },
+    {
+      "id": "VIII_two_ray_ACE",
+      "method": "double precision",
+      "expected": [
+        0.01882446666,
+        0.09144969398,
+        0.28280723126
+      ],
+      "actual": [
+        0.018824466657,
+        0.091449693977,
+        0.28280723126
+      ],
+      "tolerance": 2e-09,
+      "passed": true
+    },
+    {
+      "id": "VIII_two_ray_rmax",
+      "method": "exact quadratic selection polynomial",
+      "expected": 0.5533578643,
+      "actual": 0.5533578643,
+      "tolerance": 2e-09,
+      "passed": true
+    },
+    {
+      "id": "IX_MI_trunc_rows",
+      "method": "closed-form participation ratio from stored Paper IX y_nu/y_t at M_I",
+      "expected": [
+        0.1356413663,
+        0.1357961893,
+        0.1370743645
+      ],
+      "actual": [
+        0.1356413663,
+        0.1357961893,
+        0.1370743645
+      ],
+      "tolerance": 2e-09,
+      "passed": true
+    },
+    {
+      "id": "IX_WitnessA_full",
+      "method": "double precision, embedded Buttazzo-matched Paper IX boundary vector; exact interior stationary point of the quadratic selection polynomial",
+      "expected": [
+        0.1357924121,
+        0.0209533441,
+        0.1470971704
+      ],
+      "actual": [
+        0.1357924121,
+        0.02095334414,
+        0.1470971704
+      ],
+      "tolerance": 2e-09,
+      "passed": true
+    },
+    {
+      "id": "illustrative_GUT_r",
+      "method": "closed form",
+      "expected": 0.1656147863,
+      "actual": 0.1656147863,
+      "tolerance": 2e-09,
+      "passed": true
+    },
+    {
+      "id": "t_c_six_decimals",
+      "method": "closed form vs six-decimal table values",
+      "expected": {
+        "VIII full benchmark, common scale": -5.765368,
+        "VIII fixture, independent Dirac/Majorana scales (two-ray max)": -9.161074,
+        "top only, twelve active modes": -6.060915
+      },
+      "actual": "within 5.1e-7",
+      "tolerance": 5.1e-07,
+      "passed": true
+    },
+    {
+      "id": "hierarchy_protection_t_minus_6p5",
+      "method": "t < t_c(r) test",
+      "expected": "hierarchical rows two-cut; VIII two-ray and flat one-cut",
+      "actual": true,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "rank_bound_equality",
+      "method": "r = rank/N_F for equal nonzero masses",
+      "expected": [
+        0.0625,
+        0.125
+      ],
+      "actual": true,
+      "tolerance": 1e-15,
+      "passed": true
+    },
+    {
+      "id": "finite_N_saddles",
+      "method": "Newton with ordered line search, G=1, t=-16",
+      "expected": {
+        "N=32,r=0.5": 0.8655701091,
+        "N=64,r=0.5": 0.8393695832,
+        "N=32,r=1.0": 0.0266914151,
+        "N=64,r=1.0": 0.0133309195
+      },
+      "actual": [
+        0.865570109072,
+        0.839369583217,
+        0.0266914150605,
+        0.0133309194533
+      ],
+      "tolerance": 2e-07,
+      "passed": true
+    }
+  ],
+  "tables": {
+    "ko": [
+      {
+        "pq": "(1,0)",
+        "supplemental": false,
+        "d_V": 1,
+        "s_M": 7,
+        "M_signs": [
+          1,
+          1,
+          null
+        ],
+        "C_word": "1",
+        "n_H": 1,
+        "n_L": 0,
+        "m_dof": "1N^2",
+        "H_type_words": [
+          "1"
+        ],
+        "L_type_words": [],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 1,
+        "b_valid": [
+          1
+        ],
+        "s": 5,
+        "product_signs": [
+          -1,
+          -1,
+          null
+        ],
+        "b0_signs": [
+          1,
+          null,
+          null
+        ],
+        "b1_signs": [
+          -1,
+          -1,
+          null
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      },
+      {
+        "pq": "(0,1)",
+        "supplemental": false,
+        "d_V": 1,
+        "s_M": 1,
+        "M_signs": [
+          1,
+          -1,
+          null
+        ],
+        "C_word": "1",
+        "n_H": 0,
+        "n_L": 1,
+        "m_dof": "1N^2-1",
+        "H_type_words": [],
+        "L_type_words": [
+          "i1"
+        ],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 0,
+        "b_valid": [
+          0
+        ],
+        "s": 7,
+        "product_signs": [
+          1,
+          1,
+          null
+        ],
+        "b0_signs": [
+          1,
+          1,
+          null
+        ],
+        "b1_signs": [
+          -1,
+          null,
+          null
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      },
+      {
+        "pq": "(2,0)",
+        "supplemental": false,
+        "d_V": 2,
+        "s_M": 6,
+        "M_signs": [
+          1,
+          1,
+          -1
+        ],
+        "C_word": "X",
+        "n_H": 2,
+        "n_L": 0,
+        "m_dof": "2N^2",
+        "H_type_words": [
+          "X",
+          "Y"
+        ],
+        "L_type_words": [],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 1,
+        "b_valid": [
+          1
+        ],
+        "s": 4,
+        "product_signs": [
+          -1,
+          1,
+          1
+        ],
+        "b0_signs": [
+          1,
+          null,
+          1
+        ],
+        "b1_signs": [
+          -1,
+          1,
+          1
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      },
+      {
+        "pq": "(1,1)",
+        "supplemental": false,
+        "d_V": 2,
+        "s_M": 0,
+        "M_signs": [
+          1,
+          1,
+          1
+        ],
+        "C_word": "I",
+        "n_H": 1,
+        "n_L": 1,
+        "m_dof": "2N^2-1",
+        "H_type_words": [
+          "X"
+        ],
+        "L_type_words": [
+          "iY"
+        ],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 0,
+        "b_valid": [
+          0
+        ],
+        "s": 6,
+        "product_signs": [
+          1,
+          1,
+          -1
+        ],
+        "b0_signs": [
+          1,
+          1,
+          -1
+        ],
+        "b1_signs": [
+          -1,
+          null,
+          -1
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      },
+      {
+        "pq": "(0,2)",
+        "supplemental": false,
+        "d_V": 2,
+        "s_M": 2,
+        "M_signs": [
+          -1,
+          1,
+          -1
+        ],
+        "C_word": "Y",
+        "n_H": 0,
+        "n_L": 2,
+        "m_dof": "2N^2-2",
+        "H_type_words": [],
+        "L_type_words": [
+          "iX",
+          "iY"
+        ],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 1,
+        "b_valid": [
+          1
+        ],
+        "s": 0,
+        "product_signs": [
+          1,
+          1,
+          1
+        ],
+        "b0_signs": [
+          -1,
+          null,
+          1
+        ],
+        "b1_signs": [
+          1,
+          1,
+          1
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      },
+      {
+        "pq": "(3,0)",
+        "supplemental": false,
+        "d_V": 2,
+        "s_M": 5,
+        "M_signs": [
+          -1,
+          -1,
+          null
+        ],
+        "C_word": "Y",
+        "n_H": 3,
+        "n_L": 1,
+        "m_dof": "4N^2-1",
+        "H_type_words": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "L_type_words": [
+          "iI"
+        ],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 0,
+        "b_valid": [
+          0
+        ],
+        "s": 3,
+        "product_signs": [
+          -1,
+          1,
+          null
+        ],
+        "b0_signs": [
+          -1,
+          1,
+          null
+        ],
+        "b1_signs": [
+          1,
+          null,
+          null
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      },
+      {
+        "pq": "(0,3)",
+        "supplemental": false,
+        "d_V": 2,
+        "s_M": 3,
+        "M_signs": [
+          -1,
+          1,
+          null
+        ],
+        "C_word": "Y",
+        "n_H": 1,
+        "n_L": 3,
+        "m_dof": "4N^2-3",
+        "H_type_words": [
+          "I"
+        ],
+        "L_type_words": [
+          "iX",
+          "iY",
+          "iZ"
+        ],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 1,
+        "b_valid": [
+          1
+        ],
+        "s": 1,
+        "product_signs": [
+          1,
+          -1,
+          null
+        ],
+        "b0_signs": [
+          -1,
+          null,
+          null
+        ],
+        "b1_signs": [
+          1,
+          -1,
+          null
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      },
+      {
+        "pq": "(4,0)",
+        "supplemental": false,
+        "d_V": 4,
+        "s_M": 4,
+        "M_signs": [
+          -1,
+          1,
+          1
+        ],
+        "C_word": "XY",
+        "n_H": 4,
+        "n_L": 4,
+        "m_dof": "8N^2-4",
+        "H_type_words": [
+          "XI",
+          "YI",
+          "ZX",
+          "ZY"
+        ],
+        "L_type_words": [
+          "iIX",
+          "iIY",
+          "iXZ",
+          "iYZ"
+        ],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 0,
+        "b_valid": [
+          0
+        ],
+        "s": 2,
+        "product_signs": [
+          -1,
+          1,
+          -1
+        ],
+        "b0_signs": [
+          -1,
+          1,
+          -1
+        ],
+        "b1_signs": [
+          1,
+          null,
+          -1
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      },
+      {
+        "pq": "(3,1)",
+        "supplemental": false,
+        "d_V": 4,
+        "s_M": 6,
+        "M_signs": [
+          1,
+          1,
+          -1
+        ],
+        "C_word": "XZ",
+        "n_H": 6,
+        "n_L": 2,
+        "m_dof": "8N^2-2",
+        "H_type_words": [
+          "IY",
+          "XI",
+          "XZ",
+          "YI",
+          "YZ",
+          "ZX"
+        ],
+        "L_type_words": [
+          "iIX",
+          "iZY"
+        ],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 1,
+        "b_valid": [
+          1
+        ],
+        "s": 4,
+        "product_signs": [
+          -1,
+          1,
+          1
+        ],
+        "b0_signs": [
+          1,
+          null,
+          1
+        ],
+        "b1_signs": [
+          -1,
+          1,
+          1
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      },
+      {
+        "pq": "(2,2)",
+        "supplemental": false,
+        "d_V": 4,
+        "s_M": 0,
+        "M_signs": [
+          1,
+          1,
+          1
+        ],
+        "C_word": "XX",
+        "n_H": 4,
+        "n_L": 4,
+        "m_dof": "8N^2-4",
+        "H_type_words": [
+          "IX",
+          "IY",
+          "XI",
+          "YI"
+        ],
+        "L_type_words": [
+          "iXZ",
+          "iYZ",
+          "iZX",
+          "iZY"
+        ],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 0,
+        "b_valid": [
+          0
+        ],
+        "s": 6,
+        "product_signs": [
+          1,
+          1,
+          -1
+        ],
+        "b0_signs": [
+          1,
+          1,
+          -1
+        ],
+        "b1_signs": [
+          -1,
+          null,
+          -1
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      },
+      {
+        "pq": "(1,3)",
+        "supplemental": false,
+        "d_V": 4,
+        "s_M": 2,
+        "M_signs": [
+          -1,
+          1,
+          -1
+        ],
+        "C_word": "IY",
+        "n_H": 2,
+        "n_L": 6,
+        "m_dof": "8N^2-6",
+        "H_type_words": [
+          "XI",
+          "YZ"
+        ],
+        "L_type_words": [
+          "iIX",
+          "iIY",
+          "iXZ",
+          "iYI",
+          "iZX",
+          "iZY"
+        ],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 1,
+        "b_valid": [
+          1
+        ],
+        "s": 0,
+        "product_signs": [
+          1,
+          1,
+          1
+        ],
+        "b0_signs": [
+          -1,
+          null,
+          1
+        ],
+        "b1_signs": [
+          1,
+          1,
+          1
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      },
+      {
+        "pq": "(0,4)",
+        "supplemental": false,
+        "d_V": 4,
+        "s_M": 4,
+        "M_signs": [
+          -1,
+          1,
+          1
+        ],
+        "C_word": "YX",
+        "n_H": 4,
+        "n_L": 4,
+        "m_dof": "8N^2-4",
+        "H_type_words": [
+          "IX",
+          "IY",
+          "XZ",
+          "YZ"
+        ],
+        "L_type_words": [
+          "iXI",
+          "iYI",
+          "iZX",
+          "iZY"
+        ],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 0,
+        "b_valid": [
+          0
+        ],
+        "s": 2,
+        "product_signs": [
+          -1,
+          1,
+          -1
+        ],
+        "b0_signs": [
+          -1,
+          1,
+          -1
+        ],
+        "b1_signs": [
+          1,
+          null,
+          -1
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      },
+      {
+        "pq": "(2,1)",
+        "supplemental": true,
+        "d_V": 2,
+        "s_M": 7,
+        "M_signs": [
+          1,
+          1,
+          null
+        ],
+        "C_word": "X",
+        "n_H": 3,
+        "n_L": 1,
+        "m_dof": "4N^2-1",
+        "H_type_words": [
+          "I",
+          "X",
+          "Y"
+        ],
+        "L_type_words": [
+          "iZ"
+        ],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 1,
+        "b_valid": [
+          1
+        ],
+        "s": 5,
+        "product_signs": [
+          -1,
+          -1,
+          null
+        ],
+        "b0_signs": [
+          1,
+          null,
+          null
+        ],
+        "b1_signs": [
+          -1,
+          -1,
+          null
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      },
+      {
+        "pq": "(1,2)",
+        "supplemental": true,
+        "d_V": 2,
+        "s_M": 1,
+        "M_signs": [
+          1,
+          -1,
+          null
+        ],
+        "C_word": "Z",
+        "n_H": 1,
+        "n_L": 3,
+        "m_dof": "4N^2-3",
+        "H_type_words": [
+          "X"
+        ],
+        "L_type_words": [
+          "iI",
+          "iY",
+          "iZ"
+        ],
+        "spatial_order0_max": 0.0,
+        "spatial_order1_max": 0.0,
+        "b_pred": 0,
+        "b_valid": [
+          0
+        ],
+        "s": 7,
+        "product_signs": [
+          1,
+          1,
+          null
+        ],
+        "b0_signs": [
+          1,
+          1,
+          null
+        ],
+        "b1_signs": [
+          -1,
+          null,
+          null
+        ],
+        "wrong_twist_JDJinv_neither_plus_nor_minus_D": true,
+        "row_ok": true
+      }
+    ],
+    "frozen_trace_identity": [
+      {
+        "pq": "(1,0)",
+        "Tr_D4": 58048.0,
+        "N_F_T4": 8768.0,
+        "T2": 22.0,
+        "U2": 390.0,
+        "n_U4": 32120.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 34320.0,
+        "four_T2_U2": 34320.0
+      },
+      {
+        "pq": "(0,1)",
+        "Tr_D4": 171224.0,
+        "N_F_T4": 82944.0,
+        "T2": 72.0,
+        "U2": 390.0,
+        "n_U4": 32120.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 112320.0,
+        "four_T2_U2": 112320.0
+      },
+      {
+        "pq": "(2,0)",
+        "Tr_D4": 382656.0,
+        "N_F_T4": 196736.0,
+        "T2": 156.0,
+        "U2": 390.0,
+        "n_U4": 64240.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 243360.0,
+        "four_T2_U2": 243360.0
+      },
+      {
+        "pq": "(1,1)",
+        "Tr_D4": 436288.0,
+        "N_F_T4": 225408.0,
+        "T2": 188.0,
+        "U2": 390.0,
+        "n_U4": 64240.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 293280.0,
+        "four_T2_U2": 293280.0
+      },
+      {
+        "pq": "(0,2)",
+        "Tr_D4": 1040688.0,
+        "N_F_T4": 739328.0,
+        "T2": 304.0,
+        "U2": 390.0,
+        "n_U4": 64240.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 474240.0,
+        "four_T2_U2": 474240.0
+      },
+      {
+        "pq": "(3,0)",
+        "Tr_D4": 1589264.0,
+        "N_F_T4": 1206784.0,
+        "T2": 408.0,
+        "U2": 390.0,
+        "n_U4": 64240.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 636480.0,
+        "four_T2_U2": 636480.0
+      },
+      {
+        "pq": "(0,3)",
+        "Tr_D4": 1313920.0,
+        "N_F_T4": 965760.0,
+        "T2": 364.0,
+        "U2": 390.0,
+        "n_U4": 64240.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 567840.0,
+        "four_T2_U2": 567840.0
+      },
+      {
+        "pq": "(4,0)",
+        "Tr_D4": 9925568.0,
+        "N_F_T4": 8517888.0,
+        "T2": 1640.0,
+        "U2": 390.0,
+        "n_U4": 128480.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 2558400.0,
+        "four_T2_U2": 2558400.0
+      },
+      {
+        "pq": "(3,1)",
+        "Tr_D4": 10157920.0,
+        "N_F_T4": 8806400.0,
+        "T2": 1568.0,
+        "U2": 390.0,
+        "n_U4": 128480.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 2446080.0,
+        "four_T2_U2": 2446080.0
+      },
+      {
+        "pq": "(2,2)",
+        "Tr_D4": 11033536.0,
+        "N_F_T4": 9625856.0,
+        "T2": 1640.0,
+        "U2": 390.0,
+        "n_U4": 128480.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 2558400.0,
+        "four_T2_U2": 2558400.0
+      },
+      {
+        "pq": "(1,3)",
+        "Tr_D4": 10298624.0,
+        "N_F_T4": 9003264.0,
+        "T2": 1496.0,
+        "U2": 390.0,
+        "n_U4": 128480.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 2333760.0,
+        "four_T2_U2": 2333760.0
+      },
+      {
+        "pq": "(0,4)",
+        "Tr_D4": 9925568.0,
+        "N_F_T4": 8517888.0,
+        "T2": 1640.0,
+        "U2": 390.0,
+        "n_U4": 128480.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 2558400.0,
+        "four_T2_U2": 2558400.0
+      },
+      {
+        "pq": "(2,1)",
+        "Tr_D4": 1395216.0,
+        "N_F_T4": 1012736.0,
+        "T2": 408.0,
+        "U2": 390.0,
+        "n_U4": 64240.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 636480.0,
+        "four_T2_U2": 636480.0
+      },
+      {
+        "pq": "(1,2)",
+        "Tr_D4": 1569920.0,
+        "N_F_T4": 1221760.0,
+        "T2": 364.0,
+        "U2": 390.0,
+        "n_U4": 64240.0,
+        "residual_coeff2": 0.0,
+        "coeff6_minus_exact": 567840.0,
+        "four_T2_U2": 567840.0
+      }
+    ],
+    "internal_first_order": {
+      "SM_order0_max": 0.0,
+      "SM_order1_max": 0.0,
+      "PS_generic_order1_max": 2.0,
+      "PS_Majorana_residual_HS2": 2.0,
+      "PS_split_residual_HS2_full": 10.0,
+      "PS_split_rl_subblock_HS2": 5.0,
+      "PS_split_MR0_order1_max": 2.0,
+      "PS_equal_blocks_order1_max": 0.0,
+      "inputs": {
+        "Y_nu,Y_u,Y_e,Y_d": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "M_R": 1,
+        "generation_dimension": 1
+      }
+    },
+    "product_first_order": [
+      {
+        "pq": "(1,0)",
+        "b": 1,
+        "n_generators": 11,
+        "order0_max": 0.0,
+        "order1_max": 0.0,
+        "PS_residual_equals_prefactor_tensor_internal": true
+      },
+      {
+        "pq": "(0,1)",
+        "b": 0,
+        "n_generators": 11,
+        "order0_max": 0.0,
+        "order1_max": 0.0,
+        "PS_residual_equals_prefactor_tensor_internal": true
+      },
+      {
+        "pq": "(2,0)",
+        "b": 1,
+        "n_generators": 11,
+        "order0_max": 0.0,
+        "order1_max": 0.0,
+        "PS_residual_equals_prefactor_tensor_internal": true
+      },
+      {
+        "pq": "(1,1)",
+        "b": 0,
+        "n_generators": 11,
+        "order0_max": 0.0,
+        "order1_max": 0.0,
+        "PS_residual_equals_prefactor_tensor_internal": true
+      }
+    ],
+    "A2_span_rank_N2": 16,
+    "gauge": {
+      "rows": [
+        {
+          "N": 1,
+          "amplification": "M_N(R)",
+          "alg_dim": [
+            24,
+            24
+          ],
+          "skew_dim": [
+            13,
+            13
+          ],
+          "image_dim": [
+            13,
+            13
+          ],
+          "kernel_dim": 0,
+          "min_positive_gram_eig_image": 32.0,
+          "expected": {
+            "alg": 24,
+            "skew": 13,
+            "image": 13,
+            "kernel": 0
+          }
+        },
+        {
+          "N": 1,
+          "amplification": "M_N(C)",
+          "alg_dim": [
+            30,
+            30
+          ],
+          "skew_dim": [
+            15,
+            15
+          ],
+          "image_dim": [
+            14,
+            14
+          ],
+          "kernel_dim": 1,
+          "min_positive_gram_eig_image": 64.0,
+          "expected": {
+            "alg": 30,
+            "skew": 15,
+            "image": 14,
+            "kernel": 1
+          }
+        },
+        {
+          "N": 2,
+          "amplification": "M_N(R)",
+          "alg_dim": [
+            96,
+            96
+          ],
+          "skew_dim": [
+            50,
+            50
+          ],
+          "image_dim": [
+            50,
+            50
+          ],
+          "kernel_dim": 0,
+          "min_positive_gram_eig_image": 64.0,
+          "expected": {
+            "alg": 96,
+            "skew": 50,
+            "image": 50,
+            "kernel": 0
+          }
+        },
+        {
+          "N": 2,
+          "amplification": "M_N(C)",
+          "alg_dim": [
+            120,
+            120
+          ],
+          "skew_dim": [
+            60,
+            60
+          ],
+          "image_dim": [
+            59,
+            59
+          ],
+          "kernel_dim": 1,
+          "min_positive_gram_eig_image": 128.0,
+          "expected": {
+            "alg": 120,
+            "skew": 60,
+            "image": 59,
+            "kernel": 1
+          }
+        }
+      ],
+      "real_amplification": {
+        "polynomial": "12N^2+N",
+        "blocks": "u(N)+sp(N)+u(3N)",
+        "kernel": 0
+      },
+      "complex_amplification": {
+        "polynomial": "15N^2-1",
+        "blocks": "u(N)+u(N)+u(2N)+u(3N) minus common u(1)",
+        "kernel": 1
+      }
+    },
+    "symbolic": {
+      "frozen_dilation": {
+        "t_eff": "sqrt(N_F/g4)*(g2+2*g4*U2/N_F)",
+        "jacobian": "(N_F g4)^(-m_dof/4)",
+        "residual": "0"
+      },
+      "virial": {
+        "criterion": "Y - X^2 > m_dof/(4 d_V N^2 N_F g4)",
+        "identity": "2 N_F X (g2 + 2 g4 X) = m_dof/n - 4 N_F g4 (Y - X^2)",
+        "scaled_threshold_01_finite_N": "(1-N^-2)/4",
+        "planar_limit": "1/4",
+        "N32": 0.249755859375,
+        "N64": 0.249938964844
+      },
+      "planar": {
+        "functional": "E = 2 m4 + 6 s^2 + 2 t s - (r/4)(-t-4s)_+^2 - double log",
+        "euler_potential": "V(x) = 2 x^4 + a x^2, a = 12 s + 2 t + 2 r (-t-4s)_+",
+        "one_cut_normalization": "1 = a L/2 + 3 b L^2/4",
+        "one_cut_moment": "s = a L^2/8 + b L^3/4",
+        "contact": {
+          "a": "-2 sqrt(b)",
+          "L": "2/sqrt(b)",
+          "s": "1/sqrt(b)"
+        },
+        "t_c_r": "-2*sqrt(2)*(2-r)/(1-r)",
+        "t_c_0": -5.65685424949,
+        "branch_condition": "t_c + 4 s = -2 sqrt(2)/(1-r) < 0",
+        "coexistence_condition": "competing minima of I(x)+t x-(r/4)(-t-2x)_+^2 at equal value; a stationary-branch hyperbola does not locate a first-order crossing",
+        "r1_result": "r=1: a >= 4 s > 0 on both branches for every finite t: no central contact, one cut",
+        "master_hyperbola": "t_c(r) = (t_c(0) + 2 r tau2_c(0))/(1-r)",
+        "L_cut_polynomial": "L^4 + 8 L^2 - 4 = 0",
+        "L_cut": "sqrt(-4+2 sqrt(5))",
+        "t_SSB": "-2*sqrt(5*sqrt(5)-11)",
+        "t_SSB_value": -0.849328882116,
+        "tau2_at_SSB": 0.424664441058,
+        "density_numerator_at_0_SSB": 4.44714376201
+      }
+    },
+    "hierarchy": {
+      "rows": [
+        {
+          "row": "pure control (r=0 by continuation)",
+          "kind": "control",
+          "r": 0.0,
+          "t_c": -5.656854249,
+          "two_cut_at_t_minus_6p5": true,
+          "note": ""
+        },
+        {
+          "row": "VIII full benchmark, common scale",
+          "kind": "fixture",
+          "r": 0.03694790529,
+          "t_c": -5.765368065,
+          "two_cut_at_t_minus_6p5": true,
+          "note": "seed 20261207, Majorana factor 100"
+        },
+        {
+          "row": "three equal Majorana masses, six active modes",
+          "kind": "multiplicity",
+          "r": 0.0625,
+          "t_c": -5.845416058,
+          "two_cut_at_t_minus_6p5": true,
+          "note": ""
+        },
+        {
+          "row": "top only, twelve active modes",
+          "kind": "multiplicity",
+          "r": 0.125,
+          "t_c": -6.060915267,
+          "two_cut_at_t_minus_6p5": true,
+          "note": ""
+        },
+        {
+          "row": "IX Witness A, M_I leading top and neutrino modes",
+          "kind": "IX truncation",
+          "r": 0.1356413663,
+          "t_c": -6.100711353,
+          "two_cut_at_t_minus_6p5": true,
+          "note": ""
+        },
+        {
+          "row": "IX Witness B, M_I leading top and neutrino modes",
+          "kind": "IX truncation",
+          "r": 0.1357961893,
+          "t_c": -6.101297586,
+          "two_cut_at_t_minus_6p5": true,
+          "note": ""
+        },
+        {
+          "row": "IX Witness C, M_I leading top and neutrino modes",
+          "kind": "IX truncation",
+          "r": 0.1370743645,
+          "t_c": -6.106145399,
+          "two_cut_at_t_minus_6p5": true,
+          "note": ""
+        },
+        {
+          "row": "illustrative hierarchical GUT spectrum",
+          "kind": "illustrative",
+          "r": 0.1656147863,
+          "t_c": -6.218260835,
+          "two_cut_at_t_minus_6p5": true,
+          "note": "masses 0.5,0.45,0.015,0.01 x 12,4,4,12"
+        },
+        {
+          "row": "VIII fixture, independent Dirac/Majorana scales (two-ray max)",
+          "kind": "two-ray",
+          "r": 0.5533578643,
+          "t_c": -9.161074448,
+          "two_cut_at_t_minus_6p5": false,
+          "note": ""
+        },
+        {
+          "row": "IX Witness A full matrix, Dirac ray",
+          "kind": "IX full matrix",
+          "r": 0.1357924121,
+          "t_c": -6.101283282,
+          "two_cut_at_t_minus_6p5": true,
+          "note": ""
+        },
+        {
+          "row": "IX Witness A full matrix, Majorana ray",
+          "kind": "IX full matrix",
+          "r": 0.02095334414,
+          "t_c": -5.717387633,
+          "two_cut_at_t_minus_6p5": true,
+          "note": ""
+        },
+        {
+          "row": "IX Witness A full matrix, two-ray max",
+          "kind": "IX full matrix",
+          "r": 0.1470971704,
+          "t_c": -6.144663191,
+          "two_cut_at_t_minus_6p5": true,
+          "note": ""
+        },
+        {
+          "row": "all 96 squared masses equal and positive",
+          "kind": "flat control",
+          "r": 1.0,
+          "t_c": "-inf",
+          "two_cut_at_t_minus_6p5": false,
+          "note": ""
+        }
+      ],
+      "formula_IX_MI_trunc": "r = (12 + 4 rho^2)^2 / (96 (12 + 4 rho^4)), rho = y_nu / y_t at M_I",
+      "two_ray_polynomial": "1/(N_F r(v)) = A (1-v)^2 + C v (1-v) + E v^2, v = h_M^2/(h_D^2+h_M^2)",
+      "VIII_two_ray": {
+        "A": 0.018824466657,
+        "C": 0.091449693977,
+        "E": 0.28280723126,
+        "odd_trace_max": 0.0,
+        "dC_dv_at_0": 0.053800760664,
+        "dE_at_1": 0.47416476854,
+        "v_star": 0.0,
+        "r_Dirac": 0.55335786435,
+        "r_Maj": 0.036833098716,
+        "r_max": 0.55335786435
+      },
+      "IX_WitnessA_two_ray": {
+        "A": 0.076710226323,
+        "C": 0.04136374208,
+        "E": 0.49713623736,
+        "odd_trace_max": 0.0,
+        "dC_dv_at_0": -0.11205671057,
+        "dE_at_1": 0.95290873265,
+        "v_star": 0.10522098278,
+        "r_Dirac": 0.13579241212,
+        "r_Maj": 0.020953344141,
+        "r_max": 0.14709717045
+      },
+      "IX_inputs": {
+        "g_2R(M_I)": 0.51089031116406,
+        "M_I_GeV": 2730000000000.0,
+        "f_R": "sqrt(2) g_2R(M_I) M_R / M_I (symmetrized)",
+        "f_R3_MI_check": 1.4748425587247451,
+        "y_nu_over_y_t_at_MI": {
+          "A": 0.3667371058478818,
+          "B": 0.36956411261621774,
+          "C": 0.3923462203457026
+        }
+      }
+    },
+    "saddles": [
+      {
+        "N": 32,
+        "r": 0.5,
+        "t": -16.0,
+        "iterations": 5,
+        "residual_inf": 2.39808173319e-14,
+        "trace": 6.66133814775e-16,
+        "s": 1.33438281551,
+        "a": -5.32493747594,
+        "condensed_branch": true,
+        "smallest_positive_eigenvalue": 0.865570109072,
+        "largest_eigenvalue": 1.38559182726,
+        "target": 0.8655701091,
+        "passed": true
+      },
+      {
+        "N": 64,
+        "r": 0.5,
+        "t": -16.0,
+        "iterations": 6,
+        "residual_inf": 5.10702591328e-14,
+        "trace": 8.881784197e-16,
+        "s": 1.33385993145,
+        "a": -5.32912054844,
+        "condensed_branch": true,
+        "smallest_positive_eigenvalue": 0.839369583217,
+        "largest_eigenvalue": 1.40120481385,
+        "target": 0.8393695832,
+        "passed": true
+      },
+      {
+        "N": 32,
+        "r": 1.0,
+        "t": -16.0,
+        "iterations": 6,
+        "residual_inf": 6.2172489379e-15,
+        "trace": 0.0,
+        "s": 0.209703251516,
+        "a": 0.838813006063,
+        "condensed_branch": true,
+        "smallest_positive_eigenvalue": 0.0266914150605,
+        "largest_eigenvalue": 0.766283227448,
+        "target": 0.0266914151,
+        "passed": true
+      },
+      {
+        "N": 64,
+        "r": 1.0,
+        "t": -16.0,
+        "iterations": 5,
+        "residual_inf": 1.46549439251e-14,
+        "trace": 0.0,
+        "s": 0.21102028901,
+        "a": 0.844081156042,
+        "condensed_branch": true,
+        "smallest_positive_eigenvalue": 0.0133309194533,
+        "largest_eigenvalue": 0.789098841074,
+        "target": 0.0133309195,
+        "passed": true
+      }
+    ]
+  },
+  "figure_data": {
+    "phase_curve": [
+      {
+        "r": 0.0,
+        "t_c": -5.656854249
+      },
+      {
+        "r": 0.0625,
+        "t_c": -5.845416058
+      },
+      {
+        "r": 0.125,
+        "t_c": -6.060915267
+      },
+      {
+        "r": 0.1656147863,
+        "t_c": -6.218260835
+      },
+      {
+        "r": 0.5,
+        "t_c": -8.485281374
+      },
+      {
+        "r": 0.5533578643,
+        "t_c": -9.161074447
+      },
+      {
+        "r": 0.9,
+        "t_c": -31.11269837
+      },
+      {
+        "r": 1.0,
+        "t_c": "-inf"
+      }
+    ]
+  },
+  "all_passed": true
+}

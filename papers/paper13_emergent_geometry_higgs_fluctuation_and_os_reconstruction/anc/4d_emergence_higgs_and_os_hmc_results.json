@@ -1,0 +1,3481 @@
+{
+  "schema_version": "paper13.script3.v1",
+  "num_points": 16,
+  "num_chains": 64,
+  "total_divergences": 0,
+  "total_warmup_divergences": 0,
+  "max_primary_split_rhat": 1.0024946,
+  "max_suiteA_geom_split_rhat": 1.0244817,
+  "max_secondary_minD_split_rhat": 1.0037718,
+  "primary_ess_range": [
+    1585.16,
+    59880.4
+  ],
+  "min_suiteA_geom_ess": 130.298,
+  "min_primary_and_virial_ess": 1584.34,
+  "min_all_tracked_obs_ess": 1377.47,
+  "row_mean_accept_range": [
+    0.891125,
+    0.994107
+  ],
+  "individual_chain_accept_range": [
+    0.885,
+    0.995714
+  ],
+  "max_virial_z_score": 1.73394,
+  "all_checks_passed": true,
+  "gradient_selftests": {
+    "barrett_40_H_type_ferm_phi4_rel_err": 3.134060108e-10,
+    "barrett_40_L_type_ferm_phi4_rel_err": 1.230953016e-09,
+    "barrett_40_adj_repulsion_rel_err": 1.403685017e-09,
+    "timesliced_1d_10_os_rel_err": 2.103416128e-09,
+    "timesliced_4d_40_os_ferm_scal_rel_err": 6.843748994e-11
+  },
+  "suiteB_direct_slope_fit": {
+    "g2_grid": [
+      -1.06,
+      -1.04,
+      -1.02,
+      -1.0
+    ],
+    "delta_g2_grid": [
+      0.0,
+      0.02,
+      0.04,
+      0.06
+    ],
+    "linear_weights_Xi_direct": [
+      105.0,
+      -65.0,
+      -85.0,
+      45.0
+    ],
+    "tau2_means": [
+      0.25742447,
+      0.23988318,
+      0.22166657,
+      0.20192302
+    ],
+    "Xi_from_B2_variance": 1.62123,
+    "Xi_from_B2_variance_se_j16": 0.0283,
+    "Xi_from_direct_slope": 1.68204,
+    "Xi_from_direct_slope_se": 0.0207179,
+    "Xi_from_direct_slope_df": 47.5,
+    "origin_diff_direct_minus_var": 0.0608071,
+    "origin_diff_joint_se": 0.0310797,
+    "origin_diff_df": 31.2,
+    "origin_diff_t_stat": 1.9565,
+    "origin_rel_diff": 0.0375067,
+    "Xi_mid_variance_avg": 1.88591,
+    "Xi_mid_variance_avg_se": 0.0257496,
+    "Xi_mid_central_fd": 1.82166,
+    "Xi_mid_central_fd_se": 0.0194448,
+    "mid_diff_fd_minus_var": -0.0642494,
+    "mid_diff_joint_se": 0.0308545,
+    "mid_diff_df": 28.98,
+    "mid_diff_t_stat": 2.0823,
+    "mid_rel_diff": 0.0340681
+  },
+  "checks": [
+    {
+      "id": "hmc_5_gradient_selftests",
+      "description": "All 5 central FD gradient checks < 1e-8",
+      "expected": 0.0,
+      "actual": {
+        "barrett_40_H_type_ferm_phi4_rel_err": 3.134060108e-10,
+        "barrett_40_L_type_ferm_phi4_rel_err": 1.230953016e-09,
+        "barrett_40_adj_repulsion_rel_err": 1.403685017e-09,
+        "timesliced_1d_10_os_rel_err": 2.103416128e-09,
+        "timesliced_4d_40_os_ferm_scal_rel_err": 6.843748994e-11
+      },
+      "tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "id": "hmc_zero_divergences",
+      "description": "Zero post-burn HMC divergences across all 64 chains",
+      "expected": 0,
+      "actual": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "hmc_primary_and_geom_rhat_lt_105",
+      "description": "All 16 rows primary tau2 split-Rhat < 1.05 AND all Suite A geometric observables (tau4/tau2^2, C_all, lam1, r_gap, and ALL 15 nonstructural Delta_D/tau2 eigenmodes 2..16) split-Rhat < 1.05",
+      "expected": true,
+      "actual": {
+        "max_primary_rhat": 1.0024946,
+        "max_suiteA_all_geom_and_15modes_rhat": 1.0244817,
+        "min_suiteA_all_geom_and_15modes_ess": 130.298,
+        "primary_stuck": false,
+        "geom_stuck": false
+      },
+      "tolerance": 0.05,
+      "passed": true
+    },
+    {
+      "id": "hmc_virial_exact_all16",
+      "description": "Exact finite-N virial conservation |z| < 3.5 across all 16 rows (incl. L*d_grav on time-sliced rows)",
+      "expected": 0.0,
+      "actual": 1.73394,
+      "tolerance": 3.5,
+      "passed": true
+    },
+    {
+      "id": "hmc_suiteA_three_stratum_separation",
+      "description": "Suite A (g2=-2): A4 flat non-abelian (t4/t2^2<1.015, C>0.05, lam1/t2<0.02), A5 adj escape (>4x raw & >3.5x norm lam1 jump, lam8/t2>0.8, t4/t2^2>1.02), A6 SO(10) 8-mode crystal neighborhood (C<0.008, >8x C drop, lam8/t2<0.035, lam9/lam8>50)",
+      "expected": true,
+      "actual": {
+        "A4_t4t2": 1.0077779,
+        "A4_C": 0.054644863,
+        "A4_lam1_over_tau2": 0.011484481,
+        "A4_lam8_over_tau2": 0.2002756,
+        "A5_t4t2": 1.0252879,
+        "A5_C": 0.13093836,
+        "A5_lam1_raw_jump": 4.544,
+        "A5_lam1_norm_jump": 3.645,
+        "A5_lam8_over_tau2": 0.9730355,
+        "A6_t4t2": 1.0088364,
+        "A6_C": 0.0062604977,
+        "A6_C_drop": 8.729,
+        "A6_lam8_over_tau2": 0.021717542,
+        "A6_lam9_over_lam8_cliff": 88.908
+      },
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "hmc_suiteB_higgs_fluctuation_dissipation",
+      "description": "Suite B: Pure 4D Xi in (0.85,1.15), SO(10) B2 Xi>1.6, B6 Xi>1.9 & g2+2*tau2<-0.5, direct slope matches variance Xi (rel<8% orig, <5% mid, joint |t|<3.0)",
+      "expected": true,
+      "actual": {
+        "B1_Xi": 1.023,
+        "B2_Xi_var": 1.6212,
+        "B2_Xi_direct_slope": 1.682,
+        "B2_SE_direct_slope": 0.020718,
+        "B2_SE_joint_diff": 0.03108,
+        "B2_joint_t_stat": 1.956,
+        "B2_rel_diff": 0.037507,
+        "mid_Xi_var": 1.8859,
+        "mid_Xi_fd": 1.8217,
+        "mid_SE_joint_diff": 0.030855,
+        "mid_joint_t_stat": 2.082,
+        "mid_rel_diff": 0.034068,
+        "B6_Xi_g2m1": 2.1129,
+        "B6_g2_plus_2tau2": -0.596154
+      },
+      "tolerance": 0.08,
+      "passed": true
+    },
+    {
+      "id": "hmc_suiteC_os_transfer_and_4plus1d_gap",
+      "description": "Suite C: 1D TS C1 & C2 match Script 2 full multi-ell thermal trace on tau2 and ALL 5 lags G_E(0..4) (<3.5 SE); 4+1D C3 & C4 have m_eff(0)>0.5 (>5 SE)",
+      "expected": true,
+      "actual": {
+        "C1_z_tau2": 0.31332,
+        "C1_max_z_GE_0to4": 1.4247,
+        "C2_z_tau2": 0.19049,
+        "C2_max_z_GE_0to4": 1.6484,
+        "C3_4d_meff_t0": 1.99214,
+        "C3_4d_meff_t0_se": 0.0443638,
+        "C3_t_over_se": 44.9,
+        "C4_4d_matter_meff_t0": 1.83295,
+        "C4_4d_matter_meff_t0_se": 0.0541965,
+        "C4_t_over_se": 33.82
+      },
+      "tolerance": 3.5,
+      "passed": true
+    }
+  ],
+  "rows": [
+    {
+      "suite": "A",
+      "row_id": "A1_4d_N4_g2_0_pure",
+      "kind": "4d_slice",
+      "N": 4,
+      "L": 1,
+      "steps": 1800,
+      "burn": 400,
+      "dt": 0.0028,
+      "n_leap_base": 14,
+      "g2": 0.0,
+      "n_s": 0.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": false,
+      "mu_f": 0.05,
+      "d_grav_exact": 120,
+      "init_tau2_per_chain": [
+        0.017601,
+        0.695,
+        0.021206,
+        0.64211
+      ],
+      "acc_rate": 0.994107,
+      "chain_accepts": [
+        0.995714,
+        0.990714,
+        0.994286,
+        0.995714
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 1.13979,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 0.273184,
+        "se_j16": 0.00408022,
+        "df": 15
+      },
+      "g2_plus_2tau2": 0.102275,
+      "observables": {
+        "tau2": {
+          "mean": 0.051137306,
+          "se": 4.83664e-05,
+          "rhat": 0.99961772,
+          "ess": 9502.66,
+          "ess_raw": 9502.66,
+          "tau_int_raw": 0.589309,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 0.0048723065,
+          "se": 9.21733e-06,
+          "rhat": 0.99954649,
+          "ess": 9112.65,
+          "ess_raw": 9112.65,
+          "tau_int_raw": 0.61453,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.014650587,
+          "se": 7.41994e-05,
+          "rhat": 0.99981072,
+          "ess": 5656.94,
+          "ess_raw": 5656.94,
+          "tau_int_raw": 0.989934,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 119.74181,
+          "se": 0.226525,
+          "rhat": 0.99954649,
+          "ess": 9112.65,
+          "ess_raw": 9112.65,
+          "tau_int_raw": 0.61453,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      },
+      "geom_diagnostics": {
+        "observables": {
+          "tau4_over_tau2_sq": {
+            "mean": 1.8498365,
+            "se": 0.000970207,
+            "rhat": 0.99962714,
+            "ess": 4699.73,
+            "ess_raw": 4699.73,
+            "tau_int_raw": 1.19156,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "C_all": {
+            "mean": 0.22295064,
+            "se": 0.000237735,
+            "rhat": 0.99981602,
+            "ess": 5354.74,
+            "ess_raw": 5354.74,
+            "tau_int_raw": 1.0458,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam1_delta": {
+            "mean": 0.022792551,
+            "se": 3.8197e-05,
+            "rhat": 0.99992511,
+            "ess": 6874.92,
+            "ess_raw": 6874.92,
+            "tau_int_raw": 0.814555,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam1_over_tau2": {
+            "mean": 0.44571026,
+            "se": 0.000628879,
+            "rhat": 0.99980137,
+            "ess": 5420.85,
+            "ess_raw": 5420.85,
+            "tau_int_raw": 1.03305,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam8_over_tau2": {
+            "mean": 0.92114724,
+            "se": 0.000602432,
+            "rhat": 0.99979137,
+            "ess": 5693.08,
+            "ess_raw": 5693.08,
+            "tau_int_raw": 0.98365,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam9_over_tau2": {
+            "mean": 1.0078573,
+            "se": 0.000626511,
+            "rhat": 0.9997074,
+            "ess": 5766.63,
+            "ess_raw": 5766.63,
+            "tau_int_raw": 0.971105,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "r_gap": {
+            "mean": 0.67222537,
+            "se": 0.000883403,
+            "rhat": 0.99955425,
+            "ess": 5570.72,
+            "ess_raw": 5570.72,
+            "tau_int_raw": 1.00526,
+            "stan_cap_hit": false,
+            "stuck": false
+          }
+        },
+        "row_max_primary_and_all_geom_rhat": 1.0014306,
+        "row_min_all_geom_ess": 4699.73,
+        "eigs_Del_over_tau2_all16": [
+          1.5692e-16,
+          0.44571,
+          0.53627,
+          0.61379,
+          0.68742,
+          0.76226,
+          0.83986,
+          0.92115,
+          1.0079,
+          1.0978,
+          1.196,
+          1.2999,
+          1.4193,
+          1.551,
+          1.7262,
+          1.8955
+        ],
+        "eigs_Del_over_tau2_all16_stats": [
+          {
+            "mode": 1,
+            "mean": 0.0,
+            "se": 0.0,
+            "rhat": null,
+            "ess": null,
+            "ess_raw": null,
+            "tau_int_raw": null,
+            "stan_cap_hit": false,
+            "structural_zero": true,
+            "stuck": false
+          },
+          {
+            "mode": 2,
+            "mean": 0.44571026,
+            "se": 0.000628879,
+            "rhat": 0.99980137,
+            "ess": 5420.85,
+            "ess_raw": 5420.85,
+            "tau_int_raw": 1.03305,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 3,
+            "mean": 0.53626531,
+            "se": 0.000578688,
+            "rhat": 1.0002307,
+            "ess": 5182.95,
+            "ess_raw": 5182.95,
+            "tau_int_raw": 1.08047,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 4,
+            "mean": 0.61378641,
+            "se": 0.00056338,
+            "rhat": 0.99983683,
+            "ess": 5329.75,
+            "ess_raw": 5329.75,
+            "tau_int_raw": 1.05071,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 5,
+            "mean": 0.68741579,
+            "se": 0.000554465,
+            "rhat": 1.0000105,
+            "ess": 5773.53,
+            "ess_raw": 5773.53,
+            "tau_int_raw": 0.969944,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 6,
+            "mean": 0.7622632,
+            "se": 0.000589774,
+            "rhat": 0.99968088,
+            "ess": 5288.68,
+            "ess_raw": 5288.68,
+            "tau_int_raw": 1.05887,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 7,
+            "mean": 0.8398575,
+            "se": 0.000591293,
+            "rhat": 0.99982733,
+            "ess": 5708.76,
+            "ess_raw": 5708.76,
+            "tau_int_raw": 0.980948,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 8,
+            "mean": 0.92114724,
+            "se": 0.000602432,
+            "rhat": 0.99979137,
+            "ess": 5693.08,
+            "ess_raw": 5693.08,
+            "tau_int_raw": 0.98365,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 9,
+            "mean": 1.0078573,
+            "se": 0.000626511,
+            "rhat": 0.9997074,
+            "ess": 5766.63,
+            "ess_raw": 5766.63,
+            "tau_int_raw": 0.971105,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 10,
+            "mean": 1.097792,
+            "se": 0.000671155,
+            "rhat": 1.0000134,
+            "ess": 5585.15,
+            "ess_raw": 5585.15,
+            "tau_int_raw": 1.00266,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 11,
+            "mean": 1.1960085,
+            "se": 0.000710007,
+            "rhat": 1.0014306,
+            "ess": 5148.88,
+            "ess_raw": 5148.88,
+            "tau_int_raw": 1.08761,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 12,
+            "mean": 1.2998816,
+            "se": 0.000709555,
+            "rhat": 0.99977003,
+            "ess": 5528.12,
+            "ess_raw": 5528.12,
+            "tau_int_raw": 1.013,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 13,
+            "mean": 1.4192924,
+            "se": 0.000798695,
+            "rhat": 0.9999387,
+            "ess": 5500.68,
+            "ess_raw": 5500.68,
+            "tau_int_raw": 1.01806,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 14,
+            "mean": 1.5509744,
+            "se": 0.000909656,
+            "rhat": 0.99957339,
+            "ess": 5583.98,
+            "ess_raw": 5583.98,
+            "tau_int_raw": 1.00287,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 15,
+            "mean": 1.7262366,
+            "se": 0.00131735,
+            "rhat": 0.99952871,
+            "ess": 5333.93,
+            "ess_raw": 5333.93,
+            "tau_int_raw": 1.04988,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 16,
+            "mean": 1.8955114,
+            "se": 0.00155854,
+            "rhat": 0.99983221,
+            "ess": 5558.99,
+            "ess_raw": 5558.99,
+            "tau_int_raw": 1.00738,
+            "stan_cap_hit": false,
+            "stuck": false
+          }
+        ],
+        "lam9_over_lam8_ratio": 1.0941,
+        "ds_delta_max": 2.27511,
+        "ds_DM_shifted_max": 0.957442
+      }
+    },
+    {
+      "suite": "A",
+      "row_id": "A2_4d_N4_g2_0_ferm",
+      "kind": "4d_slice",
+      "N": 4,
+      "L": 1,
+      "steps": 2200,
+      "burn": 600,
+      "dt": 0.0045,
+      "n_leap_base": 14,
+      "g2": 0.0,
+      "n_s": 0.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": true,
+      "mu_f": 0.05,
+      "d_grav_exact": 120,
+      "init_tau2_per_chain": [
+        0.029306,
+        0.62243,
+        0.026081,
+        0.66963
+      ],
+      "acc_rate": 0.89125,
+      "chain_accepts": [
+        0.9,
+        0.88625,
+        0.885,
+        0.89375
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 0.0408365,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 0.477372,
+        "se_j16": 0.013906,
+        "df": 15
+      },
+      "g2_plus_2tau2": 0.501351,
+      "observables": {
+        "tau2": {
+          "mean": 0.25067553,
+          "se": 0.000144402,
+          "rhat": 1.0020311,
+          "ess": 1864.01,
+          "ess_raw": 1864.01,
+          "tau_int_raw": 3.43346,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 0.066727778,
+          "se": 7.16452e-05,
+          "rhat": 1.0015243,
+          "ess": 2069.21,
+          "ess_raw": 2069.21,
+          "tau_int_raw": 3.09297,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.38940698,
+          "se": 0.00029867,
+          "rhat": 1.001902,
+          "ess": 1614.74,
+          "ess_raw": 1614.74,
+          "tau_int_raw": 3.96348,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 120.07149,
+          "se": 1.75064,
+          "rhat": 1.0015162,
+          "ess": 2072.62,
+          "ess_raw": 2072.62,
+          "tau_int_raw": 3.08788,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      },
+      "geom_diagnostics": {
+        "observables": {
+          "tau4_over_tau2_sq": {
+            "mean": 1.0613267,
+            "se": 0.000229008,
+            "rhat": 1.0015995,
+            "ess": 1532.11,
+            "ess_raw": 1532.11,
+            "tau_int_raw": 4.17725,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "C_all": {
+            "mean": 0.11243568,
+            "se": 0.00157325,
+            "rhat": 1.0124694,
+            "ess": 521.226,
+            "ess_raw": 521.226,
+            "tau_int_raw": 12.2788,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam1_delta": {
+            "mean": 0.011961781,
+            "se": 0.000102489,
+            "rhat": 1.008215,
+            "ess": 856.562,
+            "ess_raw": 856.562,
+            "tau_int_raw": 7.47173,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam1_over_tau2": {
+            "mean": 0.047744296,
+            "se": 0.00041345,
+            "rhat": 1.0089395,
+            "ess": 844.058,
+            "ess_raw": 844.058,
+            "tau_int_raw": 7.58242,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam8_over_tau2": {
+            "mean": 0.46747626,
+            "se": 0.00850882,
+            "rhat": 1.0113894,
+            "ess": 532.908,
+            "ess_raw": 532.908,
+            "tau_int_raw": 12.0096,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam9_over_tau2": {
+            "mean": 1.4993653,
+            "se": 0.007949,
+            "rhat": 1.0127631,
+            "ess": 546.373,
+            "ess_raw": 546.373,
+            "tau_int_raw": 11.7136,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "r_gap": {
+            "mean": 0.67137364,
+            "se": 0.000919389,
+            "rhat": 1.0006746,
+            "ess": 5220.76,
+            "ess_raw": 5220.76,
+            "tau_int_raw": 1.22588,
+            "stan_cap_hit": false,
+            "stuck": false
+          }
+        },
+        "row_max_primary_and_all_geom_rhat": 1.0127631,
+        "row_min_all_geom_ess": 355.033,
+        "eigs_Del_over_tau2_all16": [
+          2.0472e-16,
+          0.047744,
+          0.089745,
+          0.1301,
+          0.18907,
+          0.27849,
+          0.32163,
+          0.46748,
+          1.4994,
+          1.6295,
+          1.6919,
+          1.7885,
+          1.8639,
+          1.9343,
+          1.9997,
+          2.0686
+        ],
+        "eigs_Del_over_tau2_all16_stats": [
+          {
+            "mode": 1,
+            "mean": 0.0,
+            "se": 0.0,
+            "rhat": null,
+            "ess": null,
+            "ess_raw": null,
+            "tau_int_raw": null,
+            "stan_cap_hit": false,
+            "structural_zero": true,
+            "stuck": false
+          },
+          {
+            "mode": 2,
+            "mean": 0.047744296,
+            "se": 0.00041345,
+            "rhat": 1.0089395,
+            "ess": 844.058,
+            "ess_raw": 844.058,
+            "tau_int_raw": 7.58242,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 3,
+            "mean": 0.089745007,
+            "se": 0.0011812,
+            "rhat": 1.0030089,
+            "ess": 930.677,
+            "ess_raw": 930.677,
+            "tau_int_raw": 6.87672,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 4,
+            "mean": 0.13009764,
+            "se": 0.00257574,
+            "rhat": 1.0071529,
+            "ess": 619.855,
+            "ess_raw": 619.855,
+            "tau_int_raw": 10.325,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 5,
+            "mean": 0.18906654,
+            "se": 0.00475353,
+            "rhat": 1.0083772,
+            "ess": 412.423,
+            "ess_raw": 412.423,
+            "tau_int_raw": 15.5181,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 6,
+            "mean": 0.27848641,
+            "se": 0.00682902,
+            "rhat": 1.0125003,
+            "ess": 427.319,
+            "ess_raw": 427.319,
+            "tau_int_raw": 14.9771,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 7,
+            "mean": 0.32163165,
+            "se": 0.0092691,
+            "rhat": 1.0117949,
+            "ess": 355.033,
+            "ess_raw": 355.033,
+            "tau_int_raw": 18.0265,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 8,
+            "mean": 0.46747626,
+            "se": 0.00850882,
+            "rhat": 1.0113894,
+            "ess": 532.908,
+            "ess_raw": 532.908,
+            "tau_int_raw": 12.0096,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 9,
+            "mean": 1.4993653,
+            "se": 0.007949,
+            "rhat": 1.0127631,
+            "ess": 546.373,
+            "ess_raw": 546.373,
+            "tau_int_raw": 11.7136,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 10,
+            "mean": 1.6294649,
+            "se": 0.00777754,
+            "rhat": 1.00974,
+            "ess": 402.28,
+            "ess_raw": 402.28,
+            "tau_int_raw": 15.9093,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 11,
+            "mean": 1.691927,
+            "se": 0.00626568,
+            "rhat": 1.0113419,
+            "ess": 444.536,
+            "ess_raw": 444.536,
+            "tau_int_raw": 14.397,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 12,
+            "mean": 1.7885217,
+            "se": 0.00450201,
+            "rhat": 1.0081337,
+            "ess": 430.794,
+            "ess_raw": 430.794,
+            "tau_int_raw": 14.8563,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 13,
+            "mean": 1.8639043,
+            "se": 0.00258701,
+            "rhat": 1.0066652,
+            "ess": 600.021,
+            "ess_raw": 600.021,
+            "tau_int_raw": 10.6663,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 14,
+            "mean": 1.9342938,
+            "se": 0.00152075,
+            "rhat": 1.0036363,
+            "ess": 727.813,
+            "ess_raw": 727.813,
+            "tau_int_raw": 8.79347,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 15,
+            "mean": 1.9997144,
+            "se": 0.00165859,
+            "rhat": 1.0058974,
+            "ess": 974.312,
+            "ess_raw": 974.312,
+            "tau_int_raw": 6.56873,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 16,
+            "mean": 2.0685608,
+            "se": 0.0009531,
+            "rhat": 1.0017753,
+            "ess": 2492.76,
+            "ess_raw": 2492.76,
+            "tau_int_raw": 2.56744,
+            "stan_cap_hit": false,
+            "stuck": false
+          }
+        ],
+        "lam9_over_lam8_ratio": 3.2074,
+        "ds_delta_max": 1.29008,
+        "ds_DM_shifted_max": 1.67482
+      }
+    },
+    {
+      "suite": "A",
+      "row_id": "A3_4d_N4_g2m1_cond",
+      "kind": "4d_slice",
+      "N": 4,
+      "L": 1,
+      "steps": 3800,
+      "burn": 600,
+      "dt": 0.002,
+      "n_leap_base": 24,
+      "g2": -1.0,
+      "n_s": 0.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": false,
+      "mu_f": 0.05,
+      "d_grav_exact": 120,
+      "init_tau2_per_chain": [
+        0.13299,
+        0.72437,
+        0.098404,
+        0.61227
+      ],
+      "acc_rate": 0.974063,
+      "chain_accepts": [
+        0.972187,
+        0.975,
+        0.9775,
+        0.971562
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 0.471563,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 1.00925,
+        "se_j16": 0.0130444,
+        "df": 15
+      },
+      "g2_plus_2tau2": -0.0123703,
+      "observables": {
+        "tau2": {
+          "mean": 0.49381484,
+          "se": 0.000134406,
+          "rhat": 1.0003495,
+          "ess": 4546.92,
+          "ess_raw": 4546.92,
+          "tau_int_raw": 2.81509,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 0.25175743,
+          "se": 0.000135331,
+          "rhat": 1.0003608,
+          "ess": 4443.59,
+          "ess_raw": 4443.59,
+          "tau_int_raw": 2.88055,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.5899863,
+          "se": 0.000195251,
+          "rhat": 1.0004974,
+          "ess": 4416.1,
+          "ess_raw": 4416.1,
+          "tau_int_raw": 2.89848,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 119.19383,
+          "se": 1.70957,
+          "rhat": 1.0003633,
+          "ess": 4301.23,
+          "ess_raw": 4301.23,
+          "tau_int_raw": 2.97589,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      },
+      "geom_diagnostics": {
+        "observables": {
+          "tau4_over_tau2_sq": {
+            "mean": 1.0321104,
+            "se": 8.59317e-05,
+            "rhat": 1.000102,
+            "ess": 3131.29,
+            "ess_raw": 3131.29,
+            "tau_int_raw": 4.08777,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "C_all": {
+            "mean": 0.090011263,
+            "se": 0.00216141,
+            "rhat": 1.0098474,
+            "ess": 265.221,
+            "ess_raw": 265.221,
+            "tau_int_raw": 48.2617,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam1_delta": {
+            "mean": 0.014235511,
+            "se": 0.000180533,
+            "rhat": 1.0042314,
+            "ess": 547.115,
+            "ess_raw": 547.115,
+            "tau_int_raw": 23.3955,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam1_over_tau2": {
+            "mean": 0.02884468,
+            "se": 0.000365014,
+            "rhat": 1.0042645,
+            "ess": 555.176,
+            "ess_raw": 555.176,
+            "tau_int_raw": 23.0557,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam8_over_tau2": {
+            "mean": 0.3667291,
+            "se": 0.0122132,
+            "rhat": 1.0113529,
+            "ess": 260.845,
+            "ess_raw": 260.845,
+            "tau_int_raw": 49.0713,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam9_over_tau2": {
+            "mean": 1.608779,
+            "se": 0.0117907,
+            "rhat": 1.0114122,
+            "ess": 257.973,
+            "ess_raw": 257.973,
+            "tau_int_raw": 49.6177,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "r_gap": {
+            "mean": 0.66997119,
+            "se": 0.000599749,
+            "rhat": 0.99978861,
+            "ess": 12054.5,
+            "ess_raw": 12054.5,
+            "tau_int_raw": 1.06184,
+            "stan_cap_hit": false,
+            "stuck": false
+          }
+        },
+        "row_max_primary_and_all_geom_rhat": 1.0114122,
+        "row_min_all_geom_ess": 221.926,
+        "eigs_Del_over_tau2_all16": [
+          2.1566e-16,
+          0.028845,
+          0.060704,
+          0.092012,
+          0.13808,
+          0.2098,
+          0.23962,
+          0.36673,
+          1.6088,
+          1.7225,
+          1.7681,
+          1.8447,
+          1.9031,
+          1.9563,
+          2.0054,
+          2.0554
+        ],
+        "eigs_Del_over_tau2_all16_stats": [
+          {
+            "mode": 1,
+            "mean": 0.0,
+            "se": 0.0,
+            "rhat": null,
+            "ess": null,
+            "ess_raw": null,
+            "tau_int_raw": null,
+            "stan_cap_hit": false,
+            "structural_zero": true,
+            "stuck": false
+          },
+          {
+            "mode": 2,
+            "mean": 0.02884468,
+            "se": 0.000365014,
+            "rhat": 1.0042645,
+            "ess": 555.176,
+            "ess_raw": 555.176,
+            "tau_int_raw": 23.0557,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 3,
+            "mean": 0.060703587,
+            "se": 0.00137828,
+            "rhat": 1.0088214,
+            "ess": 479.701,
+            "ess_raw": 479.701,
+            "tau_int_raw": 26.6833,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 4,
+            "mean": 0.092011959,
+            "se": 0.00332217,
+            "rhat": 1.008568,
+            "ess": 304.605,
+            "ess_raw": 304.605,
+            "tau_int_raw": 42.0216,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 5,
+            "mean": 0.13808289,
+            "se": 0.0056652,
+            "rhat": 1.0070406,
+            "ess": 269.013,
+            "ess_raw": 269.013,
+            "tau_int_raw": 47.5813,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 6,
+            "mean": 0.20979539,
+            "se": 0.00833406,
+            "rhat": 1.009571,
+            "ess": 253.38,
+            "ess_raw": 253.38,
+            "tau_int_raw": 50.517,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 7,
+            "mean": 0.23962311,
+            "se": 0.0108188,
+            "rhat": 1.0108521,
+            "ess": 221.926,
+            "ess_raw": 221.926,
+            "tau_int_raw": 57.6768,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 8,
+            "mean": 0.3667291,
+            "se": 0.0122132,
+            "rhat": 1.0113529,
+            "ess": 260.845,
+            "ess_raw": 260.845,
+            "tau_int_raw": 49.0713,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 9,
+            "mean": 1.608779,
+            "se": 0.0117907,
+            "rhat": 1.0114122,
+            "ess": 257.973,
+            "ess_raw": 257.973,
+            "tau_int_raw": 49.6177,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 10,
+            "mean": 1.7225159,
+            "se": 0.00979422,
+            "rhat": 1.0113559,
+            "ess": 226.567,
+            "ess_raw": 226.567,
+            "tau_int_raw": 56.4954,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 11,
+            "mean": 1.7680561,
+            "se": 0.0078949,
+            "rhat": 1.0096373,
+            "ess": 252.702,
+            "ess_raw": 252.702,
+            "tau_int_raw": 50.6526,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 12,
+            "mean": 1.8446961,
+            "se": 0.0054953,
+            "rhat": 1.0082018,
+            "ess": 268.839,
+            "ess_raw": 268.839,
+            "tau_int_raw": 47.6122,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 13,
+            "mean": 1.9031088,
+            "se": 0.00327123,
+            "rhat": 1.0076855,
+            "ess": 307.746,
+            "ess_raw": 307.746,
+            "tau_int_raw": 41.5927,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 14,
+            "mean": 1.9562685,
+            "se": 0.00172238,
+            "rhat": 1.0096422,
+            "ess": 396.226,
+            "ess_raw": 396.226,
+            "tau_int_raw": 32.3048,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 15,
+            "mean": 2.0054342,
+            "se": 0.0013534,
+            "rhat": 1.0028734,
+            "ess": 781.109,
+            "ess_raw": 781.109,
+            "tau_int_raw": 16.387,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 16,
+            "mean": 2.0553507,
+            "se": 0.000773334,
+            "rhat": 1.0009947,
+            "ess": 1963.24,
+            "ess_raw": 1963.24,
+            "tau_int_raw": 6.51985,
+            "stan_cap_hit": false,
+            "stuck": false
+          }
+        ],
+        "lam9_over_lam8_ratio": 4.3868,
+        "ds_delta_max": 1.2318,
+        "ds_DM_shifted_max": 1.71289
+      }
+    },
+    {
+      "suite": "A",
+      "row_id": "A4_4d_N4_g2m2_flat",
+      "kind": "4d_slice",
+      "N": 4,
+      "L": 1,
+      "steps": 5800,
+      "burn": 1000,
+      "dt": 0.0023,
+      "n_leap_base": 36,
+      "g2": -2.0,
+      "n_s": 0.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": false,
+      "mu_f": 0.05,
+      "d_grav_exact": 120,
+      "init_tau2_per_chain": [
+        0.10876,
+        1.4741,
+        0.093872,
+        1.3271
+      ],
+      "acc_rate": 0.957083,
+      "chain_accepts": [
+        0.955208,
+        0.959792,
+        0.955417,
+        0.957917
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 0.453519,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 0.975017,
+        "se_j16": 0.0136408,
+        "df": 15
+      },
+      "g2_plus_2tau2": -0.0060555,
+      "observables": {
+        "tau2": {
+          "mean": 0.99697225,
+          "se": 0.000211671,
+          "rhat": 1.0024946,
+          "ess": 1772.06,
+          "ess_raw": 1772.06,
+          "tau_int_raw": 10.8348,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 1.0017613,
+          "se": 0.000417744,
+          "rhat": 1.0023372,
+          "ess": 1809.13,
+          "ess_raw": 1809.13,
+          "tau_int_raw": 10.6128,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.92171614,
+          "se": 0.000184519,
+          "rhat": 1.0028098,
+          "ess": 2213.94,
+          "ess_raw": 2213.94,
+          "tau_int_raw": 8.67231,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 117.69686,
+          "se": 5.07838,
+          "rhat": 1.0021769,
+          "ess": 1852.35,
+          "ess_raw": 1852.35,
+          "tau_int_raw": 10.3652,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      },
+      "geom_diagnostics": {
+        "observables": {
+          "tau4_over_tau2_sq": {
+            "mean": 1.0077779,
+            "se": 2.23672e-05,
+            "rhat": 1.0022263,
+            "ess": 2600.69,
+            "ess_raw": 2600.69,
+            "tau_int_raw": 7.38266,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "C_all": {
+            "mean": 0.054644863,
+            "se": 0.00135912,
+            "rhat": 1.0078424,
+            "ess": 493.791,
+            "ess_raw": 493.791,
+            "tau_int_raw": 38.8829,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam1_delta": {
+            "mean": 0.011447819,
+            "se": 0.000138301,
+            "rhat": 1.0068845,
+            "ess": 985.213,
+            "ess_raw": 985.213,
+            "tau_int_raw": 19.4882,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam1_over_tau2": {
+            "mean": 0.011484481,
+            "se": 0.000138997,
+            "rhat": 1.0067751,
+            "ess": 983.628,
+            "ess_raw": 983.628,
+            "tau_int_raw": 19.5196,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam8_over_tau2": {
+            "mean": 0.2002756,
+            "se": 0.00807239,
+            "rhat": 1.0114731,
+            "ess": 400.032,
+            "ess_raw": 400.032,
+            "tau_int_raw": 47.9962,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam9_over_tau2": {
+            "mean": 1.7862129,
+            "se": 0.00788585,
+            "rhat": 1.0116166,
+            "ess": 398.031,
+            "ess_raw": 398.031,
+            "tau_int_raw": 48.2375,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "r_gap": {
+            "mean": 0.67067308,
+            "se": 0.000493284,
+            "rhat": 1.0000553,
+            "ess": 17426.5,
+            "ess_raw": 17426.5,
+            "tau_int_raw": 1.10177,
+            "stan_cap_hit": false,
+            "stuck": false
+          }
+        },
+        "row_max_primary_and_all_geom_rhat": 1.018049,
+        "row_min_all_geom_ess": 284.109,
+        "eigs_Del_over_tau2_all16": [
+          2.2589e-16,
+          0.011484,
+          0.027883,
+          0.04199,
+          0.064997,
+          0.10489,
+          0.11676,
+          0.20028,
+          1.7862,
+          1.8598,
+          1.882,
+          1.9261,
+          1.9555,
+          1.9818,
+          2.0084,
+          2.0321
+        ],
+        "eigs_Del_over_tau2_all16_stats": [
+          {
+            "mode": 1,
+            "mean": 0.0,
+            "se": 0.0,
+            "rhat": null,
+            "ess": null,
+            "ess_raw": null,
+            "tau_int_raw": null,
+            "stan_cap_hit": false,
+            "structural_zero": true,
+            "stuck": false
+          },
+          {
+            "mode": 2,
+            "mean": 0.011484481,
+            "se": 0.000138997,
+            "rhat": 1.0067751,
+            "ess": 983.628,
+            "ess_raw": 983.628,
+            "tau_int_raw": 19.5196,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 3,
+            "mean": 0.027883355,
+            "se": 0.00111601,
+            "rhat": 1.0116007,
+            "ess": 396.768,
+            "ess_raw": 396.768,
+            "tau_int_raw": 48.391,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 4,
+            "mean": 0.041989692,
+            "se": 0.00221794,
+            "rhat": 1.0138897,
+            "ess": 339.836,
+            "ess_raw": 339.836,
+            "tau_int_raw": 56.4978,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 5,
+            "mean": 0.064996603,
+            "se": 0.00353892,
+            "rhat": 1.0163188,
+            "ess": 317.612,
+            "ess_raw": 317.612,
+            "tau_int_raw": 60.4511,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 6,
+            "mean": 0.10488846,
+            "se": 0.00583998,
+            "rhat": 1.0158523,
+            "ess": 319.643,
+            "ess_raw": 319.643,
+            "tau_int_raw": 60.0671,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 7,
+            "mean": 0.11675999,
+            "se": 0.00725037,
+            "rhat": 1.018049,
+            "ess": 284.164,
+            "ess_raw": 284.164,
+            "tau_int_raw": 67.5667,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 8,
+            "mean": 0.2002756,
+            "se": 0.00807239,
+            "rhat": 1.0114731,
+            "ess": 400.032,
+            "ess_raw": 400.032,
+            "tau_int_raw": 47.9962,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 9,
+            "mean": 1.7862129,
+            "se": 0.00788585,
+            "rhat": 1.0116166,
+            "ess": 398.031,
+            "ess_raw": 398.031,
+            "tau_int_raw": 48.2375,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 10,
+            "mean": 1.8597945,
+            "se": 0.00686549,
+            "rhat": 1.0178654,
+            "ess": 284.109,
+            "ess_raw": 284.109,
+            "tau_int_raw": 67.5797,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 11,
+            "mean": 1.8819533,
+            "se": 0.00561738,
+            "rhat": 1.0153269,
+            "ess": 321.317,
+            "ess_raw": 321.317,
+            "tau_int_raw": 59.754,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 12,
+            "mean": 1.9260725,
+            "se": 0.00348711,
+            "rhat": 1.0168339,
+            "ess": 313.862,
+            "ess_raw": 313.862,
+            "tau_int_raw": 61.1735,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 13,
+            "mean": 1.9554635,
+            "se": 0.00223594,
+            "rhat": 1.0143919,
+            "ess": 337.551,
+            "ess_raw": 337.551,
+            "tau_int_raw": 56.8803,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 14,
+            "mean": 1.9817884,
+            "se": 0.00121273,
+            "rhat": 1.0122773,
+            "ess": 396.498,
+            "ess_raw": 396.498,
+            "tau_int_raw": 48.424,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 15,
+            "mean": 2.0083596,
+            "se": 0.000507014,
+            "rhat": 1.0033399,
+            "ess": 1443.49,
+            "ess_raw": 1443.49,
+            "tau_int_raw": 13.3011,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 16,
+            "mean": 2.0320771,
+            "se": 0.000294338,
+            "rhat": 1.0007619,
+            "ess": 3462.87,
+            "ess_raw": 3462.87,
+            "tau_int_raw": 5.54454,
+            "stan_cap_hit": false,
+            "stuck": false
+          }
+        ],
+        "lam9_over_lam8_ratio": 8.9188,
+        "ds_delta_max": 1.18907,
+        "ds_DM_shifted_max": 1.73973
+      }
+    },
+    {
+      "suite": "A",
+      "row_id": "A5_4d_N4_g2m2_adj600",
+      "kind": "4d_slice",
+      "N": 4,
+      "L": 1,
+      "steps": 2200,
+      "burn": 600,
+      "dt": 0.0012,
+      "n_leap_base": 16,
+      "g2": -2.0,
+      "n_s": -600.0,
+      "m_s2": 0.05,
+      "lam_s": 0.0,
+      "with_ferm": false,
+      "mu_f": 0.05,
+      "d_grav_exact": 120,
+      "init_tau2_per_chain": [
+        0.1021,
+        1.4742,
+        0.095505,
+        1.2552
+      ],
+      "acc_rate": 0.990938,
+      "chain_accepts": [
+        0.989375,
+        0.99,
+        0.989375,
+        0.995
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 0.538279,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 0.847596,
+        "se_j16": 0.0274922,
+        "df": 15
+      },
+      "g2_plus_2tau2": 0.485538,
+      "observables": {
+        "tau2": {
+          "mean": 1.2427688,
+          "se": 5.32098e-05,
+          "rhat": 0.99948392,
+          "ess": 24359.6,
+          "ess_raw": 32889.7,
+          "tau_int_raw": 0.19459,
+          "stan_cap_hit": true,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 1.5835904,
+          "se": 0.000132298,
+          "rhat": 0.99945066,
+          "ess": 24359.6,
+          "ess_raw": 56261.0,
+          "tau_int_raw": 0.113756,
+          "stan_cap_hit": true,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.95848567,
+          "se": 0.000236261,
+          "rhat": 1.0020665,
+          "ess": 2331.17,
+          "ess_raw": 2331.17,
+          "tau_int_raw": 2.74541,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 121.04924,
+          "se": 1.94925,
+          "rhat": 0.99945708,
+          "ess": 24359.6,
+          "ess_raw": 49295.0,
+          "tau_int_raw": 0.129831,
+          "stan_cap_hit": true,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 0.05,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      },
+      "geom_diagnostics": {
+        "observables": {
+          "tau4_over_tau2_sq": {
+            "mean": 1.0252879,
+            "se": 4.4097e-05,
+            "rhat": 1.0005623,
+            "ess": 2974.93,
+            "ess_raw": 2974.93,
+            "tau_int_raw": 2.15131,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "C_all": {
+            "mean": 0.13093836,
+            "se": 7.17693e-05,
+            "rhat": 1.0016743,
+            "ess": 3647.81,
+            "ess_raw": 3647.81,
+            "tau_int_raw": 1.75448,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam1_delta": {
+            "mean": 0.052021651,
+            "se": 0.00010745,
+            "rhat": 1.0005899,
+            "ess": 2980.46,
+            "ess_raw": 2980.46,
+            "tau_int_raw": 2.14732,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam1_over_tau2": {
+            "mean": 0.041866052,
+            "se": 8.74997e-05,
+            "rhat": 1.0005883,
+            "ess": 2972.88,
+            "ess_raw": 2972.88,
+            "tau_int_raw": 2.1528,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam8_over_tau2": {
+            "mean": 0.9730355,
+            "se": 0.000412729,
+            "rhat": 1.0054634,
+            "ess": 1435.74,
+            "ess_raw": 1435.74,
+            "tau_int_raw": 4.45764,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam9_over_tau2": {
+            "mean": 1.0256099,
+            "se": 0.000412289,
+            "rhat": 1.0056332,
+            "ess": 1454.6,
+            "ess_raw": 1454.6,
+            "tau_int_raw": 4.39985,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "r_gap": {
+            "mean": 0.64837981,
+            "se": 0.00102562,
+            "rhat": 1.0002555,
+            "ess": 4476.33,
+            "ess_raw": 4476.33,
+            "tau_int_raw": 1.42974,
+            "stan_cap_hit": false,
+            "stuck": false
+          }
+        },
+        "row_max_primary_and_all_geom_rhat": 1.0071217,
+        "row_min_all_geom_ess": 852.779,
+        "eigs_Del_over_tau2_all16": [
+          1.8589e-16,
+          0.041866,
+          0.28428,
+          0.30186,
+          0.3156,
+          0.33529,
+          0.96295,
+          0.97304,
+          1.0256,
+          1.0359,
+          1.6459,
+          1.6797,
+          1.7021,
+          1.7356,
+          1.9595,
+          2.0009
+        ],
+        "eigs_Del_over_tau2_all16_stats": [
+          {
+            "mode": 1,
+            "mean": 0.0,
+            "se": 0.0,
+            "rhat": null,
+            "ess": null,
+            "ess_raw": null,
+            "tau_int_raw": null,
+            "stan_cap_hit": false,
+            "structural_zero": true,
+            "stuck": false
+          },
+          {
+            "mode": 2,
+            "mean": 0.041866052,
+            "se": 8.74997e-05,
+            "rhat": 1.0005883,
+            "ess": 2972.88,
+            "ess_raw": 2972.88,
+            "tau_int_raw": 2.1528,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 3,
+            "mean": 0.28428406,
+            "se": 0.000213377,
+            "rhat": 1.0012827,
+            "ess": 2372.8,
+            "ess_raw": 2372.8,
+            "tau_int_raw": 2.69723,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 4,
+            "mean": 0.30186208,
+            "se": 0.000107098,
+            "rhat": 1.0010787,
+            "ess": 4297.55,
+            "ess_raw": 4297.55,
+            "tau_int_raw": 1.48922,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 5,
+            "mean": 0.31560252,
+            "se": 0.000105505,
+            "rhat": 1.0009008,
+            "ess": 4703.76,
+            "ess_raw": 4703.76,
+            "tau_int_raw": 1.36061,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 6,
+            "mean": 0.33529162,
+            "se": 0.000307093,
+            "rhat": 1.0028663,
+            "ess": 1736.4,
+            "ess_raw": 1736.4,
+            "tau_int_raw": 3.68579,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 7,
+            "mean": 0.96294615,
+            "se": 0.000603411,
+            "rhat": 1.0071217,
+            "ess": 860.355,
+            "ess_raw": 860.355,
+            "tau_int_raw": 7.43879,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 8,
+            "mean": 0.9730355,
+            "se": 0.000412729,
+            "rhat": 1.0054634,
+            "ess": 1435.74,
+            "ess_raw": 1435.74,
+            "tau_int_raw": 4.45764,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 9,
+            "mean": 1.0256099,
+            "se": 0.000412289,
+            "rhat": 1.0056332,
+            "ess": 1454.6,
+            "ess_raw": 1454.6,
+            "tau_int_raw": 4.39985,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 10,
+            "mean": 1.0358814,
+            "se": 0.000604727,
+            "rhat": 1.0070418,
+            "ess": 852.779,
+            "ess_raw": 852.779,
+            "tau_int_raw": 7.50487,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 11,
+            "mean": 1.6458683,
+            "se": 0.000440332,
+            "rhat": 1.004239,
+            "ess": 1598.41,
+            "ess_raw": 1598.41,
+            "tau_int_raw": 4.00398,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 12,
+            "mean": 1.6796831,
+            "se": 0.000140276,
+            "rhat": 1.0008762,
+            "ess": 4722.87,
+            "ess_raw": 4722.87,
+            "tau_int_raw": 1.35511,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 13,
+            "mean": 1.7020753,
+            "se": 0.000142179,
+            "rhat": 1.0010666,
+            "ess": 4244.27,
+            "ess_raw": 4244.27,
+            "tau_int_raw": 1.50792,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 14,
+            "mean": 1.7355946,
+            "se": 0.000339871,
+            "rhat": 1.0030181,
+            "ess": 2398.07,
+            "ess_raw": 2398.07,
+            "tau_int_raw": 2.66881,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 15,
+            "mean": 1.9594807,
+            "se": 0.000285841,
+            "rhat": 1.0008338,
+            "ess": 2231.96,
+            "ess_raw": 2231.96,
+            "tau_int_raw": 2.86744,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 16,
+            "mean": 2.0009186,
+            "se": 0.000260083,
+            "rhat": 1.0002337,
+            "ess": 2556.02,
+            "ess_raw": 2556.02,
+            "tau_int_raw": 2.50389,
+            "stan_cap_hit": false,
+            "stuck": false
+          }
+        ],
+        "lam9_over_lam8_ratio": 1.054,
+        "ds_delta_max": 1.29333,
+        "ds_DM_shifted_max": 1.6363
+      }
+    },
+    {
+      "suite": "A",
+      "row_id": "A6_4d_N4_g2m2_SO10_lock",
+      "kind": "4d_slice",
+      "N": 4,
+      "L": 1,
+      "steps": 4600,
+      "burn": 1000,
+      "dt": 0.0022,
+      "n_leap_base": 32,
+      "g2": -2.0,
+      "n_s": 602.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": false,
+      "mu_f": 0.05,
+      "d_grav_exact": 120,
+      "init_tau2_per_chain": [
+        0.089675,
+        1.4758,
+        0.091153,
+        1.6138
+      ],
+      "acc_rate": 0.940972,
+      "chain_accepts": [
+        0.945556,
+        0.9375,
+        0.938056,
+        0.942778
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 0.735652,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 1.24747,
+        "se_j16": 0.0475442,
+        "df": 15
+      },
+      "g2_plus_2tau2": -0.297282,
+      "observables": {
+        "tau2": {
+          "mean": 0.85135903,
+          "se": 4.11736e-05,
+          "rhat": 0.99976592,
+          "ess": 59880.4,
+          "ess_raw": 84078.6,
+          "tau_int_raw": 0.171268,
+          "stan_cap_hit": true,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 0.73131565,
+          "se": 7.01977e-05,
+          "rhat": 0.99977388,
+          "ess": 59880.4,
+          "ess_raw": 85437.8,
+          "tau_int_raw": 0.168544,
+          "stan_cap_hit": true,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.8472685,
+          "se": 9.85953e-05,
+          "rhat": 0.99993899,
+          "ess": 8853.91,
+          "ess_raw": 8853.91,
+          "tau_int_raw": 1.6264,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 120.56814,
+          "se": 0.772295,
+          "rhat": 0.999769,
+          "ess": 59880.4,
+          "ess_raw": 95185.9,
+          "tau_int_raw": 0.151283,
+          "stan_cap_hit": true,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      },
+      "geom_diagnostics": {
+        "observables": {
+          "tau4_over_tau2_sq": {
+            "mean": 1.0088364,
+            "se": 1.96914e-05,
+            "rhat": 1.0002433,
+            "ess": 4767.04,
+            "ess_raw": 4767.04,
+            "tau_int_raw": 3.02074,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "C_all": {
+            "mean": 0.0062604977,
+            "se": 0.000212999,
+            "rhat": 1.0244817,
+            "ess": 130.298,
+            "ess_raw": 130.298,
+            "tau_int_raw": 110.516,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam1_delta": {
+            "mean": 0.0046213091,
+            "se": 2.86845e-05,
+            "rhat": 1.0034645,
+            "ess": 1236.93,
+            "ess_raw": 1236.93,
+            "tau_int_raw": 11.6418,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam1_over_tau2": {
+            "mean": 0.0054294985,
+            "se": 3.3778e-05,
+            "rhat": 1.0034599,
+            "ess": 1240.68,
+            "ess_raw": 1240.68,
+            "tau_int_raw": 11.6065,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam8_over_tau2": {
+            "mean": 0.021717542,
+            "se": 0.000235485,
+            "rhat": 1.0045263,
+            "ess": 730.424,
+            "ess_raw": 730.424,
+            "tau_int_raw": 19.7146,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "lam9_over_tau2": {
+            "mean": 1.9308701,
+            "se": 0.000940689,
+            "rhat": 1.009179,
+            "ess": 413.466,
+            "ess_raw": 413.466,
+            "tau_int_raw": 34.8276,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          "r_gap": {
+            "mean": 0.66921523,
+            "se": 0.000578424,
+            "rhat": 1.0000804,
+            "ess": 12924.0,
+            "ess_raw": 12924.0,
+            "tau_int_raw": 1.11421,
+            "stan_cap_hit": false,
+            "stuck": false
+          }
+        },
+        "row_max_primary_and_all_geom_rhat": 1.0244817,
+        "row_min_all_geom_ess": 130.298,
+        "eigs_Del_over_tau2_all16": [
+          2.6989e-16,
+          0.0054295,
+          0.007227,
+          0.0090684,
+          0.011219,
+          0.013787,
+          0.01679,
+          0.021718,
+          1.9309,
+          1.9349,
+          1.9734,
+          1.9772,
+          2.0009,
+          2.0047,
+          2.0444,
+          2.0484
+        ],
+        "eigs_Del_over_tau2_all16_stats": [
+          {
+            "mode": 1,
+            "mean": 0.0,
+            "se": 0.0,
+            "rhat": null,
+            "ess": null,
+            "ess_raw": null,
+            "tau_int_raw": null,
+            "stan_cap_hit": false,
+            "structural_zero": true,
+            "stuck": false
+          },
+          {
+            "mode": 2,
+            "mean": 0.0054294985,
+            "se": 3.3778e-05,
+            "rhat": 1.0034599,
+            "ess": 1240.68,
+            "ess_raw": 1240.68,
+            "tau_int_raw": 11.6065,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 3,
+            "mean": 0.0072269737,
+            "se": 4.99258e-05,
+            "rhat": 1.0042634,
+            "ess": 947.715,
+            "ess_raw": 947.715,
+            "tau_int_raw": 15.1944,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 4,
+            "mean": 0.0090684105,
+            "se": 5.97136e-05,
+            "rhat": 1.0032613,
+            "ess": 1083.96,
+            "ess_raw": 1083.96,
+            "tau_int_raw": 13.2846,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 5,
+            "mean": 0.011218821,
+            "se": 8.88349e-05,
+            "rhat": 1.0033094,
+            "ess": 894.678,
+            "ess_raw": 894.678,
+            "tau_int_raw": 16.0952,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 6,
+            "mean": 0.01378661,
+            "se": 0.000108352,
+            "rhat": 1.0043078,
+            "ess": 932.407,
+            "ess_raw": 932.407,
+            "tau_int_raw": 15.4439,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 7,
+            "mean": 0.016789891,
+            "se": 0.000174,
+            "rhat": 1.0095879,
+            "ess": 654.051,
+            "ess_raw": 654.051,
+            "tau_int_raw": 22.0166,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 8,
+            "mean": 0.021717542,
+            "se": 0.000235485,
+            "rhat": 1.0045263,
+            "ess": 730.424,
+            "ess_raw": 730.424,
+            "tau_int_raw": 19.7146,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 9,
+            "mean": 1.9308701,
+            "se": 0.000940689,
+            "rhat": 1.009179,
+            "ess": 413.466,
+            "ess_raw": 413.466,
+            "tau_int_raw": 34.8276,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 10,
+            "mean": 1.9348996,
+            "se": 0.000788021,
+            "rhat": 1.0077761,
+            "ess": 554.018,
+            "ess_raw": 554.018,
+            "tau_int_raw": 25.9919,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 11,
+            "mean": 1.973387,
+            "se": 0.000234973,
+            "rhat": 1.0016487,
+            "ess": 2110.33,
+            "ess_raw": 2110.33,
+            "tau_int_raw": 6.82359,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 12,
+            "mean": 1.9771774,
+            "se": 0.000168021,
+            "rhat": 1.0006342,
+            "ess": 3736.03,
+            "ess_raw": 3736.03,
+            "tau_int_raw": 3.85436,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 13,
+            "mean": 2.0008654,
+            "se": 0.000155314,
+            "rhat": 1.0004842,
+            "ess": 4388.56,
+            "ess_raw": 4388.56,
+            "tau_int_raw": 3.28126,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 14,
+            "mean": 2.0047221,
+            "se": 0.000184341,
+            "rhat": 1.0013724,
+            "ess": 3126.93,
+            "ess_raw": 3126.93,
+            "tau_int_raw": 4.60515,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 15,
+            "mean": 2.0443967,
+            "se": 0.000778623,
+            "rhat": 1.0076501,
+            "ess": 572.71,
+            "ess_raw": 572.71,
+            "tau_int_raw": 25.1436,
+            "stan_cap_hit": false,
+            "stuck": false
+          },
+          {
+            "mode": 16,
+            "mean": 2.0484439,
+            "se": 0.000886683,
+            "rhat": 1.008917,
+            "ess": 448.279,
+            "ess_raw": 448.279,
+            "tau_int_raw": 32.1229,
+            "stan_cap_hit": false,
+            "stuck": false
+          }
+        ],
+        "lam9_over_lam8_ratio": 88.908,
+        "ds_delta_max": 1.1848,
+        "ds_DM_shifted_max": 1.72454
+      }
+    },
+    {
+      "suite": "B",
+      "row_id": "B1_4d_N4_pure_g2m1",
+      "kind": "4d_slice",
+      "N": 4,
+      "L": 1,
+      "steps": 2400,
+      "burn": 400,
+      "dt": 0.002,
+      "n_leap_base": 12,
+      "g2": -1.0,
+      "n_s": 0.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": false,
+      "mu_f": 0.05,
+      "d_grav_exact": 120,
+      "init_tau2_per_chain": [
+        0.10805,
+        0.70556,
+        0.10187,
+        0.70905
+      ],
+      "acc_rate": 0.98375,
+      "chain_accepts": [
+        0.9905,
+        0.9855,
+        0.9825,
+        0.9765
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 0.281236,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 1.02295,
+        "se_j16": 0.0257826,
+        "df": 15
+      },
+      "g2_plus_2tau2": -0.0124319,
+      "observables": {
+        "tau2": {
+          "mean": 0.49378403,
+          "se": 5.1632e-05,
+          "rhat": 0.99965017,
+          "ess": 31224.7,
+          "ess_raw": 47508.1,
+          "tau_int_raw": 0.168393,
+          "stan_cap_hit": true,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 0.25178211,
+          "se": 5.12984e-05,
+          "rhat": 0.9995748,
+          "ess": 31224.7,
+          "ess_raw": 61039.6,
+          "tau_int_raw": 0.131063,
+          "stan_cap_hit": true,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.58966631,
+          "se": 0.000199997,
+          "rhat": 1.0001306,
+          "ess": 4357.14,
+          "ess_raw": 4357.14,
+          "tau_int_raw": 1.83607,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 120.17901,
+          "se": 0.636511,
+          "rhat": 0.9995406,
+          "ess": 31224.7,
+          "ess_raw": 44268.9,
+          "tau_int_raw": 0.180714,
+          "stan_cap_hit": true,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      }
+    },
+    {
+      "suite": "B",
+      "row_id": "B2_4d_N4_SO10_m106",
+      "kind": "4d_slice",
+      "N": 4,
+      "L": 1,
+      "steps": 2400,
+      "burn": 400,
+      "dt": 0.003,
+      "n_leap_base": 12,
+      "g2": -1.06,
+      "n_s": 602.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": false,
+      "mu_f": 0.05,
+      "d_grav_exact": 120,
+      "init_tau2_per_chain": [
+        0.084783,
+        0.9296,
+        0.089031,
+        0.77409
+      ],
+      "acc_rate": 0.978,
+      "chain_accepts": [
+        0.9805,
+        0.9775,
+        0.9755,
+        0.9785
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 0.168153,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 1.62123,
+        "se_j16": 0.0283,
+        "df": 15
+      },
+      "g2_plus_2tau2": -0.545151,
+      "observables": {
+        "tau2": {
+          "mean": 0.25742447,
+          "se": 0.000105092,
+          "rhat": 0.99977663,
+          "ess": 11945.4,
+          "ess_raw": 11945.4,
+          "tau_int_raw": 0.669714,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 0.072612997,
+          "se": 4.87054e-05,
+          "rhat": 1.0000281,
+          "ess": 15028.8,
+          "ess_raw": 15028.8,
+          "tau_int_raw": 0.532311,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.36336068,
+          "se": 0.000404973,
+          "rhat": 1.0017575,
+          "ess": 2736.79,
+          "ess_raw": 2736.79,
+          "tau_int_raw": 2.92313,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 119.88962,
+          "se": 0.656426,
+          "rhat": 1.0012698,
+          "ess": 6174.79,
+          "ess_raw": 6174.79,
+          "tau_int_raw": 1.29559,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      }
+    },
+    {
+      "suite": "B",
+      "row_id": "B3_4d_N4_SO10_phi4",
+      "kind": "4d_slice",
+      "N": 4,
+      "L": 1,
+      "steps": 2400,
+      "burn": 400,
+      "dt": 0.0022,
+      "n_leap_base": 12,
+      "g2": -1.0,
+      "n_s": 602.0,
+      "m_s2": 0.0,
+      "lam_s": 2.0,
+      "with_ferm": false,
+      "mu_f": 0.05,
+      "d_grav_exact": 120,
+      "init_tau2_per_chain": [
+        0.094674,
+        0.69167,
+        0.086915,
+        0.60094
+      ],
+      "acc_rate": 0.98375,
+      "chain_accepts": [
+        0.988,
+        0.982,
+        0.98,
+        0.985
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 0.551207,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 1.35277,
+        "se_j16": 0.020164,
+        "df": 15
+      },
+      "g2_plus_2tau2": -0.449568,
+      "observables": {
+        "tau2": {
+          "mean": 0.27521623,
+          "se": 0.000113438,
+          "rhat": 0.99996273,
+          "ess": 8554.99,
+          "ess_raw": 8554.99,
+          "tau_int_raw": 0.935127,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 0.082540398,
+          "se": 5.66046e-05,
+          "rhat": 0.99986715,
+          "ess": 10680.4,
+          "ess_raw": 10680.4,
+          "tau_int_raw": 0.749033,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.38032812,
+          "se": 0.000289361,
+          "rhat": 1.0002436,
+          "ess": 4546.34,
+          "ess_raw": 4546.34,
+          "tau_int_raw": 1.75966,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 120.27288,
+          "se": 0.495059,
+          "rhat": 0.99986489,
+          "ess": 15103.1,
+          "ess_raw": 15103.1,
+          "tau_int_raw": 0.529694,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.3015396,
+          "se": 3.08933e-05,
+          "rhat": 1.0003452,
+          "ess": 11617.0,
+          "ess_raw": 11617.0,
+          "tau_int_raw": 0.688648,
+          "stan_cap_hit": false,
+          "stuck": false
+        }
+      }
+    },
+    {
+      "suite": "B",
+      "row_id": "B4_4d_N4_SO10_dg002",
+      "kind": "4d_slice",
+      "N": 4,
+      "L": 1,
+      "steps": 2400,
+      "burn": 400,
+      "dt": 0.003,
+      "n_leap_base": 12,
+      "g2": -1.04,
+      "n_s": 602.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": false,
+      "mu_f": 0.05,
+      "d_grav_exact": 120,
+      "init_tau2_per_chain": [
+        0.088581,
+        0.76252,
+        0.086167,
+        0.99034
+      ],
+      "acc_rate": 0.975125,
+      "chain_accepts": [
+        0.967,
+        0.98,
+        0.978,
+        0.9755
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 1.38788,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 1.80989,
+        "se_j16": 0.0364938,
+        "df": 15
+      },
+      "g2_plus_2tau2": -0.560234,
+      "observables": {
+        "tau2": {
+          "mean": 0.23988318,
+          "se": 0.000126283,
+          "rhat": 0.99975802,
+          "ess": 9235.32,
+          "ess_raw": 9235.32,
+          "tau_int_raw": 0.866239,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 0.063966149,
+          "se": 5.44439e-05,
+          "rhat": 0.99965024,
+          "ess": 11683.3,
+          "ess_raw": 11683.3,
+          "tau_int_raw": 0.684737,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.33860932,
+          "se": 0.000401605,
+          "rhat": 1.000447,
+          "ess": 3295.24,
+          "ess_raw": 3295.24,
+          "tau_int_raw": 2.42774,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 120.77699,
+          "se": 0.559839,
+          "rhat": 0.9996795,
+          "ess": 7855.06,
+          "ess_raw": 7855.06,
+          "tau_int_raw": 1.01845,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      }
+    },
+    {
+      "suite": "B",
+      "row_id": "B5_4d_N4_SO10_dg004",
+      "kind": "4d_slice",
+      "N": 4,
+      "L": 1,
+      "steps": 2400,
+      "burn": 400,
+      "dt": 0.003,
+      "n_leap_base": 12,
+      "g2": -1.02,
+      "n_s": 602.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": false,
+      "mu_f": 0.05,
+      "d_grav_exact": 120,
+      "init_tau2_per_chain": [
+        0.082389,
+        0.79036,
+        0.10979,
+        0.75526
+      ],
+      "acc_rate": 0.976625,
+      "chain_accepts": [
+        0.975,
+        0.9755,
+        0.9765,
+        0.9795
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 0.442362,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 1.96194,
+        "se_j16": 0.0363369,
+        "df": 15
+      },
+      "g2_plus_2tau2": -0.576667,
+      "observables": {
+        "tau2": {
+          "mean": 0.22166657,
+          "se": 0.000154293,
+          "rhat": 1.0000947,
+          "ess": 6706.91,
+          "ess_raw": 6706.91,
+          "tau_int_raw": 1.1928,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 0.055575735,
+          "se": 6.22195e-05,
+          "rhat": 0.99988696,
+          "ess": 8277.04,
+          "ess_raw": 8277.04,
+          "tau_int_raw": 0.966529,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.31175426,
+          "se": 0.000457193,
+          "rhat": 1.0011661,
+          "ess": 3111.65,
+          "ess_raw": 3111.65,
+          "tau_int_raw": 2.57098,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 120.22659,
+          "se": 0.512228,
+          "rhat": 0.99990623,
+          "ess": 8370.5,
+          "ess_raw": 8370.5,
+          "tau_int_raw": 0.955737,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      }
+    },
+    {
+      "suite": "B",
+      "row_id": "B6_4d_N4_SO10_dg006",
+      "kind": "4d_slice",
+      "N": 4,
+      "L": 1,
+      "steps": 2400,
+      "burn": 400,
+      "dt": 0.003,
+      "n_leap_base": 12,
+      "g2": -1.0,
+      "n_s": 602.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": false,
+      "mu_f": 0.05,
+      "d_grav_exact": 120,
+      "init_tau2_per_chain": [
+        0.079719,
+        0.77942,
+        0.084976,
+        0.94789
+      ],
+      "acc_rate": 0.976375,
+      "chain_accepts": [
+        0.972,
+        0.9785,
+        0.978,
+        0.977
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 1.73394,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 2.11288,
+        "se_j16": 0.0442943,
+        "df": 15
+      },
+      "g2_plus_2tau2": -0.596154,
+      "observables": {
+        "tau2": {
+          "mean": 0.20192302,
+          "se": 0.000211653,
+          "rhat": 1.0009915,
+          "ess": 3839.3,
+          "ess_raw": 3839.3,
+          "tau_int_raw": 2.08372,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 0.047227222,
+          "se": 7.3861e-05,
+          "rhat": 1.0004973,
+          "ess": 5200.4,
+          "ess_raw": 5200.4,
+          "tau_int_raw": 1.53834,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.28011872,
+          "se": 0.000624437,
+          "rhat": 1.0026265,
+          "ess": 2155.11,
+          "ess_raw": 2155.11,
+          "tau_int_raw": 3.71211,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 119.19338,
+          "se": 0.465194,
+          "rhat": 0.99992279,
+          "ess": 8425.98,
+          "ess_raw": 8425.98,
+          "tau_int_raw": 0.949445,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      }
+    },
+    {
+      "suite": "C",
+      "row_id": "C1_1d_TS_N2_L16_pure",
+      "kind": "1d_ts",
+      "N": 2,
+      "L": 16,
+      "steps": 2600,
+      "burn": 600,
+      "dt": 0.012,
+      "n_leap_base": 10,
+      "g2": -1.0,
+      "n_s": 0.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": false,
+      "mu_f": 0.25,
+      "d_grav_exact": 48,
+      "init_tau2_per_chain": [
+        0.0062657,
+        1.1645,
+        0.0034863,
+        0.63772
+      ],
+      "acc_rate": 0.931375,
+      "chain_accepts": [
+        0.9335,
+        0.9385,
+        0.9275,
+        0.926
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 0.369095,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 0.507253,
+        "se_j16": 0.00905579,
+        "df": 15
+      },
+      "g2_plus_2tau2": -0.502358,
+      "observables": {
+        "tau2": {
+          "mean": 0.24882076,
+          "se": 8.28911e-05,
+          "rhat": 1.0000952,
+          "ess": 6008.12,
+          "ess_raw": 6008.12,
+          "tau_int_raw": 1.33153,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 0.1251204,
+          "se": 8.20028e-05,
+          "rhat": 1.0001443,
+          "ess": 6113.07,
+          "ess_raw": 6113.07,
+          "tau_int_raw": 1.30867,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "structural_zero": true,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 48.367496,
+          "se": 0.995669,
+          "rhat": 1.0000754,
+          "ess": 6382.55,
+          "ess_raw": 6382.55,
+          "tau_int_raw": 1.25342,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      },
+      "timesliced_correlator": {
+        "estimator": "pooled_G_E(dt)=<tau2(0)tau2(dt)>-<tau2>^2; m_eff(0)=ln(G_E(0)/G_E(1)); 16-batch delete-one jackknife (df=15)",
+        "df": 15,
+        "G_E_mean": [
+          0.00064843109,
+          9.3249136e-06,
+          1.6274109e-06,
+          1.2793024e-06,
+          -3.4215795e-06
+        ],
+        "G_E_se_j16": [
+          4.19941e-06,
+          3.76089e-06,
+          1.66458e-06,
+          2.19982e-06,
+          3.26678e-06
+        ],
+        "m_eff_t0": 4.24187,
+        "m_eff_t0_se_j16": 0.394574,
+        "m_eff_t1": 1.7457,
+        "m_eff_t1_se_j16": 1.37984,
+        "script2_full_thermal_ref": {
+          "key": "Pure_gravity",
+          "tau2_mean_L16": 0.2487947887,
+          "z_tau2": 0.31332,
+          "G_E_L16_t0_to_4": [
+            0.0006452120017,
+            3.966894414e-06,
+            2.668047369e-08,
+            2.448392123e-09,
+            2.299359383e-09
+          ],
+          "z_G_E_t0_to_4": [
+            0.76656,
+            1.4247,
+            0.96164,
+            0.58044,
+            1.0481
+          ],
+          "max_z_G_E": 1.4247
+        }
+      }
+    },
+    {
+      "suite": "C",
+      "row_id": "C2_1d_TS_N2_L16_SO10",
+      "kind": "1d_ts",
+      "N": 2,
+      "L": 16,
+      "steps": 2600,
+      "burn": 600,
+      "dt": 0.009,
+      "n_leap_base": 10,
+      "g2": -1.0,
+      "n_s": 602.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": false,
+      "mu_f": 0.25,
+      "d_grav_exact": 48,
+      "init_tau2_per_chain": [
+        0.00029297,
+        0.0087541,
+        0.00013413,
+        0.020486
+      ],
+      "acc_rate": 0.952375,
+      "chain_accepts": [
+        0.96,
+        0.9525,
+        0.945,
+        0.952
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 0.185779,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 0.00170168,
+        "se_j16": 5.45933e-05,
+        "df": 15
+      },
+      "g2_plus_2tau2": -0.99637,
+      "observables": {
+        "tau2": {
+          "mean": 0.0018147703,
+          "se": 9.34676e-06,
+          "rhat": 0.99998397,
+          "ess": 1585.16,
+          "ess_raw": 1585.16,
+          "tau_int_raw": 5.04681,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 1.0952876e-05,
+          "se": 1.171e-07,
+          "rhat": 1.0005066,
+          "ess": 1744.06,
+          "ess_raw": 1744.06,
+          "tau_int_raw": 4.587,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "structural_zero": true,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 48.045834,
+          "se": 0.246713,
+          "rhat": 0.9999731,
+          "ess": 1584.34,
+          "ess_raw": 1584.34,
+          "tau_int_raw": 5.04941,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      },
+      "timesliced_correlator": {
+        "estimator": "pooled_G_E(dt)=<tau2(0)tau2(dt)>-<tau2>^2; m_eff(0)=ln(G_E(0)/G_E(1)); 16-batch delete-one jackknife (df=15)",
+        "df": 15,
+        "G_E_mean": [
+          2.1830467e-06,
+          2.4614993e-09,
+          -1.9394752e-09,
+          1.1688619e-08,
+          -1.4539958e-09
+        ],
+        "G_E_se_j16": [
+          3.02044e-08,
+          1.27326e-08,
+          1.15865e-08,
+          7.09091e-09,
+          1.17831e-08
+        ],
+        "m_eff_t0": null,
+        "m_eff_t0_se_j16": null,
+        "m_eff_t1": null,
+        "m_eff_t1_se_j16": null,
+        "script2_full_thermal_ref": {
+          "key": "SO10_602_collapsed",
+          "tau2_mean_L16": 0.001812989881,
+          "z_tau2": 0.19049,
+          "G_E_L16_t0_to_4": [
+            2.197989317e-06,
+            8.051340323e-11,
+            2.949244589e-15,
+            1.080322443e-19,
+            3.957272939e-24
+          ],
+          "z_G_E_t0_to_4": [
+            0.49472,
+            0.187,
+            0.16739,
+            1.6484,
+            0.1234
+          ],
+          "max_z_G_E": 1.6484
+        }
+      }
+    },
+    {
+      "suite": "C",
+      "row_id": "C3_4d_TS_N2_L12_pure",
+      "kind": "4d_ts",
+      "N": 2,
+      "L": 12,
+      "steps": 2400,
+      "burn": 400,
+      "dt": 0.004,
+      "n_leap_base": 10,
+      "g2": -1.0,
+      "n_s": 0.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": false,
+      "mu_f": 0.25,
+      "d_grav_exact": 288,
+      "init_tau2_per_chain": [
+        0.029317,
+        0.66143,
+        0.047412,
+        0.71875
+      ],
+      "acc_rate": 0.891125,
+      "chain_accepts": [
+        0.886,
+        0.8935,
+        0.892,
+        0.893
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 0.356128,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 0.927673,
+        "se_j16": 0.0434142,
+        "df": 15
+      },
+      "g2_plus_2tau2": -0.00469832,
+      "observables": {
+        "tau2": {
+          "mean": 0.49765084,
+          "se": 2.83871e-05,
+          "rhat": 0.9995321,
+          "ess": 31224.7,
+          "ess_raw": 46277.7,
+          "tau_int_raw": 0.172869,
+          "stan_cap_hit": true,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 0.25031754,
+          "se": 2.83348e-05,
+          "rhat": 0.99951346,
+          "ess": 31224.7,
+          "ess_raw": 44122.1,
+          "tau_int_raw": 0.181315,
+          "stan_cap_hit": true,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.66258593,
+          "se": 0.000123601,
+          "rhat": 1.0033695,
+          "ess": 1559.87,
+          "ess_raw": 1559.87,
+          "tau_int_raw": 5.12865,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 288.42215,
+          "se": 1.18539,
+          "rhat": 0.99958652,
+          "ess": 24679.5,
+          "ess_raw": 24679.5,
+          "tau_int_raw": 0.324156,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      },
+      "timesliced_correlator": {
+        "estimator": "pooled_G_E(dt)=<tau2(0)tau2(dt)>-<tau2>^2; m_eff(0)=ln(G_E(0)/G_E(1)); 16-batch delete-one jackknife (df=15)",
+        "df": 15,
+        "G_E_mean": [
+          0.00024615512,
+          3.357622e-05,
+          7.7343912e-07,
+          -3.1743849e-06,
+          -1.4360314e-06
+        ],
+        "G_E_se_j16": [
+          2.85877e-06,
+          1.80002e-06,
+          2.18607e-06,
+          2.14712e-06,
+          1.49047e-06
+        ],
+        "m_eff_t0": 1.99214,
+        "m_eff_t0_se_j16": 0.0443638,
+        "m_eff_t1": null,
+        "m_eff_t1_se_j16": null
+      }
+    },
+    {
+      "suite": "C",
+      "row_id": "C4_4d_TS_N2_L12_SO10_ferm",
+      "kind": "4d_ts",
+      "N": 2,
+      "L": 12,
+      "steps": 2400,
+      "burn": 400,
+      "dt": 0.0035,
+      "n_leap_base": 10,
+      "g2": -1.0,
+      "n_s": 602.0,
+      "m_s2": 1.0,
+      "lam_s": 0.0,
+      "with_ferm": true,
+      "mu_f": 0.25,
+      "d_grav_exact": 288,
+      "init_tau2_per_chain": [
+        0.052551,
+        0.79193,
+        0.018932,
+        0.84554
+      ],
+      "acc_rate": 0.918875,
+      "chain_accepts": [
+        0.9285,
+        0.9265,
+        0.906,
+        0.9145
+      ],
+      "divergences": 0,
+      "warmup_divergences": 0,
+      "virial_z_score": 0.859445,
+      "Xi_geom": {
+        "definition": "2*g4*N_F*L*d_V*N^2*Var(tau2_bar)",
+        "mean": 0.971167,
+        "se_j16": 0.0393618,
+        "df": 15
+      },
+      "g2_plus_2tau2": -0.170623,
+      "observables": {
+        "tau2": {
+          "mean": 0.41468853,
+          "se": 2.90457e-05,
+          "rhat": 0.99971662,
+          "ess": 31224.7,
+          "ess_raw": 32747.0,
+          "tau_int_raw": 0.244297,
+          "stan_cap_hit": true,
+          "stuck": false
+        },
+        "tau4": {
+          "mean": 0.17393109,
+          "se": 2.41935e-05,
+          "rhat": 0.99964793,
+          "ess": 31224.7,
+          "ess_raw": 31836.5,
+          "tau_int_raw": 0.251284,
+          "stan_cap_hit": true,
+          "stuck": false
+        },
+        "min_abs_D": {
+          "mean": 0.60441557,
+          "se": 0.000134811,
+          "rhat": 1.0037718,
+          "ess": 1377.47,
+          "ess_raw": 1377.47,
+          "tau_int_raw": 5.80775,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "virial": {
+          "mean": 288.95499,
+          "se": 1.11117,
+          "rhat": 0.99972744,
+          "ess": 22303.9,
+          "ess_raw": 22303.9,
+          "tau_int_raw": 0.358682,
+          "stan_cap_hit": false,
+          "stuck": false
+        },
+        "m_eff2": {
+          "mean": 1.0,
+          "se": 0.0,
+          "rhat": null,
+          "ess": null,
+          "ess_raw": null,
+          "tau_int_raw": null,
+          "stan_cap_hit": false,
+          "constant_param": true,
+          "stuck": false
+        }
+      },
+      "timesliced_correlator": {
+        "estimator": "pooled_G_E(dt)=<tau2(0)tau2(dt)>-<tau2>^2; m_eff(0)=ln(G_E(0)/G_E(1)); 16-batch delete-one jackknife (df=15)",
+        "df": 15,
+        "G_E_mean": [
+          0.00022321102,
+          3.5700569e-05,
+          7.8759452e-06,
+          1.9299345e-06,
+          -7.3674639e-07
+        ],
+        "G_E_se_j16": [
+          2.71473e-06,
+          2.11198e-06,
+          2.31882e-06,
+          1.50938e-06,
+          1.76807e-06
+        ],
+        "m_eff_t0": 1.83295,
+        "m_eff_t0_se_j16": 0.0541965,
+        "m_eff_t1": 1.51135,
+        "m_eff_t1_se_j16": 0.281782
+      }
+    }
+  ]
+}

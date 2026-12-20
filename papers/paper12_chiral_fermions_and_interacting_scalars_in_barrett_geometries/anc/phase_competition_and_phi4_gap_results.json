@@ -1,0 +1,517 @@
+{
+  "schema_version": "paper12.script2.v3",
+  "all_checks_passed": true,
+  "num_checks": 9,
+  "checks": [
+    {
+      "id": "thm41_sympy_universal_threshold",
+      "method": "(N_S/N_F)_crit = 2 d_V m_eff0^2 (-g2 + kappa_F <mu^{-2}>_F)",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "thm41_generator_t2_and_delta",
+      "method": "T_2/(2N) == d_V and Tr(Delta_D)/(2N) == 1 across all 14 generators of (1,0),(0,1),(2,0),(1,1),(4,0)",
+      "expected": 0.0,
+      "actual": 1.7763568394e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "id": "thm41_10_asymmetric_saddles",
+      "method": "Unconstrained (1,0) already has asymmetric pure-grav saddle (mean>0.3), further deepened (>3x) by prescribed kappa_F=1/4 determinant weight",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "thm41_10_traceless_fermion_and_phi4_lift",
+      "method": "Traceless (1,0) GUT602 lifted >10x by prescribed kappa_F=1/4 det weight (mu=0.25) and phi^4 (lam=10)",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "thm51_sympy_gap_and_massless_cure",
+      "method": "Unique positive root, m_{eff,0}^2(m2=0)=sqrt(lam), dG/dx > 1",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "id": "thm51_finite_NS_steepest_descent_quad",
+      "method": "Exact finite-N_S quadrature matches saddle action (<1e-3) & 1-loop action (<1e-5) at N_S=602",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0.001,
+      "passed": true
+    },
+    {
+      "id": "thm51_envelope_theorem_force",
+      "method": "Envelope-theorem gradient of phi^4 saddle action matches central FD on (2,0) at m_S^2=0",
+      "expected": 0.0,
+      "actual": 3.45385511258e-10,
+      "tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "id": "thm51_single_trace_equals_double_trace_at_origin",
+      "method": "Single-trace converges from non-isotropic start to (m_{eff,0}^2 - m_S^2) I_N at D_M = 0",
+      "expected": 0.0,
+      "actual": 8.881784197e-16,
+      "tolerance": 1e-13,
+      "passed": true
+    },
+    {
+      "id": "thm51_single_trace_ordering_regimes",
+      "method": "Single-trace dressing: uniform N=2, bulk>edge N=8, edge>center N=5, (2,0) N=4 (all residuals < 1e-13)",
+      "expected": true,
+      "actual": true,
+      "tolerance": 1e-13,
+      "passed": true
+    }
+  ],
+  "theorem_41_shielding_and_competition": {
+    "signature_shielding_table": [
+      {
+        "signature": "(1,0)",
+        "d_V": 1,
+        "n_H": 1,
+        "n_L": 0,
+        "num_generators": 1,
+        "pure_boson_threshold_g2m1_mS1": 2,
+        "SO10_602_over_96_below_threshold": false
+      },
+      {
+        "signature": "(0,1)",
+        "d_V": 1,
+        "n_H": 0,
+        "n_L": 1,
+        "num_generators": 1,
+        "pure_boson_threshold_g2m1_mS1": 2,
+        "SO10_602_over_96_below_threshold": false
+      },
+      {
+        "signature": "(2,0)",
+        "d_V": 2,
+        "n_H": 2,
+        "n_L": 0,
+        "num_generators": 2,
+        "pure_boson_threshold_g2m1_mS1": 4,
+        "SO10_602_over_96_below_threshold": false
+      },
+      {
+        "signature": "(1,1)",
+        "d_V": 2,
+        "n_H": 1,
+        "n_L": 1,
+        "num_generators": 2,
+        "pure_boson_threshold_g2m1_mS1": 4,
+        "SO10_602_over_96_below_threshold": false
+      },
+      {
+        "signature": "(4,0)",
+        "d_V": 4,
+        "n_H": 4,
+        "n_L": 4,
+        "num_generators": 8,
+        "pure_boson_threshold_g2m1_mS1": 8,
+        "SO10_602_over_96_below_threshold": true
+      }
+    ],
+    "total_generators_verified": 14,
+    "max_t2_rel_err": 1.7763568394e-15,
+    "max_delta_rel_err": 3.33066907388e-16,
+    "heavy_vs_light_fermion_contrast": [
+      {
+        "light_to_heavy_ratio_eps": 1.0,
+        "paper11_heavy_r": 1.0,
+        "paper12_light_inv_mu2_avg": 1.0,
+        "threshold_4d_g2m1_mS1_kF18": 9.0
+      },
+      {
+        "light_to_heavy_ratio_eps": 0.5,
+        "paper11_heavy_r": 0.657608695652,
+        "paper12_light_inv_mu2_avg": 3.625,
+        "threshold_4d_g2m1_mS1_kF18": 11.625
+      },
+      {
+        "light_to_heavy_ratio_eps": 0.2,
+        "paper11_heavy_r": 0.20253164557,
+        "paper12_light_inv_mu2_avg": 22.0,
+        "threshold_4d_g2m1_mS1_kF18": 30.0
+      },
+      {
+        "light_to_heavy_ratio_eps": 0.1,
+        "paper11_heavy_r": 0.143012391326,
+        "paper12_light_inv_mu2_avg": 87.625,
+        "threshold_4d_g2m1_mS1_kF18": 95.625
+      },
+      {
+        "light_to_heavy_ratio_eps": 0.01,
+        "paper11_heavy_r": 0.125175052488,
+        "paper12_light_inv_mu2_avg": 8750.125,
+        "threshold_4d_g2m1_mS1_kF18": 8758.125
+      }
+    ],
+    "unconstrained_10_asymmetric_saddles": {
+      "pure_grav_traceless": {
+        "converged": true,
+        "grad_norm_scaled": 6.23913265126e-17,
+        "F_eff_min": -10403.41095,
+        "tau2": 0.250177627805,
+        "spread": 0.859841716404,
+        "mean_H": 3.46944695195e-18,
+        "min_abs_D": 0.0,
+        "m_eff2": 1.0
+      },
+      "pure_grav_unconstrained": {
+        "converged": true,
+        "grad_norm_scaled": 3.35924521761e-16,
+        "F_eff_min": -20645.2152154,
+        "tau2": 0.494848495959,
+        "spread": 0.1302182541,
+        "mean_H": 0.350808990277,
+        "min_abs_D": 0.567172221792,
+        "m_eff2": 1.0
+      },
+      "ferm_traceless": {
+        "converged": true,
+        "grad_norm_scaled": 1.77698904075e-15,
+        "F_eff_min": 31468.1209639,
+        "tau2": 0.338576899277,
+        "spread": 1.13527297272,
+        "mean_H": 0.0,
+        "min_abs_D": 0.0,
+        "m_eff2": 1.0
+      },
+      "ferm_unconstrained": {
+        "converged": true,
+        "grad_norm_scaled": 7.51774517119e-15,
+        "F_eff_min": -9128.70890475,
+        "tau2": 0.672969319846,
+        "spread": 0.0994457301448,
+        "mean_H": 0.409713540591,
+        "min_abs_D": 0.718406954262,
+        "m_eff2": 1.0
+      },
+      "pure_F_eff_gap": 10241.8042654,
+      "ferm_F_eff_gap": 40596.8298686
+    },
+    "traceless_10_N32_competition": {
+      "pure_grav": {
+        "converged": true,
+        "grad_norm_scaled": 6.23913265126e-17,
+        "F_eff_min": -10403.41095,
+        "tau2": 0.250177627805,
+        "spread": 0.859841716404,
+        "mean_H": 3.46944695195e-18,
+        "min_abs_D": 0.0,
+        "m_eff2": 1.0
+      },
+      "SM4_gauss": {
+        "converged": true,
+        "grad_norm_scaled": 6.22190971403e-16,
+        "F_eff_min": -9990.92935728,
+        "tau2": 0.246683344151,
+        "spread": 0.855937121122,
+        "mean_H": 3.46944695195e-18,
+        "min_abs_D": 0.0,
+        "m_eff2": 1.0
+      },
+      "PS68_gauss": {
+        "converged": true,
+        "grad_norm_scaled": 4.73406739244e-17,
+        "F_eff_min": -4101.98785876,
+        "tau2": 0.185442280539,
+        "spread": 0.785650036004,
+        "mean_H": 1.04083408559e-17,
+        "min_abs_D": 0.0,
+        "m_eff2": 1.0
+      },
+      "Sig188_gauss": {
+        "converged": true,
+        "grad_norm_scaled": 2.1768777549e-16,
+        "F_eff_min": 2186.51668487,
+        "tau2": 0.0468191774754,
+        "spread": 0.519381941576,
+        "mean_H": 0.0,
+        "min_abs_D": 0.0,
+        "m_eff2": 1.0
+      },
+      "GUT602_gauss": {
+        "converged": true,
+        "grad_norm_scaled": 4.31488358298e-16,
+        "F_eff_min": 3967.60911748,
+        "tau2": 0.00237005823152,
+        "spread": 0.124637535061,
+        "mean_H": -8.67361737988e-19,
+        "min_abs_D": 0.0,
+        "m_eff2": 1.0
+      },
+      "GUT602_ferm_mu050": {
+        "converged": true,
+        "grad_norm_scaled": 1.0682053875e-16,
+        "F_eff_min": 37731.0835663,
+        "tau2": 0.00433349644063,
+        "spread": 0.168245856006,
+        "mean_H": 8.67361737988e-19,
+        "min_abs_D": 0.0,
+        "m_eff2": 1.0
+      },
+      "GUT602_ferm_mu025": {
+        "converged": true,
+        "grad_norm_scaled": 9.52248044442e-17,
+        "F_eff_min": 68331.3508611,
+        "tau2": 0.0352217328278,
+        "spread": 0.421786078564,
+        "mean_H": 0.0,
+        "min_abs_D": 0.0,
+        "m_eff2": 1.0
+      },
+      "GUT602_phi4_lam2": {
+        "converged": true,
+        "grad_norm_scaled": 1.68288538571e-15,
+        "F_eff_min": 139912.044183,
+        "tau2": 0.00847076876234,
+        "spread": 0.234916857565,
+        "mean_H": -8.67361737988e-19,
+        "min_abs_D": 0.0,
+        "m_eff2": 1.99719915006
+      },
+      "GUT602_phi4_lam10": {
+        "converged": true,
+        "grad_norm_scaled": 1.18738590856e-15,
+        "F_eff_min": 292644.247176,
+        "tau2": 0.0568086080002,
+        "spread": 0.548351771945,
+        "mean_H": 3.46944695195e-18,
+        "min_abs_D": 0.0,
+        "m_eff2": 3.67818882261
+      },
+      "GUT602_massless_phi4_lam10": {
+        "converged": true,
+        "grad_norm_scaled": 7.87902998754e-15,
+        "F_eff_min": 203108.519975,
+        "tau2": 0.035511720852,
+        "spread": 0.457566657499,
+        "mean_H": -1.73472347598e-18,
+        "min_abs_D": 0.0,
+        "m_eff2": 3.14484439344
+      }
+    }
+  },
+  "theorem_51_interacting_phi4_backreaction": {
+    "critical_lam_S_rescue_table": [
+      {
+        "signature": "1D: (1,0)/(0,1)",
+        "d_V": 1,
+        "m_S2": 0.0,
+        "lam_crit_Sig188": 0.958767361111,
+        "lam_crit_GUT602": 9.83083767361
+      },
+      {
+        "signature": "1D: (1,0)/(0,1)",
+        "d_V": 1,
+        "m_S2": 0.25,
+        "lam_crit_Sig188": 0.713975694444,
+        "lam_crit_GUT602": 9.04698350694
+      },
+      {
+        "signature": "1D: (1,0)/(0,1)",
+        "d_V": 1,
+        "m_S2": 1.0,
+        "lam_crit_Sig188": 0.0,
+        "lam_crit_GUT602": 6.69542100694
+      },
+      {
+        "signature": "2D: (2,0)/(1,1)",
+        "d_V": 2,
+        "m_S2": 0.0,
+        "lam_crit_Sig188": 0.239691840278,
+        "lam_crit_GUT602": 2.4577094184
+      },
+      {
+        "signature": "2D: (2,0)/(1,1)",
+        "d_V": 2,
+        "m_S2": 0.25,
+        "lam_crit_Sig188": 0.117296006944,
+        "lam_crit_GUT602": 2.06578233507
+      },
+      {
+        "signature": "2D: (2,0)/(1,1)",
+        "d_V": 2,
+        "m_S2": 1.0,
+        "lam_crit_Sig188": 0.0,
+        "lam_crit_GUT602": 0.890001085069
+      },
+      {
+        "signature": "4D: (4,0)/(0,4)",
+        "d_V": 4,
+        "m_S2": 0.0,
+        "lam_crit_Sig188": 0.0599229600694,
+        "lam_crit_GUT602": 0.614427354601
+      },
+      {
+        "signature": "4D: (4,0)/(0,4)",
+        "d_V": 4,
+        "m_S2": 0.25,
+        "lam_crit_Sig188": 0.0,
+        "lam_crit_GUT602": 0.418463812934
+      },
+      {
+        "signature": "4D: (4,0)/(0,4)",
+        "d_V": 4,
+        "m_S2": 1.0,
+        "lam_crit_Sig188": 0.0,
+        "lam_crit_GUT602": 0.0
+      }
+    ],
+    "finite_NS_quadrature_check": {
+      "N_test": 4,
+      "m_S2": 0.25,
+      "lam_S": 1.5,
+      "m_eff2_saddle": 0.852437534359,
+      "one_loop_O1_correction": 0.156096546798,
+      "rows": [
+        {
+          "N_S": 4,
+          "S_saddle": 32.8478428675,
+          "S_1loop": 33.0039394143,
+          "S_exact_quad": 33.0002944976,
+          "Z_saddle_over_Z_exact": 1.16468612493,
+          "quad_abs_err": 6.79084852277e-14,
+          "rel_err_action_saddle_vs_exact": 0.00461970513842,
+          "rel_err_action_1loop_vs_exact": 0.000110451036688
+        },
+        {
+          "N_S": 68,
+          "S_saddle": 558.413328748,
+          "S_1loop": 558.569425295,
+          "S_exact_quad": 558.569197756,
+          "Z_saddle_over_Z_exact": 1.16867310638,
+          "quad_abs_err": 1.6021972833e-14,
+          "rel_err_action_saddle_vs_exact": 0.00027905048962,
+          "rel_err_action_1loop_vs_exact": 4.07359873593e-07
+        },
+        {
+          "N_S": 188,
+          "S_saddle": 1543.84861477,
+          "S_1loop": 1544.00471132,
+          "S_exact_quad": 1544.00462881,
+          "Z_saddle_over_Z_exact": 1.16884260797,
+          "quad_abs_err": 9.5878185546e-15,
+          "rel_err_action_saddle_vs_exact": 0.000101045056688,
+          "rel_err_action_1loop_vs_exact": 5.34399651149e-08
+        },
+        {
+          "N_S": 602,
+          "S_saddle": 4943.60035157,
+          "S_1loop": 4943.75644811,
+          "S_exact_quad": 4943.75642232,
+          "Z_saddle_over_Z_exact": 1.16890890435,
+          "quad_abs_err": 5.34472002525e-15,
+          "rel_err_action_saddle_vs_exact": 3.15692643375e-05,
+          "rel_err_action_1loop_vs_exact": 5.21738521301e-09
+        }
+      ]
+    },
+    "envelope_theorem_fd_rel_err": 3.45385511258e-10,
+    "single_trace_matrix_gap": {
+      "origin_D0": {
+        "residual": 4.66293670343e-15,
+        "sigma_min": 1.10610722522,
+        "sigma_max": 1.10610722522,
+        "sigma_mean": 1.10610722522,
+        "sigma_spread": 1.33226762955e-15,
+        "m_eff_min": 1.35610722522,
+        "m_eff_max": 1.35610722522,
+        "sigma_eigs": [
+          1.1061072,
+          1.1061072,
+          1.1061072,
+          1.1061072
+        ]
+      },
+      "origin_vs_double_trace_err": 8.881784197e-16,
+      "noncommuting_20_N4": {
+        "residual": 7.1054273576e-15,
+        "sigma_min": 0.490639024268,
+        "sigma_max": 0.702911530465,
+        "sigma_mean": 0.599180927621,
+        "sigma_spread": 0.212272506197,
+        "m_eff_min": 0.740639024268,
+        "m_eff_max": 0.952911530465,
+        "sigma_eigs": [
+          0.49063902,
+          0.57421694,
+          0.62895622,
+          0.70291153
+        ]
+      },
+      "diagonal_N2_uniform_check": {
+        "eigenvalues": [
+          -1.0,
+          1.0
+        ],
+        "sigma_dressing": [
+          0.83724468,
+          0.83724468
+        ],
+        "uniformity_err": 0.0,
+        "residual": 8.10462807976e-15
+      },
+      "diagonal_N8_equispaced_bulk_over_edge": {
+        "eigenvalues": [
+          -1.0,
+          -0.714286,
+          -0.428571,
+          -0.142857,
+          0.142857,
+          0.428571,
+          0.714286,
+          1.0
+        ],
+        "sigma_dressing": [
+          0.79132662,
+          0.88185484,
+          0.93978433,
+          0.96744343,
+          0.96744343,
+          0.93978433,
+          0.88185484,
+          0.79132662
+        ],
+        "bulk_center_sigma": 0.96744343,
+        "edge_sigma": 0.79132662,
+        "bulk_over_edge_ratio": 1.2225589,
+        "residual": 3.66373598126e-15
+      },
+      "diagonal_N5_edge_clustered_reversal": {
+        "eigenvalues": [
+          -9.602,
+          -9.592,
+          0.398,
+          6.398,
+          12.398
+        ],
+        "sigma_dressing": [
+          0.66236065,
+          0.66236648,
+          0.44676656,
+          0.44830175,
+          0.44385423
+        ],
+        "left_edge_sigma": 0.66236065,
+        "center_sigma": 0.44676656,
+        "edge_over_center_ratio": 1.4825654,
+        "residual": 2.72004641033e-15
+      }
+    }
+  }
+}
