@@ -78,18 +78,18 @@ PYTHONHASHSEED=0 python3 -O -B verify_flagship_master_action_pillars.py
 
 # Paper XI — Product axioms, planar t_c(r) & reflection positivity
 cd papers/paper11_matter_coupled_random_spectral_triples/anc
-PYTHONHASHSEED=0 python3 -B verify_product_axioms_and_planar_matter.py
-PYTHONHASHSEED=0 python3 -B verify_reflection_positivity_and_scalars.py
+PYTHONHASHSEED=0 python3 -B verify_product_axioms_and_hierarchy_transition.py
+PYTHONHASHSEED=0 python3 -B verify_os_positivity_and_matter_determinant.py
 
 # Paper XV — Single-zero entire kernel & two-stage stability
 cd papers/paper15_ghostfree_spectral_action_two_stage_stability_and_critical_endpoint/anc
-PYTHONHASHSEED=0 python3 -B verify_entire_spectral_action_ghostfree.py
-PYTHONHASHSEED=0 python3 -B verify_two_stage_188_to_14_stability.py
+PYTHONHASHSEED=0 python3 -B verify_ghostfree_entire_action_and_master_eq.py
+PYTHONHASHSEED=0 python3 -B verify_two_stage_188_to_14_global_stability.py
 
 # Paper XVI — Flat graviton, H15 SOS certification, KSVZ-GUT axion & leptogenesis
 cd papers/paper16_fuzzy_horizon_graviton_dynamical_mc_pq_axion_and_sos_stability/anc
-PYTHONHASHSEED=0 python3 -O -B verify_fuzzy_horizon_spin2_graviton.py
-PYTHONHASHSEED=0 python3 -O -B verify_h15_dynamical_mc_and_sos_stability.py
+PYTHONHASHSEED=0 python3 -O -B verify_fuzzy_horizon_wh_graviton_and_uv2d.py
+PYTHONHASHSEED=0 python3 -O -B verify_dynamical_h15_203sc_rge_and_sos_cert.py
 ```
 
 See each paper's `papers/paperXX_*/anc/README.md` for the full script list and runtime notes.
