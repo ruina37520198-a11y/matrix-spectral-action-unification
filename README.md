@@ -1,6 +1,9 @@
 # Matter-Coupled Barrett Matrix Geometries, Entire-Function Spectral Action, and Modular Pati-Salam Unification (Part II: Papers XI-XVII)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25442972.svg)](https://doi.org/10.5281/zenodo.25442972)
+
 **Author:** ruina37520198-a11y (Independent Researcher, Taiwan) | **ORCID:** [0009-0005-2916-6121](https://orcid.org/0009-0005-2916-6121)  
+**Zenodo Archive:** Concept DOI [`10.5281/zenodo.25442972`](https://doi.org/10.5281/zenodo.25442972) | `v1.0.0` DOI [`10.5281/zenodo.25442973`](https://doi.org/10.5281/zenodo.25442973)  
 **Part I Archive:** [causal-diamond-fuzzy-horizon-qg](https://github.com/ruina37520198-a11y/causal-diamond-fuzzy-horizon-qg) | Zenodo Concept DOI [`10.5281/zenodo.25288742`](https://doi.org/10.5281/zenodo.25288742)  
 **Series Scope:** Part II (Initial Release: Papers XI-XVII) — 7 arXiv-formatted preprints (**157 pages total**) + self-contained deterministic Python verification suites *(subsequent Part II continuation preprints, Papers XVIII-XX, will be added in upcoming releases)*  
 **Licenses:** Manuscripts (`.tex`/`.pdf`) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); verification code (`papers/*/anc/`) under [MIT License](LICENSE)

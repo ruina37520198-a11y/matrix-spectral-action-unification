@@ -3,6 +3,7 @@ message: "If you use these preprints or verification scripts in academic work, p
 title: "Matter-Coupled Barrett Matrix Geometries, Entire-Function Spectral Action, and Modular Pati-Salam Unification (Part II: Papers XI-XVII)"
 type: software
 version: "1.0.0"
+doi: "10.5281/zenodo.25442972"
 date-released: "2026-12-20"
 license: MIT
 authors:
