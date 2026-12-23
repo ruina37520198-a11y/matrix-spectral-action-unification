@@ -1,0 +1,97 @@
+{
+  "schema_version": "paper19_script2_v3",
+  "script": "verify_spin1_13_clifford_and_palatini_ghost_nogo.py",
+  "theorems_3_1_and_3_2_spin1_13": {
+    "metric_signature": "diag(-1, +1^13)",
+    "dim_spinor": 128,
+    "dim_chiral_64_plus": 64,
+    "max_cl14_err": 0.0,
+    "max_cl113_err": 0.0,
+    "chiral_64_plus_decomposition": {
+      "2L_16": 32,
+      "2R_16bar": 32,
+      "2L_16bar_mirrors": 0,
+      "2R_16_mirrors": 0,
+      "zero_mirror_fermions": true
+    },
+    "reality_operator_B": {
+      "B_Gamma_conj_Binv_eq_minus_Gamma_err": 0.0,
+      "B_conj_B_sign": -1,
+      "pseudoreal_quaternionic": true,
+      "preserves_64_plus": true,
+      "exchanges_2L_16_and_2R_16bar": true,
+      "forbids_single_copy_majorana_weyl": true,
+      "unconstrained_64plus_lh_16_families": 2,
+      "unconstrained_64plus_weyl_count": 32,
+      "symplectic_majorana_weyl_requires_even_copies": true,
+      "single_copy_majorana_weyl_requires": "Spin(3,11) or Spin(11,3) among signatures containing Lorentzian Spin(1,3) x compact Spin(10) (signature (7,7) also admits MW in general; Nesti-Percacci / Krasnov)"
+    },
+    "so1_13_killing_form": {
+      "dim_adjoint": 91,
+      "direct_ad_vs_12Tr_vec_rel_err": 2.96e-16,
+      "n_compact_B_lt_0": 78,
+      "n_noncompact_B_gt_0": 13,
+      "sectors": {
+        "rot": {
+          "count": 3,
+          "killing_diag": -24.0,
+          "compact": true
+        },
+        "boost": {
+          "count": 3,
+          "killing_diag": 24.0,
+          "compact": false
+        },
+        "SO10": {
+          "count": 45,
+          "killing_diag": -24.0,
+          "compact": true
+        },
+        "mix_0I": {
+          "count": 10,
+          "killing_diag": 24.0,
+          "compact": false
+        },
+        "mix_iI": {
+          "count": 30,
+          "killing_diag": -24.0,
+          "compact": true
+        }
+      },
+      "spinor_homomorphism_pairs_checked": 4095,
+      "spinor_homomorphism_err": 1.11e-16,
+      "spinor_trace_over_killing_ratio": 0.666667,
+      "spinor_trace_over_killing_exact_fraction": "2/3",
+      "spinor_trace_proportionality_err": 2.22e-16,
+      "SO10_casimir_on_64_plus_Tr10_eq_2_norm": 11.25,
+      "SO10_casimir_on_64_plus_standard_Tr10_eq_1_norm": 5.625
+    },
+    "three_way_coset_ghost_classification": {
+      "scope_note": "Classification among the three 4D dynamical realizations considered for Spin(1,13)",
+      "propagating_YM_Tr_F14_sq": "EXCLUDED (10 timelike mix_0I ghosts + 3 Lorentz boosts with opposite kinetic sign)",
+      "propagating_colored_spin2": "EXCLUDED (Boulanger-Damour-Gualtieri-Henneaux 2001 local two-derivative positive-energy massless spin-2 no-go)",
+      "first_order_palatini_plebanski_plus_singlet_WH": "UNIQUE CANDIDATE FREE OF INDEFINITE-KILLING-FORM GHOSTS AMONG THE THREE OPTIONS CONSIDERED (model-level first-order Palatini/Plebanski assumption: no Tr(F_coset^2) kinetic term; all 46 Lorentz+coset connections are auxiliary and eliminated via GraviGUT/Plebanski constraints, not D_[mu e_nu]^A=0 alone)"
+    }
+  },
+  "proposition_3_3_h15_bimodule": {
+    "6F_no_unital_star_rep_dim_not_in_4Z": true,
+    "6F_wedge2_C4_nonlinearity_err": 27.839,
+    "M4C_adjoint_bimodule_dim": 32,
+    "dirac_operator_form": "D_0 = [[0, M_adj I_16 + M_0], [M_adj I_16 + M_0^dag, 0]], M_0(X) = Y_0 X + X Y_0^T",
+    "seed_Y0_put_in_by_hand": "diag(1, 1, 1, -3)",
+    "test_M_adj_value": 10.0,
+    "test_min_adjoint_fermion_mass": 4.0,
+    "KO_dim_6_axioms_max_err": 0.0,
+    "n_random_pairs_tested": 20,
+    "zero_order_max_err": 0.0,
+    "first_order_max_err": 7.94e-15,
+    "adjoint_uXu_dag_action_err": 6.28e-16,
+    "central_U1_trivial_err": 0.0,
+    "full_32x32_real_inner_fluctuation_span_rank": 16,
+    "real_H15_15generators_in_32x32_real_span_max_err": 3.07e-15,
+    "singlet_in_32x32_real_span_err": 2.23e-15,
+    "H15_emerges_as_exact_inner_fluctuation": true,
+    "adjoint_fermion_decoupling_caveat": "Proposition 3.3(b) establishes the algebraic inner-fluctuation origin of real H_15 and is NOT inserted into the minimal spectral-action trace of Proposition 2.2 or the N_W = 58 rows of Table 1. Below M_X, setting m_adj_min >= M_X decouples the 16 Weyl SU(4)_C (1 + 15) fermions from the low-energy running (preserving b_4 = -1). If H_adj IS included inside Tr f_c(D^2/Lambda^2), for a common SU(4)_C-invariant mass m (or generators commuting with D_0^2; broken-SU(4)_C splittings from Y_0 involve divided differences), exact mass resummation peaks near Lambda_WH (f_c(v) = 16.71 and a_2 tail = 76.60% of M_2 at m = Lambda_sp; Tr D_F^4 also generates an O(M_adj) Tr(H_15^3) cubic), making m ~ 3.2 Lambda_WH = 4.32e17 GeV (above Lambda_sp) a sufficient benchmark for < 2% / < 0.05% suppression of those tails, while shifting the k -> inf Asymptotic Safety count to N_W = 74 (Type II remains rescued at N_eff = -10, g* = 0.6732 at B = 46)."
+  },
+  "all_assertions_passed": true
+}

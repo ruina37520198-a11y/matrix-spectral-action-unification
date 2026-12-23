@@ -1,9 +1,9 @@
 {
-  "title": "Matter-Coupled Barrett Matrix Geometries, Entire-Function Spectral Action, and Modular Pati-Salam Unification (Part II: Papers XI-XVII) and Deterministic Verification Suites",
+  "title": "Matter-Coupled Barrett Matrix Geometries, Entire-Function Spectral Action, and Modular Pati-Salam Unification (Part II: Papers XI-XX) and Deterministic Verification Suites",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
-  "publication_date": "2026-12-20",
+  "version": "1.1.0",
+  "publication_date": "2026-12-23",
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
@@ -14,7 +14,7 @@
       "orcid": "0009-0005-2916-6121"
     }
   ],
-  "description": "Initial public release of Part II (Papers XI-XVII, 157 pages total) of an arXiv-formatted mathematical physics preprint series and self-contained deterministic Python verification suites, continuing Part I (Papers I-X, doi:10.5281/zenodo.25288742). Contents: Paper XI (21 pp.) establishes product axioms for 14 Barrett matrix signatures tensored with the 96-dimensional KO-6 Pati-Salam triple, exact planar matter backreaction t_c(r), Gaussian scalar determinants, and periodic time-chain reflection positivity; Paper XII (22 pp.) proves the 3-tier chiral Weyl Pfaffian sign classification selecting 4D signatures (4,0)/(0,4), finite-N virial bounds (N_S <= 8 massless obstruction), and O(N_S) quartic mass-gap generation; Paper XIII (31 pp.) proves the 4/5/5 flat-spectrum obstruction classification, geometric Higgs fluctuation-dissipation theorem, Lambert-W spectral-dimension peak law, and Osterwalder-Schrader Hamiltonian reconstruction; Paper XIV (20 pp.) establishes multi-field double-trace fluctuation-dissipation, non-flat Duhamel R_Z law, untruncated 43-coupling 188-scalar Pati-Salam RGE obstructions (No-Go A and No-Go B), and magic-N 4D HMC; Paper XV (17 pp.) proves uniqueness of the order-<=1 single-zero Weierstrass-Hadamard entire scalar kernel f_WH(z)=z exp(sz) inside S[D,Psi]=Tr(D^2 exp(alpha D^2/Lambda^2))+(1/2)<J Psi,D Psi>, paired with divergence-free 4D HMC and two-stage 188->14->SM stabilization; Paper XVI (24 pp.) constructs postulated flat-background spin-2 graviton and fuzzy-horizon checks, dynamical real adjoint H15 breaking (203 scalars, 55 quartics), No-Go C and exact-rational Sylvester-minor block-PD SOS stability on S^202, KSVZ-GUT axion dichotomy, 19-observable flavor fits, and quasi-degenerate leptogenesis; and Flagship Paper XVII (22 pp.) synthesizes Papers I-XVI around four axioms, five modular pillars, six empirical channels, and an explicit scope and UV input ledger. Every manuscript compiles cleanly to arXiv pdfLaTeX standards (line 1 \\pdfoutput=1, pure 7-bit ASCII, Unix LF, zero overfull hboxes, structured abstracts < 1,920 characters), and every ancillary directory includes deterministic standalone Python scripts, JSON outputs, and SHA-256 checksums. Manuscripts are licensed under CC BY 4.0; ancillary verification code under papers/*/anc/ is licensed under the MIT License.",
+  "description": "Complete public archival release of Part II (Papers XI-XX, 236 pages total) of an arXiv-formatted mathematical physics preprint series and self-contained deterministic Python verification suites, continuing Part I (Papers I-X, doi:10.5281/zenodo.25288742) and expanding v1.0.0 (Papers XI-XVII, doi:10.5281/zenodo.25442973) with Papers XVIII-XX. Contents: Papers XI-XIII (21+22+31 pp.) establish 14-signature Barrett matrix triples tensored with the 96-dimensional KO-6 Pati-Salam triple, planar backreaction, 3-tier chiral Weyl Pfaffian positivity selecting 4D signatures (4,0)/(0,4), flat-spectrum obstructions, geometric Higgs fluctuation-dissipation, and Osterwalder-Schrader reconstruction; Papers XIV-XV (20+17 pp.) prove multi-field double-trace FD, untruncated 43-coupling 188-scalar Pati-Salam RGE obstructions (No-Go A and B), uniqueness of the order-<=1 single-zero Weierstrass-Hadamard entire kernel inside S[D,Psi]=Tr(D^2 exp(alpha D^2/Lambda^2))+(1/2)<J Psi,D Psi>, and two-stage 188->14->SM stabilization; Papers XVI-XVII (24+22 pp.) construct dynamical real adjoint H15 breaking (203 scalars, 55 quartics), No-Go C and exact-rational Sylvester-minor block-PD SOS stability on S^202, KSVZ-GUT axion dichotomy, 19-observable flavor fits, leptogenesis, and the Flagship synthesis of Papers I-XVI; Paper XVIII (25 pp.) proves an all-orders non-polynomial FD theorem, runs 17 equilibrated 4D (4,0) WH-HMC ensembles (g_2=0, R_Z~O(1)), proves No-Go D and the negative-portal magic line, closes the complete 17-coupling non-U(1)_B CPV 16-scalar algebra, consolidates every sector onto one 205-scalar+10_F benchmark (U1_PURE6SYM), and verifies nonlinear QCD reheating freeze-in; Paper XIX (25 pp.) rescues one-loop Asymptotic Safety at conformal xi=+1/6 under Type II cutoffs, locks the shifted entire-kernel scale Lambda_WH=1.351e17 GeV within 5.67% of the 363-dof G_422 species scale, classifies Spin(1,13) spinors, Killing ghosts, and an M_4(C) bimodule origin for H_15, proves No-Go E-G, and compresses the three UV SOS couplings to a single coupling lambda_SOS along (4,1,1) across three HMC anchors; and Paper XX (29 pp.) proves the Spectral Unitarity Trilemma across Levels 1-3 (single-trace and conditional local-curvature Lichnerowicz no-go theorems plus a Route 1 anisotropic Casimir Lorentz-violation estimate) and constructs a Level 4 pointwise SO(4) Singer-Thorpe and Clifford-graded Tomboulis-Kuz'min completion (exp(Ein(a_4 z^4))) superseding Paper XVI Sec. 2 and Paper XVII Sec. 3 with tree-level zero-free propagators on C and L>=2 super-renormalizability. Manuscripts are licensed under CC BY 4.0; ancillary verification code under papers/*/anc/ is licensed under the MIT License.",
   "keywords": [
     "quantum gravity",
     "spectral action",
@@ -28,6 +28,9 @@
     "sum-of-squares stability",
     "KSVZ-GUT axion",
     "leptogenesis",
+    "asymptotic safety",
+    "nonlocal gravity",
+    "super-renormalizability",
     "reproducible mathematical physics"
   ],
   "related_identifiers": [

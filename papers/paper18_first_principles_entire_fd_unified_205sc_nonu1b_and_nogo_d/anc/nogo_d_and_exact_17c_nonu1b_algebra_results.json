@@ -1,0 +1,108 @@
+{
+  "schema_version": "paper18_script2_v1",
+  "script": "verify_nogo_d_and_exact_17c_nonu1b_algebra.py",
+  "theorems_3_1_and_3_2_sympy_proofs": {
+    "nogo_c_charge_conjugation_invariant_all_tb_ne_1": true,
+    "nogo_d_sum_m_identity_exact": true,
+    "nogo_d_sum_m_trig_identity_exact": true,
+    "nogo_d_competing_min_inequality_exact": true,
+    "nogo_d_delta_m_negative_exact": true,
+    "nogo_d_lam_H_cos2b_identity_exact": true,
+    "molien_weyl_dim_G3221_x_PQ_quartics": 17,
+    "magic_line_fpp_and_fp_exact": true,
+    "eta_detB_identity_exact": true,
+    "magic_line_exact_rational_witnesses": [
+      {
+        "tan_beta": 2.0,
+        "lam_SM_target": 0.00505,
+        "witness_inputs": {
+          "c1": 0.3,
+          "lam_s": 0.3,
+          "c3": -0.45,
+          "c5": -0.55,
+          "eta": 0.0
+        },
+        "nogo_d_positive_portal_floor_lam_SM": 0.054,
+        "magic_lam_p": -0.39273,
+        "magic_c4": 0.047273,
+        "magic_c0": -0.070421,
+        "mB2_plus_m12_2": 0.1597,
+        "fpp_convexity": 0.69583,
+        "Q4_exact_rational_pd": true,
+        "Q4_min_rational_pivot": 0.011039
+      },
+      {
+        "tan_beta": 2.5,
+        "lam_SM_target": 0.00505,
+        "witness_inputs": {
+          "c1": 0.3,
+          "lam_s": 0.3,
+          "c3": -0.45,
+          "c5": -0.55,
+          "eta": 0.0
+        },
+        "nogo_d_positive_portal_floor_lam_SM": 0.078656,
+        "magic_lam_p": -0.47398,
+        "magic_c4": 0.00015674,
+        "magic_c0": -0.036391,
+        "mB2_plus_m12_2": 0.19635,
+        "fpp_convexity": 0.69583,
+        "Q4_exact_rational_pd": true,
+        "Q4_min_rational_pivot": 0.0077326
+      },
+      {
+        "tan_beta": 3.5,
+        "lam_SM_target": 0.00505,
+        "witness_inputs": {
+          "c1": 0.3,
+          "lam_s": 0.3,
+          "c3": -0.45,
+          "c5": -0.55,
+          "eta": 0.0
+        },
+        "nogo_d_positive_portal_floor_lam_SM": 0.10813,
+        "magic_lam_p": -0.55575,
+        "magic_c4": -0.047256,
+        "magic_c0": 0.0042936,
+        "mB2_plus_m12_2": 0.23752,
+        "fpp_convexity": 0.69583,
+        "Q4_exact_rational_pd": true,
+        "Q4_min_rational_pivot": 0.0056936
+      }
+    ]
+  },
+  "general_17_coupling_16_scalar_algebra": {
+    "n_invariants_G3221_x_PQ_general": 17,
+    "exact_rational_17x17_basis_rank": 17,
+    "min_singular_value_design_mat": 0.17434,
+    "hess17_fd_max_err": 5.234e-07,
+    "G3221_x_PQ_gauge_inv_err": 8.882e-16,
+    "S17_closure_err": 3.192e-15,
+    "G17_closure_err": 6.45e-15,
+    "fermion_box_48Weyl_plus_10F_closure_err": 3.561e-15,
+    "L_re_offdiag_closure_err": 6.644e-15,
+    "L_im_offdiag_closure_err": 9.679e-15,
+    "Gamma8_48Weyl_direct_match_err": 5.329e-15,
+    "canonical_MX_G8_orth_fit_err": 4.521e-15,
+    "canonical_MX_G8_orth_nonu1b_rel_suppression": 0.0004242,
+    "demo_6x6_7x7_exact_rational_cert": {
+      "eta_chosen": 0.059,
+      "quartic_auxiliary_terms_positive": true,
+      "all_auxiliary_terms_strictly_positive": true,
+      "Q6_exact_rational_pd": true,
+      "Q6_min_rational_pivot": 0.0270662,
+      "Q6_min_eigenvalue": 0.00854811,
+      "S13_bfb_exact_rational_certified": true,
+      "S13_cauchy_schwarz_exact_lower_bound": 0.000712339,
+      "Q7_exact_rational_pd": true,
+      "Q7_min_rational_pivot": 0.0270662,
+      "Q7_min_eigenvalue": 0.00766242,
+      "S15_bfb_exact_rational_certified": true,
+      "S15_cauchy_schwarz_exact_lower_bound": 0.0004789,
+      "identity_100pt_R14_err": 1.682e-15,
+      "identity_100pt_R16_err": 1.488e-15,
+      "identity_100pt_S15_pure_quartic_err": 1.749e-15
+    }
+  },
+  "all_assertions_passed": true
+}

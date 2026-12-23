@@ -1,0 +1,1049 @@
+\pdfoutput=1
+\ifdefined\XeTeXversion\pdfoutput=0\relax\fi
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\SM}{\mathrm{SM}}
+
+\newcommand{\AuthorName}{ruina37520198-a11y}
+\newcommand{\AuthorAffiliation}{Independent Researcher, Taiwan}
+
+\hypersetup{
+  pdftitle={The Spectral Unitarity Trilemma: Single-Trace and Lichnerowicz No-Go Theorems (Levels 1-3) and a Clifford-Graded Tomboulis-Kuz'min Super-Renormalizable Completion},
+  pdfauthor={ruina37520198-a11y}
+}
+
+\title{\large\bfseries The Spectral Unitarity Trilemma: Single-Trace\\[3pt]
+and Lichnerowicz No-Go Theorems (Levels 1--3)\\[3pt]
+and a Clifford-Graded Tomboulis--Kuz'min\\[3pt]
+Super-Renormalizable Completion}
+
+\author{\normalsize \AuthorName\\[3pt]\small\emph{\AuthorAffiliation}\\[2pt]\small\href{https://orcid.org/0009-0005-2916-6121}{ORCID: 0009-0005-2916-6121}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Inputs: from Paper~XIX's cutoff $f_c(v)=(1+v)e^{-\alpha v}$ near $\Lambda_{\mathrm{sp}}\simeq 1.28\times 10^{17}\,\mathrm{GeV}$, we formalize a \textbf{Spectral Unitarity Trilemma} across Levels~1--4 using single-trace cutoffs $\mathrm{Tr}\,f(D^2/\Lambda^2)$, anisotropic $3+1$ OS matrices, Lichnerowicz lifts, and pointwise $SO(4)$ Singer--Thorpe + Clifford($0,2,3$) projections dressed by $e^{\mathrm{Ein}(w)}$.
+Results: (1)~At Level~1, none of three standard single-trace classes avoids spin-$2$ poles: $(c_0+v)e^{-v}$ ($c_0>-1$) has real $z_+>0,z_-<0$; nonzero $P(v)e^{-\alpha v}$ ($M_2>0$, even $M_4\le 0$) has complex zeros (Hadamard order-$1$, $b_k\neq 0$); completely monotone $(1+v)^{-s}$ ($s>2$) has a tachyon; anisotropic $3+1$ OS matrices give $G_{422}$ Casimir splittings $|\delta c|\sim 1.9\text{--}4.2\times 10^{-3}\gg 10^{-15}$. (2)~At Levels~2--3, conditional on a local pure-Laplacian $a_4$ term, $\mathrm{Tr}_4(E_D F_E E_D+\Omega F_\Omega\Omega)$ forces $\Pi_2<3$ whenever $F_E,\Pi_0>0$ on $z>0$ ($c_1=0.3$ witness $z_H^*=0.46055$; fails $a_4$ in IR); adding $\mathrm{Tr}_4(R F_{RE}E_D)$ restores real positivity yet forces infinitely many complex gauge poles by Borel's theorem ($z_*=0.5108\pm 0.6700i$; freeing pure-curvature kernels escapes unbroken poles without splitting $\Omega$). (3)~At Level~4, vacuum-matched $M_{\mathrm{eff}}^2$, dressed conformal coupling, $\Pi_{0,g,H}=e^{\mathrm{Ein}(a_4 z^4)}$, and $\Pi_2=e^{\mathrm{Ein}(-c_{1,\mathrm{eff}} z+a_4 z^4)}$ give single-condensate tree-level zero-free propagators, exact $a_4$ matching (superseding XVI--XVII Sec.~3's $e^{-a\Box}$ action), and $L\ge 2$ super-renormalizability ($0$ killers).
+Limitations: Level~4 is proved at tree level for one singlet at a matched vacuum; multi-field spectators need dressed masses, gauge--gravity unitarity is conjectured, and one-loop running exposes a Shapiro--Borel dichotomy.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% ===========================================================================
+\section{Introduction: The Post-Paper XIX Unitarity Gap and Four-Level Hierarchy}
+\label{sec:intro}
+
+In companion Papers~XV--XIX~\cite{XV,XVI,XVII,XVIII,XIX}, the six-symbol entire-function spectral master action
+\begin{equation}
+  S[D,\Psi] = \Tr\!\left(D^2 e^{\alpha D^2/\Lambda^2}\right) + \frac{1}{2}\langle J\Psi, D\Psi \rangle
+  \label{eq:master_action}
+\end{equation}
+was developed into a quantitative four-force framework uniting finite-$N$ four-dimensional $(4,0)$ Barrett matrix geometry~\cite{Barrett2015} with a $205$-scalar Pati--Salam $+ \mathbf{10}_F$ matter spectrum, single-parameter $(4,1,1)$ sum-of-squares vacuum stability across three WH-HMC gravity anchors, conformal ($\xi=+1/6$) one-loop Asymptotic Safety, and a $\mathrm{Spin}(1,13)$ Palatini/Plebanski classification~\cite{XIX}. At the leading Seeley--DeWitt moment-ratio level, adopting the shifted continuum cutoff dual $f_c(v)=(c_0+v)e^{-\alpha v}$ at $c_0=1$ restored $M_0=1$ and placed the nonlocal scale $\Lambda_{\mathrm{WH}}=1.3507\times 10^{17}\,\mathrm{GeV}$ within $5.67\%$ of the pure-$G_{422}$ species scale $\Lambda_{\mathrm{sp}}(363\,\mathrm{dof})=1.2782\times 10^{17}\,\mathrm{GeV}$~\cite{XIX}.
+
+Yet Paper~XIX explicitly left open a foundational ultraviolet (UV) question (Open Frontier~2 of Ref.~\cite{XIX}):
+\begin{quote}\itshape
+Can the continuum bosonic spectral action above $\Lambda_{\mathrm{sp}}$ be completed into a genuinely UV-complete, four-dimensional Lorentz-invariant quantum field theory free of real and complex ghost poles---and if so, how much of the single-trace structure of eq.~\eqref{eq:master_action} survives?
+\end{quote}
+The obstacle is sharp. In Paper~XVII~\cite{XVII}, Axiom~A2 selected the entire function $F_{\mathrm{WH}}(X)=X e^{+\alpha X}$ precisely because it has no zeros on $\mathbb{C}\setminus\{0\}$ and renders every finite-$N$ Euclidean matrix integral convergent. In the continuum, however, the resummed spin-$2$ inverse propagator derived from $\Tr\,f(D^2/\Lambda^2)$ does \emph{not} inherit $F_{\mathrm{WH}}$ directly: it is governed by the nonlocal Barvinsky--Vilkovisky form factor $F_W(z)$~\cite{BarvinskyVilkovisky1990,KurkovLizziVassilevich2013}, whose $O(1/z)$ ultraviolet saturation re-injects real and complex-conjugate spin-$2$ poles into $\Pi_2(z)$ above $\Lambda_{\mathrm{WH}}$~\cite{VIII}. Relying on the Anselmi--Piva fakeon prescription~\cite{Anselmi2017} treats those complex poles perturbatively at the cost of an external quantization rule and microcausality violation at $\Lambda_{\mathrm{WH}}^{-1}$, while deferring Lorentzian unitarity to the Euclidean finite-$N$ WH-HMC ensemble leaves real-time scattering unproved.
+
+This paper maps this ultraviolet obstruction through a formal \textbf{Spectral Unitarity Trilemma} and constructs a conditional perturbative completion across a four-level structural hierarchy (\textbf{Levels~1--4}), backed by three deterministic Python~3 verification scripts (depending only on \texttt{NumPy}, \texttt{SciPy}, \texttt{SymPy}, and $50$-digit \texttt{mpmath}). Explicitly, the \textbf{Spectral Unitarity Trilemma} states that within the analyzed continuum and matrix frameworks one cannot simultaneously maintain all three desiderata:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(T\arabic{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \emph{Exact four-dimensional Lorentz invariance};
+  \item \emph{An undifferentiated single-trace continuum cutoff} $\Tr\,f(D^2/\Lambda^2)$ (within the three analyzed cutoff classes) \emph{or a local-curvature unified Lichnerowicz lift} (Levels~1--3); and
+  \item \emph{Absence of extraneous real and complex-conjugate ghost poles} (or non-perturbative OS reflection positivity).
+\end{enumerate}
+Relinquishing~(T1) yields anisotropic $3+1$ OS matrix models (\textbf{Route~1}), relinquishing~(T3) retains the single-trace action above $\Lambda_{\mathrm{WH}}$ with extraneous spin-$2$ poles (requiring fakeon or finite-$N$ non-perturbative handling), and relinquishing~(T2) leads either to a four-kernel nonlocal-curvature lift in the unbroken phase or to our \textbf{Level~4} Clifford-graded Lichnerowicz--Tomboulis completion (subject to explicit one-loop, multi-field, and perturbative-unitarity boundaries below). Figure~\ref{fig:p20_trilemma} maps this trilemma alongside the four-level escalation roadmap.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\scriptsize,
+  vtx/.style={draw, rounded corners=3pt, align=center, inner sep=4pt, line width=0.8pt},
+  lvl/.style={draw, rounded corners=3pt, align=left, inner sep=4pt, line width=0.75pt, text width=6.15cm}
+]
+  % ==================== PANEL (a): Spectral Unitarity Trilemma ====================
+  \begin{scope}[xshift=0cm, yshift=0cm]
+    \node[font=\footnotesize\bfseries] at (3.30, 5.85) {(a) Spectral Unitarity Trilemma};
+
+    % Vertices (generous vertical span so zero overlap with center badge or bottom note)
+    \node[vtx, draw=MidnightBlue, fill=MidnightBlue!7, text width=3.1cm] (T1) at (3.30, 4.95) {
+      {\footnotesize\textbf{(T1) $4\mathrm{D}$ Lorentz}}\\
+      Exact $4\mathrm{D}$ covariance
+    };
+    \node[vtx, draw=BrickRed!80!black, fill=BrickRed!6, text width=2.85cm] (T2) at (1.55, 1.05) {
+      {\footnotesize\textbf{(T2) Unified Action}}\\
+      Single-trace / local-curv.\ Lichnerowicz
+    };
+    \node[vtx, draw=ForestGreen!75!black, fill=ForestGreen!6, text width=2.85cm] (T3) at (5.05, 1.05) {
+      {\footnotesize\textbf{(T3) Zero Ghosts}}\\
+      No extra poles / OS pos.
+    };
+
+    % Triangle edges
+    \draw[line width=0.9pt, draw=Gray!80!black] (T1.south west) -- (T2.north);
+    \draw[line width=0.9pt, draw=Gray!80!black] (T1.south east) -- (T3.north);
+    \draw[line width=0.9pt, draw=Gray!80!black] (T2.east) -- (T3.west);
+
+    % Center impossibility badge
+    \node[draw=BrickRed!85!black, dashed, fill=BrickRed!5, rounded corners=6pt, align=center, inner sep=3.5pt, text=BrickRed!85!black] at (3.30, 2.75) {
+      \textbf{No-Go (L1--L3)}\\
+      cannot hold all $3$
+    };
+
+    % Side annotations (what dropping the opposite vertex yields)
+    \node[align=center, text=BrickRed!80!black, text width=2.05cm] at (0.55, 3.30) {
+      \emph{Drop (T3):}\\
+      single-trace\\
+      $+$ ghost poles
+    };
+    \node[align=center, text=ForestGreen!75!black, text width=2.05cm] at (6.05, 3.30) {
+      \emph{Drop (T2):}\\
+      \textbf{Level~4} graded\\
+      completion
+    };
+    \node[align=center, text=MidnightBlue] (dropT1) at (3.30, -0.35) {
+      \emph{Drop (T1):} \textbf{Route~1} ($3{+}1$ OS matrix; $|\delta c|\sim 10^{-3}$)
+    };
+    \draw[->, line width=0.65pt, draw=MidnightBlue!75] (dropT1.north) -- (3.30, 0.98);
+  \end{scope}
+
+  % ==================== PANEL (b): Four-Level Escalation Roadmap ====================
+  \begin{scope}[xshift=7.75cm, yshift=0cm]
+    % Strictly relative vertical placement guarantees zero card overlap!
+    \node[lvl, draw=BrickRed!85!black, fill=BrickRed!5, anchor=north] (L1) at (3.20, 5.45) {
+      \textbf{Level~1 (Sec.~\ref{sec:level1}):} $3$ single-trace classes $\to$ real/complex spin-$2$ poles (Thm.~\ref{thm:level1_single_trace}, Prop.~\ref{prop:stieltjes}); Route~1 $|\delta c|\sim 10^{-3}$.
+    };
+    \node[font=\footnotesize\bfseries, above=0.18cm of L1] {(b) Four-Level Escalation Roadmap};
+
+    \node[lvl, draw=BrickRed!75!black, fill=Orange!6, below=0.38cm of L1] (L2) {
+      \textbf{Level~2 (Sec.~\ref{subsec:level2_nogo}):} $2$-term $(E_D,\Omega)$, local $a_4$ curv.\ $\to \Pi_2<3$, Higgs tachyon $z_H^*=0.461$, IR $a_4$ fails.
+    };
+    \node[lvl, draw=Orange!85!black, fill=Orange!8, below=0.38cm of L2] (L3) {
+      \textbf{Level~3 (Sec.~\ref{subsec:level3_nogo}):} $3$-term $+RE_D$, local $a_4$ curv.\ $\to$ real $>0$, yet $\infty$ Borel YM poles ($z_*=0.51\pm 0.67i$).
+    };
+    \node[lvl, draw=ForestGreen!75!black, fill=ForestGreen!7, below=0.38cm of L3] (L4) {
+      \textbf{Level~4 (Sec.~\ref{sec:level4}):} Singer--Thorpe $+$ Clifford$(0,2,3)$ $+$ $e^{\Ein(a_4 z^4)}$ $\to$ tree zero-free, $a_4$ match, $L\ge 2$ finite.
+    };
+
+    \draw[->, line width=0.8pt, draw=Gray!80!black] (L1.south) -- (L2.north);
+    \draw[->, line width=0.8pt, draw=Gray!80!black] (L2.south) -- (L3.north);
+    \draw[->, line width=0.8pt, draw=ForestGreen!75!black] (L3.south) -- (L4.north);
+  \end{scope}
+\end{tikzpicture}
+\caption{Conceptual roadmap of Paper~XX. (a)~The Spectral Unitarity Trilemma between desiderata~(T1)--(T3), illustrating the three escape routes obtained by relinquishing one vertex. (b)~Escalation from the single-trace and local-curvature Lichnerowicz no-go theorems (Levels~1--3) to the Clifford-graded Tomboulis--Kuz'min completion (Level~4).}
+\label{fig:p20_trilemma}
+\end{figure}
+
+The four levels establish:
+
+\begin{itemize}
+  \setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+  \item \textbf{Level~1 No-Go (Section~\ref{sec:level1}; Theorem~\ref{thm:level1_single_trace}, Propositions~\ref{prop:stieltjes}--\ref{prop:route1_anisotropic}):} Within the three standard continuum single-trace cutoff classes analyzed here (cutoffs outside these three classes are not excluded by Theorem~\ref{thm:level1_single_trace} or Proposition~\ref{prop:stieltjes}), none avoids extraneous spin-$2$ poles.
+  For the shifted family $f_{c_0}(v)=(c_0+v)e^{-v}$ ($M_2=c_0+1>0$), \emph{every} $c_0>-1$ exhibits both a real spacelike pole $z_+>0$ and a real timelike pole $z_-<0$ (at $c_0=1$: $z_+=9.88937$, $z_-=-8.23589$).%
+  \footnote{For Paper~XIX's $(1+v)e^{-\alpha^* v}$ rescaled to $z'=\alpha^* z$ with $c_0=\alpha^*=0.022432$, the real poles sit at $z'_+=11.81667$ and $z'_-=-3.96744$ (i.e.\ $z=z'/\alpha^*\approx 527,-177$ in raw $\Lambda$ units).}
+  More generally, for \emph{any} nonzero polynomial-exponential cutoff $f(v)=P(v)e^{-\alpha v}$ ($M_2>0$, even signed with $M_4\le 0$), an exact closed-form large-$z$ expansion ($b_k\neq 0$ for all $k\ge 1$), elementary $L^2$ positivity ($\int_0^\infty v^2 P(v)^2 e^{-\alpha v}\,\dd v=\sum_{i=0}^d a_i M_{2(i+3)}>0$), and Hadamard order-$1$ factorization prove that $\Pi_2^{[f]}(z)$ \emph{always} possesses zeros in $\mathbb{C}$. Completely monotone power-law cutoffs $f_s(v)=(1+v)^{-s}$ ($s>2$) likewise yield a real spacelike tachyon for all $s>2$ (extending Paper~VIII's completely monotone pole no-go~\cite{VIII}).
+  Meanwhile, abandoning $4$D covariance for a $3+1$ spatial-entire Osterwalder--Schrader (OS) reflection-positive matrix action (\textbf{Route~1}) achieves a non-perturbative finite-$N$ Hilbert space, but breaks universal limiting speeds even in unbroken Pati--Salam via exact total-$G_{422}$ Casimir gaps ($\Delta C_2=2$ for $SU(4)_C$ vs.\ $SU(2)_{L,R}$ gauge bosons, $\Delta C_2=\frac{5}{2}$ for $H_{15}$ vs.\ $\Phi$, and $\Delta C_2=\frac{9}{8}$ for $\mathbf{16}_F$ vs.\ $\mathbf{10}_F(\mathbf{1},\mathbf{2},\mathbf{2})$), giving a parametric one-loop estimate $|\delta c|\sim 1.9\text{--}4.2\times 10^{-3}$---exceeding astrophysical bounds ($|\delta c|\lesssim 10^{-15}$~\cite{ColemanGlashow1997}) by $\sim 1.9\text{--}4.2\times 10^{12}$ without species-by-species counterterm tuning.
+
+  \item \textbf{Levels~2--3 Conditional No-Go (Section~\ref{sec:levels23}; Theorems~\ref{thm:level2_nogo} and~\ref{thm:level3_nogo}):} Attempting to retain a unified Lichnerowicz operator action while keeping the pure-Laplacian $a_4$ curvature term $+\frac{1}{30}C^2+\frac{1}{18}R^2$ \emph{local} hits two consecutive algebraic obstructions (illustrated numerically at the unit-moment benchmark $c_1=\frac{3}{10}$, $\kappa_0=\frac{1}{3}$, distinct from Paper~XIX's shifted-kernel $c_1(\Lambda_{\mathrm{WH}})=6.58\times 10^{-3}$, while the theorems hold for all $c_1,\kappa_0>0$).
+  At \textbf{Level~2}, the minimal two-term functional $\int\sqrt{g}[\Tr_4(E_D F_E E_D)+\Tr_4(\Omega F_\Omega\Omega)]$ uniquely fixes $F_\Omega=-F_2$ and $F_E=4F_0-\frac{2}{3}F_2$ ($\det=\frac{1}{4}$). Demanding ghost-free spin-$2$ ($F_2\sim+\frac{A}{2}z^{n-1}$) and spin-$0$ ($F_0\sim-\frac{B}{6}z^{n-1}$) for \emph{any} $A,B>0$ forces $F_E^{\mathrm{UV}}=-(\frac{1}{3}A+\frac{2}{3}B)z^{n-1}<0$---guaranteeing a real spacelike Higgs tachyonic pole (unit-moment witness $z_H^*=0.46055$) and wrong-sign momentum-dependent UV quartic vertices (or already negative $\hat{F}_E(0)=-\frac{1}{6}$ in the IR under the full Gilkey $1/360$ dictionary)---while for explicit $e^{\Ein}$ kernels the induced gauge factor $F_{\mathrm{gauge}}^{\mathrm{UV}}=\frac{4}{3}(A-B)z^{n-1}$ collapses at $A=B$ to the wrong-sign UV constant $-\frac{4}{3}e^{\gamma_E}c_1$ ($-0.7124$ at $c_1=0.3$).
+  At \textbf{Level~3}, restoring the third Gilkey $a_4$ invariant $+\Tr_4(R \hat{F}_{RE} E_D)$ (still with local $+\frac{1}{30}C^2+\frac{1}{18}R^2$) rescues strict positivity on all of $\mathbb{R}$ across all four bosonic sectors ($K_{\mathrm{gauge}}(0)=\frac{2}{3}$, unit-moment exact continuous minimum $0.629861$ distinct / $0.608218$ locked), \emph{yet} forces $K_{\mathrm{gauge}}(z)=e^{H_H(z)}-\frac{2}{15}+\frac{2\kappa_0}{z}(e^{H_2(z)}-1)$, which by Borel's theorem \emph{must} possess infinitely many complex-conjugate gauge poles in $\mathbb{C}\setminus\mathbb{R}$ for every non-constant entire $H_H,H_2$ real on $\mathbb{R}$ (unit-moment $50$-digit witness $z_*=+0.51080\pm 0.66998i$; adaptive-bisection windings $2,4,14$ inside $|z|=1.00,1.25,1.40$). Conversely, promoting the pure-Laplacian curvature term itself to carry a fourth nonlocal form factor $F_{\mathrm{curv}}(\Delta/\Lambda^2)$ makes the unbroken-phase $4\times 4$ map invertible \emph{without} splitting $\Omega_{\mathrm{spin}}$ from $\Omega_{\mathrm{YM}}$, at the cost of broken-phase conformal-mixing and raw-$D_F^2$ Stueckelberg contamination (Section~\ref{subsec:level3_nogo} Remark).
+
+  \item \textbf{Level~4 Completion (Section~\ref{sec:level4}; Definition~\ref{def:graded_proj}, Theorems~\ref{thm:level4_zero_pole}--\ref{thm:level4_power_counting}, Proposition~\ref{prop:pius_sen_killers}):} Projecting $\Omega_{\mathrm{spin}}$ by its exact pointwise $SO(4)$ Singer--Thorpe decomposition~\cite{SingerThorpe1969} ($\mathcal{K}_2=\mathcal{P}_{\mathrm{Weyl}}(\Omega_{\mathrm{spin}})$, $\mathcal{K}_0=\mathcal{P}_{\mathrm{scalar}}(\Omega_{\mathrm{spin}})=\frac{R}{24}\gamma_{\mu\nu}$, zero $D_F^2$ mixing) and the inner-fluctuation matter endomorphism $E_{\mathrm{mat}}=E_D+\frac{1}{4}R$ by Clifford grade ($\mathcal{K}_g=\mathcal{P}_{\mathrm{Cl}_2}(E_{\mathrm{mat}})$, $\mathcal{K}_H^{(3)}=\mathcal{P}_{\mathrm{Cl}_3}(E_{\mathrm{mat}})$, and $\mathcal{K}_H^{(0)}=\mathcal{P}_{\mathrm{Cl}_0}(E_{\mathrm{mat}})$ split into dressed gauge-singlet bilinear quartics plus local non-singlet remainder, with $\Omega_{\mathrm{YM}}$ separated from $\Omega_{\mathrm{spin}}$) provides a tree-level, single-singlet, matched-vacuum covariant completion evading Levels~1--3 and broken-phase mixing obstructions.
+  Dressing the four orthogonal curvature/kinetic sectors, the singlet quartics, and the conformal coupling $\frac{2}{3}c_H R\,\Pi_H\Tr_F(D_F^2)$ with the single universal Tomboulis--Kuz'min entire kernel~\cite{Kuzmin1989,Tomboulis1997,Modesto2012} $\Pi_0=\Pi_g=\Pi_H=e^{\Ein(a_4 z^4)}$ and $\Pi_2=e^{\Ein(-c_{1,\mathrm{eff}} z+a_4 z^4)}$ (with vacuum-effective $M_{\mathrm{eff}}^2=M_{\mathrm{Pl,red}}^2-\frac{4}{3}c_H\langle\Tr_F D_F^2\rangle$, induced Bochner/adjoint Laplacian $\Delta_D$, $1/N_F$ trace normalization, and $c_g:c_H=2:3$) achieves four properties:
+  (i)~exact \textbf{tree-level} zero-free propagators on all of $\mathbb{C}$ in all four bosonic sectors around the matched flat vacuum;
+  (ii)~exact IR matching to Gilkey $a_4$~\cite{Gilkey1975,Vassilevich2003} (preserving Papers~I--XIX's low-energy Pati--Salam $a_2+a_4$ EFT, while \emph{superseding} the postulated flat-background $e^{-a\Box}$ spin-$2$ action, massless-GR exchange structure, and $\operatorname{erf}$ Newtonian potential of Paper~XVI Section~2 and Paper~XVII Section~3);
+  (iii)~exact broken-phase zero-pole cancellation for a single gauge-singlet condensate (radial Higgs, Goldstones, massive $W/Z/X$, and $(\sigma,h)$ conformal mixing, physically locking $\Pi_0\equiv\Pi_g\equiv\Pi_H$); and
+  (iv)~a universal all-species upper bound $\delta(L,E_F,E_{\mathrm{gh}})\le 4-2(n-1)(L-1)-(n+\frac{1}{2})E_F-n E_{\mathrm{gh}}$ establishing zero new primitive divergences for all $L\ge 2$ loops and UV-finite one-loop local fermion/Yukawa/ghost diagrams at $n=4$ with zero killers.
+\end{itemize}
+
+\paragraph{Scope, relation to Papers~XVI--XVII, and the one-loop Shapiro--Borel dichotomy.}
+Paper~XX establishes exact algebraic and complex-analytic obstructions (within the stated cutoff and local-curvature classes of Levels~1--3) and constructs a conditional, super-renormalizable, four-dimensional Lorentz-invariant perturbative completion (Level~4). It preserves unchanged the finite-$N$ Barrett matrix results and the low-energy $a_2+a_4$ Pati--Salam EFT, RGEs, SOS stability, and flavor/axion/leptogenesis results of Papers~I--XIX, while \emph{explicitly superseding} the postulated flat-background $e^{-a\Box}$ spin-$2$ realization, massless-GR conserved-source exchange structure, and closed-form $\operatorname{erf}$ Newtonian potential of Paper~XVI Section~2 and Paper~XVII Section~3 (whose shared spin-$2$/spin-$0$ kernel had opposite Weyl $C^2$ sign $\Pi_2'(0)=+a>0$ and a nonzero $R^2$ term $\Pi_0'(0)=+a$, incompatible with Gilkey's $\alpha_C=-18, \alpha_R=0$). Full non-perturbative, all-loop, multi-field UV unitarity remains open across four explicit boundaries:
+\begin{enumerate}
+  \item \emph{Tree-level vs.\ one-loop complex poles (Shapiro--Borel dichotomy):} By the argument of Ref.~\cite{Shapiro2015} and the same Borel proof as Theorem~\ref{thm:level3_nogo}, if one keeps zero killer operators so that one-loop RGE running ($\beta\neq 0$) survives, local one-loop counterterms ($\delta_1 k^2$, $\delta m^2$, $\delta C^2$) are undressed by $e^{\Ein}$ and re-inject complex-conjugate poles at one loop (explicit witness: $e^{\Ein(z^4)}+0.01=0$ at $z_*=+0.96031\pm 0.82726i$). Thus Level~4 faces a crisp choice: either \textbf{Option~(i)} (0 killers, super-renormalizable, preserving Papers~I--XIX's one-loop RGE with tree-level zero-free propagators and fakeon~\cite{Anselmi2017} / strictly perturbative treatment of loop-induced pairs), or \textbf{Option~(ii)} (all-loop UV finiteness $\beta\equiv 0$ via $4$ gravity + $3/1$ gauge + $60$ quartic Modesto--Rachwa\l{} killers~\cite{ModestoRachwal2014,ModestoRachwal2015,ModestoPivaRachwal2016}, which removes local loop counterterms at the cost of freezing one-loop running).
+  \item \emph{Multi-field scalar potentials:} The automatic broken-phase zero-pole cancellation in Theorem~\ref{thm:level4_zero_pole}(c) holds for a single $X=|\Phi|^2$ invariant; in multi-invariant $205$-scalar Pati--Salam potentials, non-radial mass eigenstates and portal-induced spectator masses require explicit dressed mass operators beyond minimal eq.~\eqref{eq:S_UV_level4} to remain tree-level zero-free.
+  \item \emph{Perturbative unitarity and microcausality:} Because $\Ein(a_4 z^4)$ grows exponentially along the $\theta=\pm 45^\circ,\pm 135^\circ$ rays of the $z$-plane, naive circular-arc Wick rotation fails; perturbative Cutkosky unitarity is established for superstring field theory~\mbox{\cite{PiusSen2016,PiusSen2018}} and for scalar nonlocal field theories~\mbox{\cite{ChinTomboulis2018,BrisceseModesto2019}} and expected (conjectured) for the full gauge--gravity--ghost system, with $\Lambda^{-1}$ microcausality smearing and no non-perturbative Lorentzian Hilbert-space Hamiltonian.
+  \item \emph{Graded projectors vs.\ single trace:} Level~4 is a tree-level, single-singlet, matched-vacuum completion evading Levels~1--3, not a single undifferentiated trace $\Tr\,f(D^2/\Lambda^2)$ above $\Lambda$. The six-symbol master action~\eqref{eq:master_action} retains its role as the non-perturbative finite-$N$ Euclidean matrix definition, while the decaying-cutoff continuum spectral action $\Tr\,f_c(D^2/\Lambda^2)$ supplies the $z\to 0$ low-energy $a_2+a_4$ algebraic boundary conditions.
+\end{enumerate}
+
+% ===========================================================================
+\section{Level 1 No-Go: Single-Trace Obstructions Across Three Cutoff Classes and Anisotropic Route 1}
+\label{sec:level1}
+
+\subsection{Exact asymptotic and Hadamard obstruction for single-trace spectral actions}
+\label{subsec:level1_single_trace}
+
+Consider a four-dimensional Euclidean spin manifold with Dirac operator $D$ and bosonic spectral action $S_B=\Tr\,f(D^2/\Lambda^2)$, where $f:\mathbb{R}_{\ge 0}\to\mathbb{R}$ is a cutoff function with convergent moments
+\begin{equation}
+  M_0 \equiv f(0), \qquad M_{2k} \equiv \int_0^\infty v^{k-1} f(v)\,\dd v \quad (k \ge 1),
+  \label{eq:moments_def}
+\end{equation}
+requiring $M_2>0$ for a positive bare Newton constant $G_N>0$ (in Paper~VIII's Laplace convention $M_0=f_0$, $M_2=f_2$, and $M_4=f_4$, matching Paper~XIX's $M_{2k}$ moments where $M_2=2 f_2^{\mathrm{CC}}$ in Chamseddine--Connes notation). Expanding $\Tr\,e^{-t D^2/\Lambda^2}$ to quadratic order in flat-space metric perturbations via the Barvinsky--Vilkovisky nonlocal heat kernel~\mbox{\cite{BarvinskyVilkovisky1990,KurkovLizziVassilevich2013,VIII}} produces the universal spin-$1/2$ Weyl form factor
+\begin{equation}
+  F_W(z) = \frac{1}{3z} + \frac{2\big(f_{\mathrm{struct}}(z)-1\big)}{z^2} + \frac{f_{\mathrm{struct}}(z)-1}{2z},
+  \qquad f_{\mathrm{struct}}(z) \equiv \int_0^1 e^{-z\xi(1-\xi)}\,\dd\xi,
+  \label{eq:FW_def}
+\end{equation}
+where $z = -\Box/\Lambda^2 = k^2/\Lambda^2$ in Euclidean momentum space ($z>0$ spacelike, $z<0$ timelike). For the elementary exponential $e^{-t v}$, the Einstein--Hilbert term scales as $t^{-1}$ while the nonlocal Weyl term scales as $t^0 C_{\mu\nu\rho\sigma}F_W(tz)C^{\mu\nu\rho\sigma}$. Hence for any polynomial-exponential cutoff
+\begin{equation}
+  f(v) = P(v)e^{-\alpha v} = \sum_{j=0}^{d} a_j v^j e^{-\alpha v}
+  = \sum_{j=0}^{d} a_j \left(-\frac{\partial}{\partial t}\right)^j e^{-t v}\Bigg|_{t=\alpha}
+  \qquad (\alpha>0,\; P\not\equiv 0),
+  \label{eq:poly_exp_cutoff}
+\end{equation}
+the resummed transverse-traceless spin-$2$ inverse propagator $\Pi_2^{[f]}(z)$ normalized to $\Pi_2^{[f]}(0)=1$ is
+\begin{equation}
+  \Pi_2^{[f]}(z) = 1 + \frac{6z}{M_2}\,F_W^{[f]}(z),
+  \qquad F_W^{[f]}(z) = \sum_{j=0}^{d} a_j (-z)^j F_W^{(j)}(\alpha z),
+  \label{eq:Pi2_poly_exp}
+\end{equation}
+where we used $\big(-\partial_t\big)^j F_W(tz)\big|_{t=\alpha} = (-z)^j F_W^{(j)}(\alpha z)$ identically.
+
+\begin{theorem}[Level 1 Single-Trace Spectral-Action No-Go]
+\label{thm:level1_single_trace}
+Let $D$ be the four-dimensional Euclidean Dirac operator with resummed spin-$2$ inverse propagator~\eqref{eq:Pi2_poly_exp}.
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Shifted entire family $f_{c_0}(v)=(c_0+v)e^{-v}$.} Note that rescaling $v'=\alpha v$ maps Paper~XIX's $(1+v)e^{-\alpha v}=\alpha^{-1}(\alpha+v')e^{-v'}$ onto this family with $c_0=\alpha$ (so Paper~XIX's $\alpha^*=0.022432$ corresponds to $c_0=0.022432$, while $c_0=1$ corresponds to $\alpha=1$). Positive bare gravity ($M_2=c_0+1>0$) requires $c_0>-1$, with $M_0=c_0$ and $M_4=c_0+2$. The exact spin-$2$ inverse propagator
+  \begin{equation}
+    \Pi_2^{[c_0]}(z) = 1 + \frac{6z}{c_0+1}\Big(c_0 F_W(z) - z F_W'(z)\Big)
+    \label{eq:Pi2_c0}
+  \end{equation}
+  satisfies $\Pi_2^{[c_0]}(0)=1$, small-$z$ expansion $\Pi_2^{[c_0]}(z)=1-\frac{3c_0}{10(c_0+1)}z+\frac{c_0-1}{28(c_0+1)}z^2+O(z^3)$, and two opposite-ray asymptotics:
+  \begin{align}
+    \lim_{z\to+\infty} z\,\Pi_2^{[c_0]}(z) &= -6\,\frac{M_4}{M_2} = -6\,\frac{c_0+2}{c_0+1} < 0,
+    \label{eq:c0_spacelike}\\
+    \Pi_2^{[c_0]}(-x) &= -\frac{3\sqrt{\pi}}{(c_0+1)\sqrt{x}}\left(\frac{x}{4}-c_0-\frac{5}{2} + \frac{10+4c_0}{x}\right) e^{x/4} + O(x^{-1})
+    \nonumber\\
+    &\sim -\frac{3\sqrt{\pi}}{4(c_0+1)}\,\sqrt{x}\,e^{x/4} \longrightarrow -\infty
+    \qquad (x\to+\infty).
+    \label{eq:c0_timelike}
+  \end{align}
+  Consequently, for \textbf{every} $c_0>-1$, $\Pi_2^{[c_0]}(z)$ possesses at least one real spacelike pole $z_+>0$ \textbf{and} at least one real timelike pole $z_-<0$ (scaling as $z_-\approx -(4c_0+6)$ at large $c_0$).
+  \item[\textup{(b)}] \textbf{Arbitrary nonzero polynomial-exponential cutoffs (including signed $M_4\le 0$).} For \textbf{any} nonzero polynomial $P(v)=\sum_{j=0}^d a_j v^j$ with $\alpha>0$ and $M_2>0$, the function $\Pi_2^{[f]}(z)$ is entire of order $\rho=1$ and \textbf{cannot} be zero-free on $\mathbb{C}$: it necessarily has zeros in $\mathbb{C}$ (real and/or complex-conjugate pairs).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Substituting $u=\xi(1-\xi)\in[0,1/4]$ into~\eqref{eq:FW_def} gives $f_{\mathrm{struct}}(z)=2\int_0^{1/4} e^{-zu}(1-4u)^{-1/2}\,\dd u$, whose Watson-lemma expansion as $z\to+\infty$ is $f_{\mathrm{struct}}(z)\sim\sum_{n=0}^\infty \frac{2(2n)!}{n!}z^{-(n+1)}$. Inserting this into~\eqref{eq:FW_def} yields the exact all-orders large-$z$ asymptotic series
+\begin{align}
+  F_W(z) &\sim \sum_{k=1}^{\infty} b_k z^{-k},
+  \qquad b_1=-\frac{1}{6},\quad b_2=-1, \nonumber\\
+  b_k &= 4\,\frac{(2k-6)!}{(k-3)!} + \frac{(2k-4)!}{(k-2)!} > 0 \qquad (\forall\,k\ge 3),
+  \label{eq:FW_bk_exact}
+\end{align}
+verified symbolically through $k=9$ in Script~1 ($b_3=6, b_4=20, b_5=168, b_6=2160, b_7=36960, b_8=786240, b_9=19958400$). In particular, $b_k\neq 0$ for \emph{every} integer $k\ge 1$. Applying $\sum_{j=0}^d a_j(-\partial_t)^j(t^{-k})\big|_{t=\alpha} = \frac{1}{(k-1)!}\int_0^\infty v^{k-1} P(v)e^{-\alpha v}\,\dd v = \frac{M_{2k}}{(k-1)!}$ term by term in~\eqref{eq:Pi2_poly_exp}, the $k=1$ term gives $\frac{6}{M_2}(-\frac{1}{6})M_2=-1$, which cancels the leading $+1$ identically for every $f$, leaving
+\begin{equation}
+  \Pi_2^{[f]}(z) \sim \frac{6}{M_2}\sum_{k=2}^{\infty} \frac{b_k}{(k-1)!}\,M_{2k}\,z^{-(k-1)}
+  \qquad (z\to+\infty).
+  \label{eq:Pi2_klv_allorders}
+\end{equation}
+For part~(a), $k=2$ yields~\eqref{eq:c0_spacelike} with $c_0+2>1>0$ for all $c_0>-1$. Along the timelike ray $z=-x<0$, substituting $\xi=\frac{1}{2}+u$ yields $f_{\mathrm{struct}}(-x)=\sqrt{\pi/x}\,e^{x/4}\operatorname{erf}(\sqrt{x}/2)=\sqrt{\pi/x}\,e^{x/4}+O(x^{-1})$. Keeping both $O(x^{-1})$ and $O(x^{-2})$ terms in $F_W(-x)=\frac{f_{\mathrm{struct}}(-x)}{-2x}+\frac{2f_{\mathrm{struct}}(-x)}{x^2}+O(x^{-1}) = -\frac{\sqrt{\pi}}{2x^{3/2}}(1-\frac{4}{x})e^{x/4}+O(x^{-1})$ and differentiating once yields $F_W'(-x) = \frac{\sqrt{\pi}}{8 x^{3/2}}(1-\frac{10}{x}+\frac{40}{x^2})e^{x/4}+O(x^{-2})$, whence $c_0 F_W(-x)+x F_W'(-x) = \frac{\sqrt{\pi}}{2x^{3/2}}(\frac{x}{4}-c_0-\frac{5}{2}+\frac{10+4c_0}{x})e^{x/4}+O(x^{-1})$ (note the exact subleading bracket $(10+4c_0)/x$ is non-uniform in $c_0$ and governs the large-$c_0$ root shift $z_-\approx -(4c_0+6)$). Multiplying by $\frac{-6x}{c_0+1}$ produces~\eqref{eq:c0_timelike}, verified numerically in Script~1 at $x=200$, $c_0=1$ (exact $\Pi_2(-200)$ divided by the asymptotic bracket gives ratio $1.0015$) and at $c_0=50$ ($z_-=-205.92$ vs.\ $-(4c_0+6)=-206$). Since $\Pi_2^{[c_0]}(0)=+1$ and $\Pi_2^{[c_0]}$ is continuous on $\mathbb{R}$, the Intermediate Value Theorem guarantees both a real root $z_+>0$ and a real root $z_-<0$ for every $c_0>-1$.
+
+For part~(b), suppose for contradiction that $\Pi_2^{[f]}(z)$ had no zeros on $\mathbb{C}$. Because $f_{\mathrm{struct}}(z)$ is entire of order $\rho=1$ (and type $1/4$), finite sums of derivatives and polynomial prefactors preserve entireness and order $\rho\le 1$ (indeed $\rho=1$, matching the $e^{\alpha|z|/4}$ growth along $z\to-\infty$, where $\sum_j a_j(-z)^j F_W^{(j)}(\alpha z)\sim P(-x/4)F_W(-\alpha x)$ cannot cancel for $P\not\equiv 0$). By Hadamard's factorization theorem for order $\rho\le 1$ with $\Pi_2^{[f]}(0)=1$, a zero-free entire function must take the form $\Pi_2^{[f]}(z)=e^{a z}$ for some constant $a\in\mathbb{C}$. On the other hand, we claim that at least one coefficient in~\eqref{eq:Pi2_klv_allorders} with $2\le k\le d+3$ is nonzero. Indeed, if $M_{2k}=0$ for all $3\le k\le d+3$, then multiplying $P(v)=\sum_{i=0}^d a_i v^i$ by $v^2 P(v)e^{-\alpha v}$ and integrating gives the exact linear identity (since $M_{2k}$ already contains one factor of $P(v)$)
+\begin{equation}
+  \int_0^\infty v^2 P(v)^2 e^{-\alpha v}\,\dd v
+  = \sum_{i=0}^{d} a_i \int_0^\infty v^{i+2} P(v) e^{-\alpha v}\,\dd v
+  = \sum_{i=0}^{d} a_i M_{2(i+3)} = 0,
+  \label{eq:L2_positivity}
+\end{equation}
+forcing $P(v)\equiv 0$ by continuity and strict positivity of $v^2 e^{-\alpha v}$ on $(0,\infty)$, a contradiction. Since every $b_k\neq 0$, there exists a smallest integer $m_*\in\{1,\dots,d+2\}$ with $\Pi_2^{[f]}(z) = c_{m_*} z^{-m_*} + O(z^{-m_*-1})$ ($c_{m_*}\neq 0$) as $z\to+\infty$. This contradicts $\Pi_2^{[f]}(z)=e^{a z}$, because $\mathrm{Re}\,a\ge 0$ implies $|e^{a z}|\ge 1\not\to 0$ while $\mathrm{Re}\,a<0$ implies $z^{m_*}|e^{a z}|\to 0\neq |c_{m_*}|$.
+\end{proof}
+
+Table~\ref{tab:level1_scan} reports $50$-digit numerical verifications from Script~1 across $c_0\in[-0.95,50]$ (including Paper~XIX's rescaled $c_0=\alpha^*=0.022432$), three signed $M_4\le 0$ polynomial-exponential test cases (all verified with anti-aliased winding numbers on $|z|=60$, exact parity accounting for real spacelike, real timelike, and conjugate-pair roots), and the completely monotone power-law family of Proposition~\ref{prop:stieltjes}. Note on overlap with Paper~VIII~\cite{VIII}: Paper~VIII Theorem~4.1(a)--(b) previously established real spacelike poles for completely monotone ($M_2, M_4>0$) cutoffs and \emph{both} real spacelike ($z_+>0$) and real timelike ($z_-<0$) spin-$2$ poles for linear-exponential $f_0(1+cu)e^{-u}$ ($c>0$) cutoffs; the new results here are the extension to $c_0\in(-1,0]$, explicit subleading timelike asymptotics~\eqref{eq:c0_timelike} ($z_-\approx -(4c_0+6)$), the Hadamard order-$1$ / $L^2$-positivity obstruction for arbitrary nonzero (including signed $M_4\le 0$) polynomial-exponential cutoffs (Theorem~\ref{thm:level1_single_trace}(b)), and explicit numerical poles across the power-law family below.
+
+\begin{proposition}[Completely Monotone Power-Law Cutoff No-Go]
+\label{prop:stieltjes}
+For any completely monotone cutoff $f(v)=\int_0^\infty \rho(t)e^{-tv}\,\dd t$ with $\rho(t)\ge 0$ and finite moments $M_2,M_4>0$ (cf.\ Paper~VIII~\cite{VIII})---in particular the completely monotone power-law family $f_s(v)=(1+v)^{-s}$ for all $s>2$ (a generalized Stieltjes function of order $s$, which is strictly Stieltjes only for $0<s\le 1$), with $\rho(t)=t^{s-1}e^{-t}/\Gamma(s)$, $M_2=(s-1)^{-1}$, and $M_4=[(s-1)(s-2)]^{-1}$---the resummed spin-$2$ inverse propagator obeys
+\begin{equation}
+  \Pi_2^{[f]}(z) = 1 + \frac{6z}{M_2}\int_0^\infty \rho(t)\,F_W(tz)\,\dd t,
+  \qquad \lim_{z\to+\infty} z\,\Pi_2^{[f]}(z) = -6\,\frac{M_4}{M_2} = -\frac{6}{s-2} < 0,
+  \label{eq:stieltjes_nogo}
+\end{equation}
+and therefore possesses a real spacelike tachyon/ghost pole $z_+>0$ for every $s>2$.
+\end{proposition}
+
+\begin{proof}
+Define $G(y)\equiv F_W(y)+\frac{1}{6y}$ for $y>0$. Since $F_W(y)=-\frac{1}{20}+O(y)$ as $y\to 0^+$ and $F_W(y)=-\frac{1}{6y}-\frac{1}{y^2}+O(y^{-3})$ as $y\to+\infty$, the function $y^2 G(y)$ is continuous and uniformly bounded on $(0,\infty)$ with $\lim_{y\to+\infty}y^2 G(y)=-1$. Rewriting $z\,\Pi_2^{[f]}(z) = \frac{6}{M_2}\int_0^\infty \rho(t)t^{-2}\big[(tz)^2 G(tz)\big]\,\dd t$ (using $\int_0^\infty\rho(t)t^{-1}\,\dd t = M_2$), the integrand is dominated for all $z>0$ by $C\rho(t)t^{-2}\in L^1(0,\infty)$ because $\int_0^\infty \rho(t)t^{-2}\,\dd t = M_4<\infty$ (holding for all $s>2$, including $2<s\le 3$). Dominated convergence gives $\lim_{z\to+\infty}z\,\Pi_2^{[f]}(z) = -6M_4/M_2 < 0$. With $\Pi_2^{[f]}(0)=1$, the Intermediate Value Theorem forces a real root $z_+>0$. Explicit SciPy quadrature in Script~1 locates $z_+ = 9.18083, 5.59899, 3.10330, 1.62735, 0.83101$ for $s=2.5, 3, 4, 6, 10$ (Table~\ref{tab:level1_scan}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Level~1 single-trace pole verification (Script~1, $50$-digit mpmath for shifted/signed kernels and SciPy quadrature for completely monotone $(1+v)^{-s}$). Each tested positive-Newton cutoff across these three classes fails ghost-freedom.}
+\label{tab:level1_scan}
+\footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{} l r r r r l @{}}
+\toprule
+Cutoff $f(v)$ & $M_2$ & $z\Pi_2(+\infty)$ & Real $z_+>0$ & Real $z_-<0$ & Complex pole / status \\
+\midrule
+$(-0.95+v)e^{-v}$ & $0.05$ & $-126.000$ & $16.97492$ & $-0.16837$ & Spacelike + timelike \\
+$v\,e^{-v}$ ($c_0=0$) & $1.00$ & $-12.000$ & $11.88394$ & $-3.87205$ & Spacelike + timelike \\
+$(0.02243+v)e^{-v}$ (P.\,XIX $z'=\alpha^* z$) & $1.02$ & $-11.868$ & $11.81667$ & $-3.96744$ & $z=z'/\alpha^*\approx 527,-177$ \\
+$(1+v)e^{-v}$ ($c_0=1$, $\alpha=1$) & $2.00$ & $-9.000$ & $9.88937$ & $-8.23589$ & Spacelike + timelike \\
+$(5+v)e^{-v}$ ($c_0=5$) & $6.00$ & $-7.000$ & $7.89840$ & $-25.26431$ & Spacelike + timelike \\
+$(50+v)e^{-v}$ ($c_0=50$) & $51.00$ & $-6.118$ & $6.90113$ & $-205.92076$ & Spacelike + timelike \\
+\midrule
+Signed $(2-v)e^{-v}$ ($M_4=0$) & $1.00$ & $0$ ($-36/z$) & $1$ root & none & $W_{60}=3$; $22.52\pm 28.41i$ \\
+Signed $(3-2v)e^{-v}$ ($M_4=-1$) & $1.00$ & $+6.000$ & $2$ roots & none & $W_{60}=4$; $19.37\pm 35.58i$ \\
+Signed $(5v-2v^2)e^{-v}$ ($M_4=-2$) & $1.00$ & $+12.000$ & $2$ roots & $-1.91768$ & $W_{60}=5$; $27.56\pm 37.76i$ \\
+\midrule
+Compl.\ mon.\ $(1+v)^{-2.5}$ & $0.667$ & $-12.000$ & $9.18083$ & --- & Real spacelike tachyon \\
+Compl.\ mon.\ $(1+v)^{-3}$ & $0.500$ & $-6.000$ & $5.59899$ & --- & Real spacelike tachyon \\
+Compl.\ mon.\ $(1+v)^{-4}$ & $0.333$ & $-3.000$ & $3.10330$ & --- & Real spacelike tachyon \\
+Compl.\ mon.\ $(1+v)^{-6}$ & $0.200$ & $-1.500$ & $1.62735$ & --- & Real spacelike tachyon \\
+Compl.\ mon.\ $(1+v)^{-10}$ & $0.111$ & $-0.750$ & $0.83101$ & --- & Real spacelike tachyon \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Route 1 (anisotropic $3+1$ reflection-positive matrix action) Lorentz-violation estimate}
+\label{subsec:route1_anisotropic}
+
+If one abandons four-dimensional Lorentz covariance at the UV cutoff in favor of an anisotropic $3+1$ Euclidean action $S_{\mathrm{mat}}=\int\dd\tau\,\big[\Tr(\dot{D}_3^2)+V_{\mathrm{entire}}(D_3)\big]$ that is strictly quadratic in time derivatives $\dot{D}_3$ and entire only in the spatial Dirac operator $D_3$, Osterwalder--Schrader reflection positivity holds directly and yields a positive-norm finite-$N$ Hilbert space. However, Lorentz invariance is then emergent rather than exact, and $U(N)$ single-trace invariance does not protect universal infrared limiting speeds $c_i=c_j$ across multiplets with distinct total quadratic Casimirs.
+
+\begin{proposition}[Parametric Unbroken-$G_{422}$ Casimir Speed-Mismatch Estimate in Route 1]
+\label{prop:route1_anisotropic}
+Even in the unbroken Pati--Salam phase $G_{422}=SU(4)_C\times SU(2)_L\times SU(2)_R$ at unified coupling $g_4=g_L=g_R=g_X$, the exact total quadratic Casimir invariants differ across gauge, scalar, and fermionic multiplets:
+\begin{align}
+  \text{Gauge bosons:}\quad & C_2(\mathrm{adj},SU(4)_C) = 4 \neq C_2(\mathrm{adj},SU(2)_{L,R}) = 2 &&(\Delta C_2 = 2), \nonumber\\
+  \text{Scalars:}\quad & C_2\big(H_{15}(\mathbf{15},\mathbf{1},\mathbf{1})\big) = 4 \neq C_2\big(\Phi(\mathbf{1},\mathbf{2},\mathbf{2})\big) = \frac{3}{2} &&\Big(\Delta C_2 = \frac{5}{2}\Big), \nonumber\\
+  \text{Fermions:}\quad & C_2\big(\mathbf{16}_F(\mathbf{4},\mathbf{2},\mathbf{1})\big) = \frac{21}{8} \neq C_2\big(\mathbf{10}_F(\mathbf{1},\mathbf{2},\mathbf{2})\big) = \frac{3}{2} &&\Big(\Delta C_2 = \frac{9}{8}\Big).
+  \label{eq:g422_casimirs}
+\end{align}
+With Paper~XIX's unified coupling $\alpha_X = g_X^2/(4\pi) = 1/43.27$ ($g_X=0.538885$) and cutoff ratio $\ln(\Lambda_{\mathrm{sp}}/M_X) = \ln(1.27821\times 10^{17}/2.02286\times 10^{16}) = 1.8435$, one-loop anisotropic self-energies yield a parametric radiative speed-squared splitting $\Delta c_{\mathrm{RG}}^2 \sim \frac{\alpha_X}{4\pi}\Delta C_2\ln(\Lambda_{\mathrm{sp}}/M_X)$ (so $|\delta c|\approx\frac{1}{2}|\Delta c^2|$):
+\begin{align}
+  \Delta c_{\mathrm{RG}}^2(\mathrm{adj}) &\sim 6.78\times 10^{-3} \quad (|\delta c|\sim 3.39\times 10^{-3}), \nonumber\\
+  \Delta c_{\mathrm{RG}}^2(H_{15}\text{ vs.\ }\Phi) &\sim 8.48\times 10^{-3} \quad (|\delta c|\sim 4.24\times 10^{-3}), \nonumber\\
+  \Delta c_{\mathrm{RG}}^2(\mathbf{16}_F\text{ vs.\ }\mathbf{10}_F) &\sim 3.81\times 10^{-3} \quad (|\delta c|\sim 1.91\times 10^{-3}),
+  \label{eq:route1_speed_split}
+\end{align}
+with finite threshold mismatch $\frac{\alpha_X}{\pi}\Delta C_2\sim 8.28\times 10^{-3}$ ($\Delta C_2=\frac{9}{8}$). Because the Standard Model gluons, $W/Z$/photon, quarks, and leptons descend directly from $SU(4)_C\supset SU(3)_c\times U(1)_{B-L}$, $SU(2)_{L,R}$, and $\mathbf{16}_F$, these UV speed mismatches transmit directly into low-energy light-species dispersion relations (and receive further $O(\alpha_{\mathrm{SM}}/\pi)$ radiative splittings below $M_X$). Without order-by-order fine-tuning of $\mathcal{O}(10)$ species-dependent kinetic counterterms~\cite{Collins2004,IengoRussoSerone2009}, $|\delta c|$ exceeds astrophysical vacuum-Cherenkov and ultra-high-energy cosmic-ray Lorentz bounds ($|\delta c|\lesssim 10^{-15}$~\cite{ColemanGlashow1997}) by $\sim 1.9\text{--}4.2\times 10^{12}$.
+\end{proposition}
+
+Thus Route~1 serves strictly as a non-perturbative finite-$N$ unitarity existence model, motivating four-dimensional covariant nonlocal curvature form factors as the viable route to Lorentz-invariant UV completion.
+
+% ===========================================================================
+\section{Levels 2 and 3 Conditional No-Go: Obstructions Against Local-Curvature Unified Lichnerowicz Form Factors}
+\label{sec:levels23}
+
+\subsection{Exact 4D Euclidean Dirac--Lichnerowicz traces and Gilkey $a_4$ matching}
+\label{subsec:lichnerowicz_setup}
+
+Let $D = i\gamma^\mu\nabla_\mu + \gamma_5 D_F$ be the Hermitian four-dimensional Euclidean almost-commutative Dirac operator ($\{\gamma^\mu,\gamma^\nu\}=2\delta^{\mu\nu}\one_4$, $\gamma_\mu^\dagger=\gamma_\mu$, $\gamma_5=\gamma^0\gamma^1\gamma^2\gamma^3$, $\gamma_5^2=\one_4$, $\{\gamma^\mu,\gamma_5\}=0$, $D_F^\dagger=D_F$). Squaring $D$ yields the exact Lichnerowicz--Weitzenb\"ock decomposition $D^2 = \Delta_D - E_D$, where $\Delta_D = -g^{\mu\nu}\nabla_\mu\nabla_\nu$ is the covariant Bochner Laplacian, the bundle curvature is $\Omega_{\mu\nu}=[\nabla_\mu,\nabla_\nu]=\Omega_{\mathrm{spin},\mu\nu}\otimes\one_F + \one_4\otimes\Omega_{\mathrm{YM},\mu\nu}$ with $\Omega_{\mathrm{spin},\mu\nu}=\frac{1}{4}R_{\mu\nu ab}\gamma^{ab}$ and $\Omega_{\mathrm{YM},\mu\nu}=-i F_{\mu\nu}$ ($F_{\mu\nu}^\dagger=F_{\mu\nu}$, $\gamma^{\mu\nu}=\frac{1}{2}[\gamma^\mu,\gamma^\nu]$), and the Hermitian endomorphism $E_D=E_D^\dagger$ is
+\begin{equation}
+  E_D = -\frac{1}{4}R\,\one_4\otimes\one_F - \one_4\otimes D_F^2 - \frac{i}{2}\gamma^{\mu\nu}\otimes F_{\mu\nu} - i\gamma^\mu\gamma_5\otimes(\nabla_\mu D_F).
+  \label{eq:ED_exact}
+\end{equation}
+Explicit $4\times 4$ matrix traces verified symbolically in Script~2 (see ancillary \texttt{verify\_level2\_level3\_lichnerowicz\_nogo.py}) yield:
+\begin{align}
+  \Tr_4(E_D^2) &= +\frac{1}{4}R^2 + 2 R D_F^2 + 4 D_F^4 + 2 F_{\mu\nu}F^{\mu\nu} + 4(\nabla_\mu D_F)^2,
+  \label{eq:tr_ED2}\\
+  \Tr_4(\Omega_{\mu\nu}\Omega^{\mu\nu}) &= -\frac{1}{2}R_{\mu\nu\rho\sigma}^2 - 4 F_{\mu\nu}F^{\mu\nu} = -C^2 + \frac{1}{2}E_4 - \frac{1}{6}R^2 - 4 F_{\mu\nu}F^{\mu\nu},
+  \label{eq:tr_Om2}\\
+  \Tr_4(R E_D) &= -R^2 - 4 R D_F^2,
+  \label{eq:tr_RED}
+\end{align}
+where $C^2 = C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma}$, $E_4$ is the four-dimensional Gauss--Bonnet density, $R_{\mu\nu}^2=\frac{1}{2}(C^2-E_4)+\frac{1}{3}R^2$, $R_{\mu\nu\rho\sigma}^2=2C^2-E_4+\frac{1}{3}R^2$, and $\Tr_4(\Omega_{\mathrm{spin},\mu\nu}\Omega_{\mathrm{YM}}^{\mu\nu})\equiv 0$. Substituting~\eqref{eq:tr_ED2}--\eqref{eq:tr_RED} into Gilkey's~\cite{Gilkey1975} and Vassilevich's~\cite{Vassilevich2003} $a_4$ coefficient
+\begin{equation}
+  360\,a_4(D^2) = \Tr_4\Big(60 R E_D + 180 E_D^2 + 30\Omega^2 + (5R^2-2R_{\mu\nu}^2+2R_{\mu\nu\rho\sigma}^2)\one_4\Big)
+  \label{eq:gilkey_360_def}
+\end{equation}
+(where the pure-Laplacian term contributes $4(5R^2-2R_{\mu\nu}^2+2R_{\mu\nu\rho\sigma}^2)=12 C^2 + 20 R^2 - 4 E_4$, i.e.\ $\frac{1}{30}C^2+\frac{1}{18}R^2-\frac{1}{90}E_4$ in $a_4$) reproduces identically:
+\begin{equation}
+  \alpha_C = -18, \quad \alpha_E = 11, \quad \alpha_R = 0, \quad
+  \xi = \frac{120}{720} = +\frac{1}{6}, \quad \mathrm{YM}_{360} = 180(2)+30(-4) = +240.
+  \label{eq:gilkey_a4_exact}
+\end{equation}
+Every matter term inside $\Tr_4(E_D^2)$ carries a strictly positive coefficient ($+4(\nabla D_F)^2$, $+4 D_F^4$, $+2 F_{\mu\nu}^2$).
+
+Around flat Euclidean space, quadratic gravity $S_E = \frac{M_{\mathrm{Pl,red}}^2}{2}\int\dd^4x\sqrt{g}\,\big[-R + C F_2(z) C + R F_0(z) R\big]$ ($z=\Delta/\Lambda^2$) has spin-$2$ and conformal spin-$0$ inverse propagators~\cite{Tomboulis1997,Modesto2012,VIII}
+\begin{equation}
+  \Pi_2(z) = 1 + 2 z \Lambda^2 F_2(z), \qquad \Pi_0(z) = 1 - 6 z \Lambda^2 F_0(z).
+  \label{eq:Pi2_Pi0_def}
+\end{equation}
+In $1/360$ Gilkey normalization ($a_2=-\frac{1}{3}R$, so the ratio of Einstein--Hilbert to $a_4$ normalization is $\kappa_0\equiv M_2/(3 M_0)$, equal to $\kappa_0=\frac{1}{3}$ at $M_0/M_2=1$, $c_1=\frac{3}{10}$), matching $\Pi_2(z)=1+\frac{2z}{\kappa_0}\hat{F}_2(z)$ at $z\to 0$ with $\hat{F}_2(0)=-\frac{18}{360}=-\frac{1}{20}$ yields $\Pi_2'(0)=-\frac{1}{10\kappa_0}=-\frac{3}{10}\frac{M_0}{M_2}=-c_1$. Requiring ghost-free polynomial UV asymptotics $\Pi_2(z)\sim +A z^n$ ($A>0$) and $\Pi_0(z)\sim +B z^n$ ($B>0$) for even polynomial degree $n\ge 4$ fixes \emph{opposite} signs for the two gravitational form factors (setting $\Lambda=1$ in dimensionless units):
+\begin{equation}
+  F_2(z) \sim +\frac{A}{2}\,z^{n-1} > 0, \qquad F_0(z) \sim -\frac{B}{6}\,z^{n-1} < 0 \qquad (z\to+\infty,\; A,B>0).
+  \label{eq:F2_F0_uv_signs}
+\end{equation}
+
+\subsection{Level 2 No-Go: Two-term Lichnerowicz Higgs tachyon and gauge obstruction}
+\label{subsec:level2_nogo}
+
+Because Gilkey's $a_4$ is built from $E_D^2$ and $\Omega_{\mu\nu}^2$, the most economical nonlocal generalization that preserves a unified operator structure is the two-form-factor Lichnerowicz action
+\begin{equation}
+  S_{\mathrm{Lich},2} = \int\dd^4x\sqrt{g}\left[\Tr_4\!\big(E_D F_E(\Delta_D) E_D\big) + \Tr_4\!\big(\Omega_{\mu\nu} F_\Omega(\Delta_D)\Omega^{\mu\nu}\big)\right].
+  \label{eq:S_Lich2}
+\end{equation}
+
+\begin{theorem}[Level 2 Conditional No-Go: Two-Term Lichnerowicz IR/UV Obstruction]
+\label{thm:level2_nogo}
+Projecting~\eqref{eq:S_Lich2} (with no nonlocal pure-Laplacian curvature kernel) onto the gravitational basis $(C^2, R^2)$ via~\eqref{eq:tr_ED2}--\eqref{eq:tr_Om2} yields an invertible $2\times 2$ linear map of determinant $\frac{1}{4}$:
+\begin{equation}
+  \begin{pmatrix} F_2 \\ F_0 \end{pmatrix}
+  = \begin{pmatrix} 0 & -1 \\ \tfrac{1}{4} & -\tfrac{1}{6} \end{pmatrix}
+    \begin{pmatrix} F_E \\ F_\Omega \end{pmatrix}
+  \iff
+  F_\Omega(z) = -F_2(z), \qquad F_E(z) = 4 F_0(z) - \frac{2}{3} F_2(z).
+  \label{eq:level2_inv}
+\end{equation}
+Consequently:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Parameter-free spacelike upper bound and universal Higgs instability:} Substituting~\eqref{eq:Pi2_Pi0_def} (at $\Lambda=1$) into~\eqref{eq:level2_inv} yields the exact identity $F_E(z)=\frac{3-2\Pi_0(z)-\Pi_2(z)}{3z}$. Therefore, on the entire spacelike ray $z>0$, requiring positive Higgs kinetic term ($F_E(z)>0$) and positive spin-$0$ inverse propagator ($\Pi_0(z)>0$) enforces the strict bound $\Pi_2(z)<3$ without any assumption on polynomial growth degree $(n,A,B)$, excluding every unbounded UV growth $\Pi_2(z)\to+\infty$. In particular, for any $(A,B)\in\mathbb{R}_{>0}^2$ in~\eqref{eq:F2_F0_uv_signs},
+  \begin{equation}
+    F_E^{\mathrm{UV}}(z) = -\left(\frac{1}{3}A + \frac{2}{3}B\right) z^{n-1} < 0
+    \qquad (\forall\, A>0,\; B>0),
+    \label{eq:level2_higgs_nogo}
+  \end{equation}
+  forcing a real spacelike Higgs tachyonic pole whenever $F_E(0)>0$ (unit-moment benchmark witness at $c_1=0.30, A=B=e^{\gamma_E}$: $F_E(0)=+0.1000$, $F_E(5)=-222.26$, zero at $z_H^*=0.46054830$) together with wrong-sign momentum-dependent UV quartic vertices $+4 D_F^2 F_E(\Delta_D) D_F^2$. Crucially, Level~2 fails already in the \emph{infrared} as an $a_4$ candidate: in the pure two-term form $F_{\mathrm{gauge}}(0)=-\frac{4}{3}c_1=-0.4000<0$, while under the full Gilkey $1/360$ dictionary including local $+\frac{1}{30}C^2+\frac{1}{18}R^2$, $F_E$ is shifted by $-\frac{1}{5}$ and already has the wrong sign at $z=0$: $\hat{F}_E(0)=4(0-\frac{1}{18})-\frac{2}{3}(-\frac{1}{20}-\frac{1}{30})=-\frac{1}{6}<0$.
+  \item[\textup{(b)}] \textbf{Gauge-sector UV cancellation and wrong-sign constant limit:} The induced Yang--Mills form factor is
+  \begin{equation}
+    F_{\mathrm{gauge}}(z) = 2 F_E(z) - 4 F_\Omega(z) = 8 F_0(z) + \frac{8}{3} F_2(z)
+    \;\sim\; \frac{4}{3}(A - B)\,z^{n-1}.
+    \label{eq:level2_gauge_nogo}
+  \end{equation}
+  For symmetric spin-$2$/spin-$0$ UV scaling ($A=B$), the leading $O(z^{n-1})$ UV gauge term cancels \emph{identically} ($-\frac{4}{3}+\frac{4}{3}\equiv 0$), destroying gauge super-renormalizability. For the explicit Tomboulis--Kuz'min kernels $F_2=(e^{\Ein(-c_1 z+z^4)}-1)/(2z)$, $F_0=-(e^{\Ein(z^4)}-1)/(6z)$, the subleading $-c_1 z$ term leaves $F_{\mathrm{gauge}}(z)$ approaching the wrong-sign UV constant $\lim_{z\to+\infty}F_{\mathrm{gauge}}(z)=-\frac{4}{3}e^{\gamma_E}c_1=-0.712429<0$ (verified at $z=50$ in Script~2: $-0.712429$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Collecting coefficients of $C^2$ and $R^2$ from~\eqref{eq:tr_ED2}--\eqref{eq:tr_Om2} gives $F_2=-F_\Omega$ and $F_0=\frac{1}{4}F_E-\frac{1}{6}F_\Omega$, whose inversion yields $F_\Omega=-F_2$ and $F_E=4F_0+\frac{2}{3}F_\Omega=4F_0-\frac{2}{3}F_2$. Substituting $F_2=(\Pi_2-1)/(2z)$ and $F_0=(1-\Pi_0)/(6z)$ from~\eqref{eq:Pi2_Pi0_def} gives $F_E=\frac{2(1-\Pi_0)}{3z}-\frac{\Pi_2-1}{3z}=\frac{3-2\Pi_0-\Pi_2}{3z}$, so $F_E>0$ and $\Pi_0>0$ on $z>0$ directly force $\Pi_2<3-2\Pi_0<3$. Substituting~\eqref{eq:F2_F0_uv_signs} yields $F_E^{\mathrm{UV}}=4(-\frac{B}{6})-\frac{2}{3}(\frac{A}{2})=-(\frac{1}{3}A+\frac{2}{3}B)z^{n-1}<0$ and $F_{\mathrm{gauge}}=2(4F_0-\frac{2}{3}F_2)-4(-F_2)=8F_0+\frac{8}{3}F_2\sim(-\frac{4}{3}B+\frac{4}{3}A)z^{n-1}$. At $A=B$ with $e^{\Ein(-c_1 z+z^4)}\sim e^{\gamma_E}(z^4-c_1 z)$ and $e^{\Ein(z^4)}\sim e^{\gamma_E}z^4$, $F_{\mathrm{gauge}}=\frac{4}{3z}[e^{\Ein(-c_1 z+z^4)}-e^{\Ein(z^4)}]\to -\frac{4}{3}e^{\gamma_E}c_1$. Adding a constant local $a_4$ shift $\hat{F}_2=F_2-\frac{1}{30}, \hat{F}_0=F_0-\frac{1}{18}$ shifts $\hat{F}_E$ by $4(-\frac{1}{18})-\frac{2}{3}(-\frac{1}{30})=-\frac{1}{5}$ without altering the dominant $-(\frac{1}{3}A+\frac{2}{3}B)z^{n-1}$ UV term (and makes $\hat{F}_E(0)=-\frac{1}{6}<0$). All identities and numerical witnesses are cross-checked in Script~2.
+\end{proof}
+
+\subsection{Level 3 No-Go: Three-term Lichnerowicz real-axis rescue vs.\ Picard--Borel complex gauge poles}
+\label{subsec:level3_nogo}
+
+Gilkey's $a_4$ in~\eqref{eq:gilkey_360_def} contains a \emph{third} Lichnerowicz invariant, $+60\Tr_4(R E_D)=-60 R^2-240 R D_F^2$. Retaining the local pure-Laplacian curvature term $+\frac{1}{30}C^2+\frac{1}{18}R^2$ (from~\eqref{eq:gilkey_360_def}) and promoting the three Lichnerowicz invariants to nonlocal form factors in $1/360$ Gilkey normalization yields
+\begin{equation}
+  S_{\mathrm{Lich},3} = \int\dd^4x\sqrt{g}\left[\frac{1}{30}C^2 + \frac{1}{18}R^2 + \Tr_4(E_D \hat{F}_E E_D) + \Tr_4(\Omega_{\mu\nu} \hat{F}_\Omega\Omega^{\mu\nu}) + \Tr_4(R \hat{F}_{RE} E_D)\right].
+  \label{eq:S_Lich3}
+\end{equation}
+Because $\Tr_4(R E_D)=-R^2-4 R D_F^2$ enters $R^2$ without entering $C^2$, $F_{\mu\nu}^2$, or $(\nabla D_F)^2$, the exact $1/360$ dictionary decouples $\hat{F}_E$ from $\hat{F}_0$:
+\begin{align}
+  \hat{F}_2(z) &= -\hat{F}_\Omega(z) + \frac{1}{30} = \frac{\kappa_0}{2z}\big(\Pi_2(z)-1\big), \nonumber\\
+  \hat{F}_{RE}(z) &= \frac{1}{4}\hat{F}_E(z) - \frac{1}{6}\hat{F}_\Omega(z) - \hat{F}_0(z) + \frac{1}{18}, \nonumber\\
+  K_{\mathrm{gauge}}(z) &= 2\hat{F}_E(z) - 4\hat{F}_\Omega(z) = 2\hat{F}_E(z) - \frac{2}{15} + \frac{2\kappa_0}{z}\big(\Pi_2(z)-1\big).
+  \label{eq:level3_sol}
+\end{align}
+At $z=0$ in the unit-moment benchmark $\kappa_0=\frac{1}{3}$ ($M_0=M_2$, $c_1=\frac{3}{10}$),%
+\footnote{For Paper~XIX's shifted cutoff at $\Lambda_{\mathrm{WH}}$, $c_1=6.58\times 10^{-3}$ and $\kappa_0=(1+\alpha^*)/(3\alpha^*)\approx 15.2$; the algebraic cancellations below hold for every $\kappa_0>0$.}
+inserting $\hat{F}_E(0)=\frac{1}{2}$ ($\frac{180}{360}$), $\hat{F}_2(0)=-\frac{1}{20}$, and $\hat{F}_0(0)=0$ into eq.~\eqref{eq:level3_sol} reproduces \emph{every} Gilkey $a_4$ coefficient identically: $\hat{F}_\Omega(0)=\frac{1}{30}+\frac{1}{20}=\frac{1}{12}$ ($\frac{30}{360}$), $\hat{F}_{RE}(0)=\frac{1}{8}-\frac{1}{72}+\frac{1}{18}=\frac{1}{6}$ ($\frac{60}{360}$), and $K_{\mathrm{gauge}}(0)=1-\frac{2}{15}-\frac{1}{5}=\frac{2}{3}$ ($\frac{240}{360}$).
+
+Choosing any positive $\hat{F}_E\sim+C_E z^{n-1}$ ($C_E>0$) likewise makes \emph{all four} UV bosonic sectors strictly positive: $\hat{F}_{RE}^{\mathrm{UV}}=[\frac{1}{4}C_E+\kappa_0(\frac{1}{12}A+\frac{1}{6}B)]z^{n-1}>0$, Higgs $+4C_E>0$, and gauge $K_{\mathrm{gauge}}^{\mathrm{UV}}=(2C_E+2\kappa_0 A)z^{n-1}>0$ (equaling $(2C_E+\frac{2}{3}A)z^{n-1}>0$ at $\kappa_0=\frac{1}{3}$).
+
+For the unit-moment benchmark $\hat{F}_E(z)=\frac{1}{2}e^{\Ein(z^4)}$ and $\Pi_2(z)=e^{\Ein(-c_1 z+z^4)}$ ($c_1=0.3$), $K_{\mathrm{gauge}}(x)$ stays strictly positive for all $|x|\ge 50$ by an explicit bound: since $\Ein'(w)=(1-e^{-w})/w\le 1/w$ on $w>0$, $\Ein(x^4+0.3|x|)-\Ein(x^4)\le 0.3/|x|^3\le 2.4\times 10^{-6}$, whence $K_{\mathrm{gauge}}(x)\ge e^{\Ein(x^4)}(1-\frac{2.00001}{3|x|})-\frac{2}{15}>0$ for every $|x|\ge 50$. Combined with fine-grid and $50$-digit Newton minimization on $[-50,50]$ ($\min K_{\mathrm{gauge}}=+0.629861>0$ at $x^*=-0.564413$), this indicates strict positivity on all of $\mathbb{R}$.
+
+\emph{Yet Level~3 still fails in the complex plane.} Because $\Omega_{\mu\nu}=\Omega_{\mathrm{spin}}\oplus\Omega_{\mathrm{YM}}$ remains locked inside a single operator $\hat{F}_\Omega$, zero-free spin-$2$ ($\Pi_2=e^{H_2}$) and zero-free Higgs ($\hat{F}_E=E_0 e^{H_H}$) force the gauge kinetic form factor into
+\begin{equation}
+  K_{\mathrm{gauge}}(z) = 2 E_0 e^{H_H(z)} - \delta_0 + \frac{2\kappa_0}{z}\Big(e^{H_2(z)} - 1\Big)
+  \qquad \Big(E_0=\frac{1}{2},\; \delta_0=\frac{2}{15},\; \kappa_0=\frac{1}{3}\Big).
+  \label{eq:level3_Kgauge}
+\end{equation}
+
+\begin{theorem}[Level 3 Conditional No-Go: Picard--Borel Complex Gauge Poles with Local Pure-Laplacian Curvature]
+\label{thm:level3_nogo}
+Within the three-kernel action~\eqref{eq:S_Lich3} (where the pure-Laplacian $a_4$ curvature term $+\frac{1}{30}C^2+\frac{1}{18}R^2$ remains local), let $E_0>0$, $\kappa_0\neq 0$, $\delta_0\in\mathbb{R}$, and let $H_H(z), H_2(z)$ be \textbf{any} non-constant entire functions with $H_2(0)=0$ (including the locked choice $H_H\equiv H_2$). Then the entire gauge kinetic function $K_{\mathrm{gauge}}(z)$ in~\eqref{eq:level3_Kgauge} \textbf{necessarily} possesses infinitely many zeros in $\mathbb{C}$. In particular, if $H_H$ and $H_2$ are real-valued on $\mathbb{R}$ and $K_{\mathrm{gauge}}(x)>0$ on $\mathbb{R}$, then $K_{\mathrm{gauge}}(z)$ possesses infinitely many complex-conjugate Lee--Wick gauge poles in $\mathbb{C}\setminus\mathbb{R}$.
+\end{theorem}
+
+\begin{proof}
+Because $H_2(0)=0$, the $1/z$ singularity at $z=0$ is removable and $K_{\mathrm{gauge}}(z)$ is entire. Suppose for contradiction that $K_{\mathrm{gauge}}(z)$ had only finitely many zeros in $\mathbb{C}$. By Weierstrass factorization (valid for entire functions of arbitrary, including infinite, order), there exist a nonzero polynomial $P(z)$ and an entire function $H_g(z)$ such that $K_{\mathrm{gauge}}(z)=P(z)e^{H_g(z)}$. Multiplying~\eqref{eq:level3_Kgauge} by $z$ yields
+\begin{equation}
+  2 E_0 z\,e^{H_H(z)} + 2\kappa_0 e^{H_2(z)} - z P(z)\,e^{H_g(z)} = 2\kappa_0 + \delta_0 z.
+  \label{eq:borel_identity}
+\end{equation}
+Move any term whose exponent is constant to the right-hand side and group any terms whose exponents differ by additive constants; we obtain $\sum_{j=1}^{m} a_j(z)\,e^{g_j(z)} = a_0(z)$ ($m\le 3$), where every $a_j(z)$ is a polynomial, every $g_j$ is non-constant entire, and every difference $g_i-g_k$ ($i\neq k$) is non-constant entire. Exhausting all five grouping cases confirms that $a_0(z)\not\equiv 0$ (or forces a direct contradiction):
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\Alph{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item $H_g$ is constant ($e^{H_g}=c$): then $a_0(z)=2\kappa_0+\delta_0 z+c z P(z)$ satisfies $a_0(0)=2\kappa_0\neq 0$, whether $H_H-H_2$ is non-constant ($m=2$) or constant ($m=1$, where $(2E_0 z+2\kappa_0 c')e^{H_2}=a_0$ forces $e^{H_2}$ rational, contradicting non-constancy of $H_2$).
+  \item $H_g$ is non-constant, and all three differences among $\{H_H,H_2,H_g\}$ are non-constant: then $m=3$ and $a_0(z)=2\kappa_0+\delta_0 z$ satisfies $a_0(0)=2\kappa_0\neq 0$.
+  \item $H_g-H_2=\mathrm{const}$ ($e^{H_g}=c e^{H_2}$) while $H_H-H_2$ is non-constant: the grouped $e^{H_2}$ coefficient $2\kappa_0-czP(z)$ is nonzero at $z=0$, leaving $m=2$ with $a_0(0)=2\kappa_0\neq 0$.
+  \item $H_g-H_H=\mathrm{const}$ ($e^{H_g}=c e^{H_H}$) while $H_H-H_2$ is non-constant: if $2E_0-cP\not\equiv 0$ then $m=2$ with $a_0(0)=2\kappa_0\neq 0$; if $2E_0-cP\equiv 0$, eq.~\eqref{eq:borel_identity} collapses to $2\kappa_0 e^{H_2}=2\kappa_0+\delta_0 z$, contradicting zero-freeness of $e^{H_2}$ (if $\delta_0\neq 0$) or non-constancy of $H_2$ (if $\delta_0=0$).
+  \item $H_H-H_2=\mathrm{const}$ ($e^{H_H}=c' e^{H_2}$): if $H_g-H_2$ is non-constant then $m=2$ with $a_0(0)=2\kappa_0\neq 0$; if $H_g-H_2=\mathrm{const}$ as well, eq.~\eqref{eq:borel_identity} collapses to $[2\kappa_0+z(2E_0 c'-cP(z))]e^{H_2}=2\kappa_0+\delta_0 z$, forcing $e^{H_2}$ to be rational and contradicting non-constancy of $H_2$.
+\end{enumerate}
+In every remaining $m\ge 1$ case, because every non-constant entire exponential $e^u$ is transcendental ($T(r,e^u)/\log r\to\infty$), all polynomial coefficients $a_j$ are small functions in the Nevanlinna sense ($T(r,a_j)=O(\log r)=o(T(r,e^{g_i-g_k}))$). By Borel's theorem on linear combinations of exponentials with small-growth meromorphic coefficients~\cite{YangYi2003}, $\sum_{j=1}^m a_j(z)e^{g_j(z)}=a_0(z)$ forces $a_0(z)\equiv 0$, contradicting $a_0(0)=2\kappa_0\neq 0$. When $H_H, H_2$ are real on $\mathbb{R}$, the Schwarz reflection principle pairs every non-real zero into complex conjugates $z_*,\bar{z}_*$.
+\end{proof}
+
+Script~2 verifies Theorem~\ref{thm:level3_nogo} on the unit-moment benchmark ($\kappa_0=\frac{1}{3},\delta_0=\frac{2}{15},c_1=\frac{3}{10}$) at $50$-digit precision with an adaptive-bisection argument-principle integrator enforcing $\max|\Delta\arg|\le 0.25\,\mathrm{rad}$ on every sub-arc:
+\begin{itemize}
+  \item $K_{\mathrm{gauge}}(x)$ stays strictly positive across $[-50,+50]$ ($K(0)=2/3$; exact $50$-digit continuous real-axis minimum $0.629861$ at $x^*=-0.564413$ distinct, and $0.608218$ at $x^*=+0.299473$ locked) and grows as $e^{\gamma_E}x^4$ for $|x|\to\infty$;
+  \item Adaptive winding counts \textbf{2}, \textbf{4}, and \textbf{14} complex zeros inside $|z|=1.00, 1.25, 1.40$ in both cases;
+  \item The lowest-modulus complex-conjugate gauge poles sit \emph{below} the cutoff scale $|z|=1$:
+  \begin{align}
+    z_*^{(\mathrm{distinct})} &= +0.51080343 \pm 0.66998325\,i &&(|z_*|=0.8425), \nonumber\\
+    z_*^{(\mathrm{locked})} &= +0.52195765 \pm 0.58980518\,i &&(|z_*|=0.7876),
+    \label{eq:level3_poles}
+  \end{align}
+  verified to residuals $|K_{\mathrm{gauge}}(z_*)|<2.2\times 10^{-51}$.
+\end{itemize}
+
+\begin{remark}[Conditional scope of Levels~2--3 and the four-kernel unbroken escape]
+Theorems~\ref{thm:level2_nogo} and~\ref{thm:level3_nogo} are explicitly conditional on keeping the pure-Laplacian $a_4$ curvature combination $+\frac{1}{30}C^2+\frac{1}{18}R^2$ \emph{local}. If one promotes that combination itself to carry a fourth nonlocal form factor $F_{\mathrm{curv}}(\Delta/\Lambda^2)$ alongside $(\hat{F}_E, \hat{F}_\Omega, \hat{F}_{RE})$, the $4\times 4$ unbroken-phase projection map becomes invertible \emph{without} separating $\Omega_{\mathrm{spin}}$ from $\Omega_{\mathrm{YM}}$ (verified symbolically in Script~2):
+\begin{align}
+  \hat{F}_E &= \frac{1}{4}K_H, &
+  \hat{F}_\Omega &= \frac{1}{8}K_H - \frac{1}{4}K_g, \nonumber\\
+  F_{\mathrm{curv}} &= 30\hat{F}_2 + \frac{15}{4}K_H - \frac{15}{2}K_g, &
+  \hat{F}_{RE} &= -\hat{F}_0 + \frac{5}{3}\hat{F}_2 + \frac{1}{4}K_H - \frac{3}{8}K_g,
+  \label{eq:four_kernel_escape}
+\end{align}
+matching Gilkey's $a_4$ at $z=0$ ($F_{\mathrm{curv}}=1, \hat{F}_E=\frac{1}{2}, \hat{F}_\Omega=\frac{1}{12}, \hat{F}_{RE}=\frac{1}{6}$) and allowing four simultaneously zero-free unbroken-phase propagators. Even more generally, freeing all \emph{five} independent Barvinsky--Vilkovisky second-order form factors $(F_C, F_R, \hat{F}_E, \hat{F}_\Omega, \hat{F}_{RE})$~\cite{BarvinskyVilkovisky1990} (giving separate kernels to $C^2$ and $R^2$) solves all five unbroken and conformal-mixing combinations independently without splitting $\Omega$ (verified in Script~2), showing that the Levels~2--3 obstructions arise from restricting to two or three nonlocal kernels with local pure-Laplacian curvature.
+
+In the restricted four-kernel basis~\eqref{eq:four_kernel_escape}, however, setting $K_H=2\Pi_H$ and $K_g=\frac{2}{3}\Pi_H$ still locks the conformal $R\cdot D_F^2$ mixing kernel in $\Tr_4(R\hat{F}_{RE}E_D)$ to $6\hat{F}_{RE}(z)=\frac{3}{2}\Pi_H(z)+10\hat{F}_2(z)-6\hat{F}_0(z)\neq\Pi_H(z)$ (breaking exact $(\sigma,h)$ determinant factorization), while $\Tr_4(E_D\hat{F}_E E_D)$ retains raw matrix-valued $\Tr_F(D_F^2\hat{F}_E D_F^2)$ non-singlet Stueckelberg contamination. Section~\ref{sec:level4} therefore adopts an explicitly orthogonal Singer--Thorpe $+$ Clifford-grade reparametrization that isolates every sector---including gauge-singlet quartics---cleanly in both unbroken and single-condensate broken phases. Figure~\ref{fig:p20_curves} contrasts Level~1's real spin-$2$ zeros and Level~3's complex Borel gauge zeros directly against Level~4's strictly positive real-axis propagator and $n=4$ conical convergence wedges.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % ==================== PANEL (a): Real-Axis Spin-2 Inverse Propagator ====================
+  \begin{scope}[xshift=0cm, yshift=0cm]
+    % Reference lines: Pi_2 = 0 (y=1.5), z = 0 (x=2.396)
+    \draw[Gray!55, densely dashed, line width=0.65pt] (0, 1.500) -- (5.8, 1.500);
+    \draw[Gray!40, densely dotted, line width=0.6pt] (2.396, 0) -- (2.396, 4.0);
+
+    % Level 1 shifted c0=1 curve (exact 50-digit coords, clipped strictly inside x<=5.80)
+    \draw[BrickRed!85!black, densely dashed, line width=1.15pt] plot coordinates {
+      (0.101,0.459) (0.152,0.739) (0.202,0.995) (0.253,1.228) (0.303,1.440) (0.354,1.632) (0.455,1.964) (0.557,2.232) (0.658,2.446) (0.759,2.614) (0.911,2.791) (1.063,2.897) (1.215,2.948) (1.317,2.958) (1.468,2.943) (1.671,2.884) (1.874,2.795) (2.127,2.658) (2.396,2.500) (2.684,2.330) (2.988,2.161) (3.292,2.009) (3.596,1.875) (3.900,1.760) (4.204,1.662) (4.508,1.581) (4.812,1.515) (4.890,1.500) (5.116,1.461) (5.419,1.418) (5.724,1.383) (5.800,1.376)
+    };
+
+    % Level 4 Ein(-0.3z + z^4) curve (exact 50-digit coords)
+    \draw[MidnightBlue, line width=1.4pt] plot coordinates {
+      (2.150,3.999) (2.162,3.732) (2.175,3.509) (2.194,3.247) (2.213,3.051) (2.238,2.868) (2.263,2.747) (2.295,2.651) (2.333,2.580) (2.370,2.530) (2.396,2.500) (2.427,2.463) (2.459,2.430) (2.484,2.412) (2.503,2.407) (2.522,2.414) (2.541,2.438) (2.560,2.484) (2.578,2.560) (2.597,2.677) (2.616,2.849) (2.635,3.095) (2.654,3.439) (2.673,3.909) (2.677,4.000)
+    };
+
+    % Marked real roots & minimum
+    \fill[BrickRed!85!black] (0.319, 1.500) circle (2.0pt);
+    \fill[BrickRed!85!black] (4.890, 1.500) circle (2.0pt);
+    \fill[MidnightBlue] (2.503, 2.407) circle (1.9pt);
+
+    % Frame & ticks
+    \draw[line width=0.75pt] (0,0) rectangle (5.8,4.0);
+    \foreach \xv/\xl in {0.378/-8, 1.387/-4, 2.396/0, 3.404/4, 4.413/8, 5.422/12} {
+      \draw (\xv, 0) -- (\xv, 0.09);
+      \node[below, font=\scriptsize] at (\xv, -0.02) {$\xl$};
+    }
+    \foreach \yv/\yl in {0.500/-1, 1.500/0, 2.500/1, 3.500/2} {
+      \draw (0, \yv) -- (0.09, \yv);
+      \node[left, font=\scriptsize] at (-0.02, \yv) {$\yl$};
+    }
+
+    % Clean callouts
+    \draw[->, BrickRed!85!black, line width=0.6pt] (0.78, 0.85) -- (0.36, 1.43);
+    \node[right, font=\scriptsize, text=BrickRed!85!black] at (0.72, 0.82) {$z_-{=}{-}8.24$};
+    \draw[->, BrickRed!85!black, line width=0.6pt] (4.89, 2.18) -- (4.89, 1.59);
+    \node[above, font=\scriptsize, text=BrickRed!85!black] at (4.89, 2.15) {$z_+{=}{+}9.89$};
+    \draw[->, MidnightBlue, line width=0.6pt] (3.32, 3.25) -- (2.58, 2.47);
+    \node[right, font=\scriptsize, text=MidnightBlue, align=left] at (3.28, 3.30) {$\Pi_{2,\min}{=}0.907$\\at $z{=}0.422$};
+
+    % Axis labels & title
+    \node[below, font=\footnotesize] at (2.90, -0.45) {Euclidean momentum squared $z = k^2/\Lambda^2$};
+    \node[rotate=90, above, font=\footnotesize] at (-0.52, 2.00) {Inverse propagator $\Pi_2(z)$};
+    \node[above, font=\footnotesize\bfseries] at (2.80, 4.06) {(a) Real-axis $\Pi_2(z)$: L1 vs.\ L4};
+
+    % Legend in empty bottom-right area
+    \node[draw=Gray!50, fill=white, rounded corners=2pt, inner sep=2.5pt, anchor=south east, font=\scriptsize] at (5.65, 0.14) {
+      \begin{tabular}{@{}l@{\;}l@{}}
+        \tikz{\draw[MidnightBlue, line width=1.4pt] (0,0)--(0.35,0);} & L4 $e^{\Ein(-0.3z+z^4)}$ \\
+        \tikz{\draw[BrickRed!85!black, densely dashed, line width=1.15pt] (0,0)--(0.35,0);} & L1 $(1{+}v)e^{-v}$ ($c_0{=}1$)
+      \end{tabular}
+    };
+  \end{scope}
+
+  % ==================== PANEL (b): Complex z-Plane (1:1 aspect ratio) ====================
+  \begin{scope}[xshift=7.35cm, yshift=0cm]
+    % Clipped interior: [-1.6, 1.6]^2 mapped to [0, 4.0]^2 via 2.0 + 1.25*(Re, Im)
+    \begin{scope}
+      \clip (0,0) rectangle (4.0, 4.0);
+      % Level 4 n=4 conical convergence wedges: cos(4 theta) > 0 (+-22.5 deg around cardinal axes)
+      \foreach \ang in {0, 90, 180, 270} {
+        \fill[ForestGreen!13] (2.0, 2.0) -- ++({\ang-22.5}:3.2) arc ({\ang-22.5}:{\ang+22.5}:3.2) -- cycle;
+      }
+      % Blow-up 45-degree diagonals (cos 4 theta = -1)
+      \draw[Orange!80!black, densely dashed, line width=0.65pt] (0,0) -- (4.0,4.0);
+      \draw[Orange!80!black, densely dashed, line width=0.65pt] (0,4.0) -- (4.0,0);
+      % Cardinal axes
+      \draw[Gray!65, thin] (0, 2.0) -- (4.0, 2.0);
+      \draw[Gray!65, thin] (2.0, 0) -- (2.0, 4.0);
+      % Winding circles R = 1.00 (1.25 cm), 1.25 (1.5625 cm), 1.40 (1.75 cm)
+      \draw[Gray!75!black, densely dotted, line width=0.65pt] (2.0, 2.0) circle (1.250);
+      \draw[Gray!60!black, densely dotted, line width=0.55pt] (2.0, 2.0) circle (1.5625);
+      \draw[Gray!50!black, densely dotted, line width=0.55pt] (2.0, 2.0) circle (1.750);
+      % Verified Level 3 complex gauge zeros inside |z| <= 1.40 (6 conjugate pairs)
+      \foreach \rx/\ry in {
+        0.5108/-0.6700, 0.5108/0.6700,
+        -0.9505/-0.5029, -0.9505/0.5029,
+        -0.7193/-1.0703, -0.7193/1.0703,
+        1.0863/-0.7632, 1.0863/0.7632,
+        -1.0852/-0.8178, -1.0852/0.8178,
+        0.8521/-1.1045, 0.8521/1.1045
+      } {
+        \fill[BrickRed!85!black] ({2.0 + 1.25*\rx}, {2.0 + 1.25*\ry}) circle (1.7pt);
+      }
+      % Highlight lowest-modulus witness z_* = +0.511 +- 0.670i
+      \draw[BrickRed!85!black, line width=0.65pt] ({2.0 + 1.25*0.5108}, {2.0 + 1.25*0.6700}) circle (3.4pt);
+      \node[font=\scriptsize, text=BrickRed!85!black] at (2.82, 3.16) {$z_*$};
+      \node[font=\scriptsize, text=ForestGreen!75!black] at (3.40, 2.22) {$+$};
+      \node[font=\scriptsize, text=ForestGreen!75!black] at (0.60, 2.22) {$+$};
+    \end{scope}
+
+    % Frame & ticks
+    \draw[line width=0.75pt] (0,0) rectangle (4.0,4.0);
+    \foreach \zv in {-1, 0, 1} {
+      \pgfmathsetmacro{\pos}{2.0 + 1.25*\zv}
+      \draw (\pos, 0) -- (\pos, 0.09);
+      \node[below, font=\scriptsize] at (\pos, -0.02) {$\zv$};
+      \draw (0, \pos) -- (0.09, \pos);
+      \node[left, font=\scriptsize] at (-0.02, \pos) {$\zv$};
+    }
+    \node[below, font=\footnotesize] at (2.00, -0.45) {$\mathrm{Re}\,z$};
+    \node[rotate=90, above, font=\footnotesize] at (-0.42, 2.00) {$\mathrm{Im}\,z$};
+    \node[above, font=\footnotesize\bfseries] at (2.00, 4.06) {(b) Complex $z$-plane ($n{=}4$ \& L3)};
+
+    % External clean key to the right of square plot (zero overlap!)
+    \node[draw=Gray!50, fill=white, rounded corners=2pt, inner sep=3.0pt, anchor=west, font=\scriptsize, align=left] at (4.14, 2.00) {
+      \textbf{Complex-plane key}\\[3pt]
+      \tikz{\fill[ForestGreen!18, draw=ForestGreen!60!black] (0,0) rectangle (0.28,0.16);} L4 $\cos(4\theta){>}0$\\
+      \quad ($\pm 22.5^\circ$ wedges)\\[2.5pt]
+      \tikz{\draw[Orange!80!black, densely dashed, line width=0.75pt] (0,0.06)--(0.28,0.06);} $\pm 45^\circ$ rays\\
+      \quad ($\cos 4\theta{=}-1$)\\[2.5pt]
+      \tikz{\fill[BrickRed!85!black] (0.14,0.07) circle (1.7pt);} L3 YM zeros\\
+      \quad $z_*{=}0.51{\pm}0.67i$\\[2.5pt]
+      \tikz{\draw[Gray!70!black, densely dotted, line width=0.7pt] (0,0.06)--(0.28,0.06);} $|z|{=}1,1.25,1.4$\\
+      \quad $W{=}2,4,14$\\[2.5pt]
+      \textbf{L4:} $0$ zeros on $\mathbb{C}$
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Exact $50$-digit vector plots contrasting Levels~1 and~3 against Level~4 (unit-moment benchmark $c_1=0.3$, $a_4=1$). (a)~Real-axis spin-$2$ inverse propagator $\Pi_2(z)$: Level~1's shifted single-trace kernel $(1+v)e^{-v}$ crosses zero at both $z_-=-8.24$ and $z_+=+9.89$, whereas Level~4's $\exp(\Ein(-0.3z+z^4))$ stays strictly positive everywhere with exact analytic minimum $\Pi_{2,\min}=0.9074$ at $z_{\min}=0.422$ and symmetric $z^4$ UV growth. (b)~Complex $z$-plane showing Level~4's four $n=4$ conical convergence wedges ($\cos 4\theta>0$, $\pm 22.5^\circ$ around all four cardinal axes) and $\pm 45^\circ$ blow-up diagonals alongside representative verified Level~3 complex-conjugate gauge zeros inside $|z|\le 1.40$ (adaptive winding counts $W=2,4,14$ at $R=1.00,1.25,1.40$; lowest pair $z_*=+0.511\pm 0.670i$ circled).}
+\label{fig:p20_curves}
+\end{figure}
+
+% ===========================================================================
+\section{Level 4: Clifford-Graded Lichnerowicz--Tomboulis Completion}
+\label{sec:level4}
+
+\subsection{Pointwise Singer--Thorpe $SO(4)$ and Clifford-grade orthogonal projections}
+\label{subsec:graded_proj}
+
+Levels~1--3 establish exact obstructions within the three analyzed single-trace cutoff classes and local-curvature two-/three-term Lichnerowicz lifts, while even the four-kernel nonlocal-$F_{\mathrm{curv}}$ escape~\eqref{eq:four_kernel_escape} mixes sectors in the broken phase. A clean, manifestly diffeomorphism- and gauge-covariant escape is obtained by performing the exact four-dimensional spinor analogue of the Helmholtz--Hodge decomposition $-\nabla^2\mathbf{V}=-\nabla(\nabla\cdot\mathbf{V})+\nabla\times(\nabla\times\mathbf{V})$ via \emph{pointwise algebraic projections} on the curvature tensors of $D^2$.
+
+\begin{definition}[Pointwise Graded Curvature Projections of $D^2$]
+\label{def:graded_proj}
+Split the Lichnerowicz invariants of $D=D_M\otimes\one_F+\gamma_5\otimes D_F$ into three covariant pieces: pure-manifold spin curvature $\Omega_{\mathrm{spin}}$, Yang--Mills bundle curvature $\Omega_{\mathrm{YM}}=-i F_{\mu\nu}$ (which combines with $\mathcal{P}_{\mathrm{Cl}_2}(E_{\mathrm{mat}})$ in Gilkey's $a_4$ to yield $180(2)+30(-4)=+240 F^2$), and inner-fluctuation matter endomorphism $E_{\mathrm{mat}}\equiv E_D-E_{D_M}=E_D+\frac{1}{4}R\,\one_4\otimes\one_F$. Let $\Delta_D\equiv -g^{\mu\nu}\nabla_\mu\nabla_\nu$ acting on $\mathcal{K}_I(D)$ denote the induced covariant (Levi-Civita $+$ adjoint bundle) Bochner Laplacian---specifically $\Delta_{\Lambda^2\otimes\mathrm{End}(S)}$ on $2$-forms $\mathcal{K}_{2,0}$ and $\Delta_{\mathrm{adj}}\mathcal{O}=-g^{\mu\nu}[\nabla_\mu,[\nabla_\nu,\mathcal{O}]]$ on endomorphisms $\mathcal{K}_{g,H}$ (since $\nabla_\alpha\gamma^\mu=0$, $\Delta_{\mathrm{adj}}$ preserves Clifford grades identically and annihilates constant scalars). Define four mutually orthogonal pointwise projections:
+\begin{enumerate}
+  \item \textbf{Spin-$2$ Weyl ($SO(4)$ Singer--Thorpe~\cite{SingerThorpe1969}):} $\mathcal{K}_2(D)\equiv\mathcal{P}_{\mathrm{Weyl}}(\Omega_{\mathrm{spin}})=\frac{1}{4}C_{\mu\nu ab}\gamma^{ab}\otimes\one_F$, giving $\Tr_4(\mathcal{K}_{2,\mu\nu}\mathcal{K}_2^{\mu\nu})=-\frac{1}{2}C^2$.
+  \item \textbf{Spin-$0$ Scalar ($SO(4)$ Singer--Thorpe):} $\mathcal{K}_0(D)\equiv\mathcal{P}_{\mathrm{scalar}}(\Omega_{\mathrm{spin}})=\frac{R}{24}\gamma_{\mu\nu}\otimes\one_F$ (from the scalar Riemann piece $G_{\mu\nu ab}=\frac{R}{12}(g_{\mu a}g_{\nu b}-g_{\mu b}g_{\nu a})$), giving $\Tr_4(\mathcal{K}_{0,\mu\nu}\mathcal{K}_0^{\mu\nu})=-\frac{1}{12}R^2$ with \textbf{zero} $D_F^2$ contamination even when $\Tr_F(D_F^2)\neq 0$.
+  \item \textbf{Yang--Mills Gauge (Clifford grade $2$):} $\mathcal{K}_g(D)\equiv\mathcal{P}_{\mathrm{Cl}_2}(E_{\mathrm{mat}})=-\frac{i}{2}\gamma^{\mu\nu}\otimes F_{\mu\nu}$, giving $\Tr_4(\mathcal{K}_g^2)=+2 F_{\mu\nu}F^{\mu\nu}$.
+  \item \textbf{Higgs Kinetic \& Quartic (Clifford grades $3\oplus 0$):} $\mathcal{K}_H^{(3)}(D)\equiv\mathcal{P}_{\mathrm{Cl}_3}(E_{\mathrm{mat}})=-i\gamma^\mu\gamma_5\otimes\nabla_\mu D_F$ and $\mathcal{K}_H^{(0)}(D)\equiv\mathcal{P}_{\mathrm{Cl}_0}(E_{\mathrm{mat}})=-\one_4\otimes D_F^2$, giving $\Tr_4((\mathcal{K}_H^{(3)})^2)=+4(\nabla_\mu D_F)^2$ and $\Tr_4((\mathcal{K}_H^{(0)})^2)=+4 D_F^4$ with \textbf{zero} $R$ mixing and vanishing kinetic-quartic cross-trace ($\Tr_4(\mathcal{K}_H^{(3)}\mathcal{K}_H^{(0)})\equiv 0$, preserved by the adjoint Bochner Laplacian $\Delta_D$).
+\end{enumerate}
+\end{definition}
+
+Using the Singer--Thorpe scalar curvature $\mathcal{K}_0\subset\Omega_{\mathrm{spin}}$ rather than naive $\Tr(E_D)$ is crucial: because $\Tr_F(D_F^2)>0$, taking the Clifford-$0$ trace of $E_D$ would mix $R$ with $\Tr_F(D_F^2)$, and a counterfactual Clifford-$0$ weight matching $F_0<0$ would inject a negative UV quartic $-|F_0|(\Tr_F D_F^2)^2$. Script~3 verifies explicitly in $4\times 4$ SymPy algebra that $\Tr_4(\mathcal{K}_2\mathcal{K}_0)=0$ for a nonzero Weyl tensor combined with arbitrary symbolic $R\neq 0$, $\Tr_4(\mathcal{K}_2^2)=-\frac{1}{2}C^2$, $\Tr_4(\mathcal{K}_0^2)=-\frac{1}{12}R^2$, and all matter cross-traces vanish identically.%
+\footnote{For the full spin curvature $\Omega_{\mathrm{spin}}=\mathcal{K}_2\oplus\mathcal{P}_{\mathring{\mathrm{Ric}}}(\Omega_{\mathrm{spin}})\oplus\mathcal{K}_0$, the three orthogonal pieces sum to $\Tr_4(\Omega_{\mathrm{spin}}^2)=-\frac{1}{2}C^2-\mathring{R}_{\mu\nu}^2-\frac{1}{12}R^2=-C^2+\frac{1}{2}E_4-\frac{1}{6}R^2$, where the traceless-Ricci piece is eliminated modulo the topological Gauss--Bonnet density $E_4$.}
+Figure~\ref{fig:p20_prism} summarizes this orthogonal spectral-prism architecture and its tree-level and one-loop consequences.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\footnotesize,
+  pbox/.style={draw, rounded corners=3pt, align=center, inner sep=4pt, line width=0.75pt}
+]
+  % Column 1: Input Dirac Squared
+  \node[pbox, draw=MidnightBlue, fill=MidnightBlue!7, text width=2.25cm, minimum height=2.2cm] (D2) at (0.0, 2.55) {
+    \textbf{Dirac Operator}\\[2pt]
+    $D^2 = \Delta_D - E_D$\\[3pt]
+    {\scriptsize Covariant split:\\$\Omega_{\mathrm{spin}},\;\Omega_{\mathrm{YM}},$\\$E_{\mathrm{mat}}{=}E_D{+}\tfrac{1}{4}R$}
+  };
+
+  % Column 2: 4 Orthogonal Pointwise Projections (x = 3.55)
+  \node[pbox, draw=MidnightBlue, fill=MidnightBlue!5, text width=3.15cm] (K2) at (3.55, 4.65) {
+    \textbf{Spin-$2$ Weyl} ($\mathcal{K}_2$)\\
+    {\scriptsize $\mathcal{P}_{\mathrm{Weyl}}(\Omega_{\mathrm{spin}})$; $\Tr_4{=}-\tfrac{1}{2}C^2$}
+  };
+  \node[pbox, draw=RoyalBlue, fill=RoyalBlue!6, text width=3.15cm] (K0) at (3.55, 3.25) {
+    \textbf{Spin-$0$ Scalar} ($\mathcal{K}_0$)\\
+    {\scriptsize $\tfrac{R}{24}\gamma_{\mu\nu}$; $0$ $D_F^2$ mixing}
+  };
+  \node[pbox, draw=ForestGreen!75!black, fill=ForestGreen!6, text width=3.15cm] (Kg) at (3.55, 1.85) {
+    \textbf{Yang--Mills} ($\mathcal{K}_g$)\\
+    {\scriptsize $\mathcal{P}_{\mathrm{Cl}_2}(E_{\mathrm{mat}})$; $+2F_{\mu\nu}^2$}
+  };
+  \node[pbox, draw=DarkOrchid!85!black, fill=DarkOrchid!6, text width=3.15cm] (KH) at (3.55, 0.45) {
+    \textbf{Higgs} ($\mathcal{K}_H^{(3)}\!\oplus\!\mathcal{K}_H^{(0)}$)\\
+    {\scriptsize Cl$_3$ kin.\ $+$ Cl$_0$ singlet $V_4$}
+  };
+
+  % Column 3: Universal Tomboulis-Kuz'min Dressing (x = 7.65)
+  \node[pbox, draw=MidnightBlue, fill=MidnightBlue!7, text width=3.25cm] (Pi2) at (7.65, 4.65) {
+    \textbf{Weyl Kernel $\Pi_2(z)$}\\
+    {\scriptsize $e^{\Ein(-c_{1,\mathrm{eff}} z + a_4 z^4)}$}\\
+    {\scriptsize $a_4$ slope $-c_{1,\mathrm{eff}}$; $1/k^{10}$ UV}
+  };
+  \node[pbox, draw=ForestGreen!75!black, fill=ForestGreen!6, text width=3.25cm, minimum height=3.45cm] (PiLock) at (7.65, 1.85) {
+    \textbf{Locked Kernel}\\[2pt]
+    $\Pi_0 \equiv \Pi_g \equiv \Pi_H$\\
+    $= \exp\!\big(\Ein(a_4 z^4)\big)$\\[4pt]
+    {\scriptsize Locked by broken-phase\\$\Pi_V^{\mathrm{broken}}$ \& $(\sigma,h)$ det.\\factorization ($M_{\mathrm{eff}}^2$-matched)}
+  };
+
+  % Column 4: Consequences & One-Loop Fork (strict relative positioning -> zero overlap!)
+  \node[pbox, draw=RoyalBlue!85!black, fill=RoyalBlue!5, text width=3.40cm, inner sep=3.5pt, align=left, anchor=north] (UVok) at (11.72, 5.52) {
+    \textbf{Tree \& $L\ge 2$ Properties}\\[2pt]
+    {\scriptsize$\bullet$ Zero extra poles on $\mathbb{C}$ (1-singlet)\\
+    $\bullet$ Exact Gilkey $a_2{+}a_4$ IR match\\
+    $\bullet$ $\delta\le 4{-}6(L{-}1){-}\tfrac{9}{2}E_F{-}4E_{\mathrm{gh}}$\\
+    $\bullet$ $L\ge 2$ UV finite ($0$ killers)}
+  };
+  \node[pbox, draw=BrickRed!80!black, dashed, fill=BrickRed!5, text width=3.40cm, inner sep=3.5pt, align=left, below=0.30cm of UVok] (Fork) {
+    \textbf{1-Loop Shapiro--Borel Fork}\\[2pt]
+    {\scriptsize\textbf{Opt.~(i):} $0$ killers, RGE intact (fakeon/pert.\ loop pairs)\\[2pt]
+    \textbf{Opt.~(ii):} Modesto--Rachwa\l{} killers ($\beta\equiv 0$, RGE frozen)}
+  };
+
+  % Prism rays Col 1 -> Col 2
+  \draw[->, line width=0.8pt, draw=MidnightBlue] (D2.east) -- (K2.west);
+  \draw[->, line width=0.8pt, draw=RoyalBlue] (D2.east) -- (K0.west);
+  \draw[->, line width=0.8pt, draw=ForestGreen!75!black] (D2.east) -- (Kg.west);
+  \draw[->, line width=0.8pt, draw=DarkOrchid!85!black] (D2.east) -- (KH.west);
+
+  % Arrows Col 2 -> Col 3
+  \draw[->, line width=0.8pt, draw=MidnightBlue] (K2.east) -- (Pi2.west);
+  \draw[->, line width=0.8pt, draw=RoyalBlue] (K0.east) -- (K0.east -| PiLock.west);
+  \draw[->, line width=0.8pt, draw=ForestGreen!75!black] (Kg.east) -- (PiLock.west);
+  \draw[->, line width=0.8pt, draw=DarkOrchid!85!black] (KH.east) -- (KH.east -| PiLock.west);
+
+  % Arrows Col 3 -> Col 4
+  \draw[->, line width=0.8pt, draw=RoyalBlue!85!black] (Pi2.east) -- ($(UVok.west)+(0,0.40)$);
+  \draw[->, line width=0.8pt, draw=RoyalBlue!85!black] ($(PiLock.east)+(0,0.85)$) -- ($(UVok.west)+(0,-0.45)$);
+  \draw[->, dashed, line width=0.8pt, draw=BrickRed!80!black] ($(PiLock.east)+(0,-0.65)$) -- (Fork.west);
+\end{tikzpicture}
+\caption{Level~4 spectral-prism architecture (Definition~\ref{def:graded_proj} and Theorems~\ref{thm:level4_zero_pole}--\ref{thm:level4_power_counting}). Pointwise $SO(4)$ Singer--Thorpe and Clifford-grade $(0,2,3)$ projections split $D^2$ into four mutually orthogonal sectors dressed by $\Pi_2$ and the broken-phase-locked kernel $\Pi_0\equiv\Pi_g\equiv\Pi_H$, yielding exact $a_4$ IR matching, tree-level zero-freeness around the matched single-singlet vacuum, and $L\ge 2$ super-renormalizability, while isolating the one-loop Shapiro--Borel choice.}
+\label{fig:p20_prism}
+\end{figure}
+
+\subsection{Universal Ein-kernel completion, tree-level zero-freeness, and broken-phase Higgs theorem}
+\label{subsec:level4_zero_pole}
+
+Recall the entire Tomboulis--Kuz'min exponential integral~\cite{Kuzmin1989,Tomboulis1997}
+\begin{equation}
+  \Ein(w) \equiv \int_0^w \frac{1-e^{-t}}{t}\,\dd t
+  = \sum_{k=1}^{\infty} \frac{(-1)^{k-1} w^k}{k\cdot k!}
+  = \gamma_E + \ln w + E_1(w),
+  \label{eq:Ein_def}
+\end{equation}
+which is entire on $\mathbb{C}$ (the branch cuts of $\ln w$ and $E_1(w)$ cancel identically) and satisfies $e^{\Ein(w)} \sim e^{\gamma_E} w$ inside the open right half-plane $|\arg w|<\frac{\pi}{2}$. Matching the nonzero linear $a_4$ Weyl slope $-c_1 z$ requires placing $-c_1 z$ \emph{inside} the polynomial argument of $\Ein$: putting $-c_1 z$ outside $\Ein$ ($H_2=-c_1 z+\Ein(z^4)$) causes exponential blow-up $e^{+c_1|z|}$ along the timelike axis $z\to-\infty$, whereas $H_2=\Ein(-c_1 z+a_4 z^4)$ stays strictly polynomial along both spacelike and timelike rays.
+
+Let $N_F\equiv\dim(\mathcal{H}_F)$ denote the internal Hilbert-space dimension so that $\Tr(\one_4\otimes\one_F)=4 N_F$. Around a constant scalar vacuum $\langle\Tr_F(D_F^2)\rangle$, define the vacuum-effective reduced Planck mass squared
+\begin{equation}
+  M_{\mathrm{eff}}^2 \equiv M_{\mathrm{Pl,red}}^2 - \frac{4}{3}c_H\langle\Tr_F(D_F^2)\rangle
+  = M_{\mathrm{Pl,red}}^2 - \xi v^2,
+  \qquad c_{1,\mathrm{eff}} \equiv \frac{M_{\mathrm{Pl,red}}^2}{M_{\mathrm{eff}}^2}\,c_1,
+  \label{eq:Meff_def}
+\end{equation}
+which coincides with $(M_{\mathrm{Pl,red}}^2, c_1)$ in the unbroken phase ($v=0$) and preserves the exact $a_4$ Weyl coefficient $M_{\mathrm{eff}}^2 c_{1,\mathrm{eff}}\equiv M_{\mathrm{Pl,red}}^2 c_1$ in any broken phase. Three scope qualifications apply to~\eqref{eq:Meff_def}:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item matching the curvature form factors $\mathcal{F}_{2,0}$ below to $M_{\mathrm{eff}}^2$ (rather than bare $M_{\mathrm{Pl,red}}^2$) is a \emph{vacuum-specific equality (fine-tuning) condition} tying action parameters to the physical vacuum VEV;
+  \item in a multi-stage breaking cascade ($\langle H_{15}\rangle\sim M_C$, $\langle\Delta_R\rangle\sim M_I$, $\langle H\rangle\sim v_{\mathrm{EW}}$), $v^2$ denotes the canonically normalized summed squared VEV $\sum_a v_a^2\equiv 8 c_H\langle\Tr_F(D_F^2)\rangle$ (dominated by the largest active VEV); and
+  \item one-loop radiative shifts in $M_{\mathrm{Pl,red}}^2$ or $\langle\Tr_F(D_F^2)\rangle$ break exact cancellation unless retuned, mirroring the one-loop Shapiro--Borel dichotomy.
+\end{enumerate}
+We define the \textbf{Level~4 Clifford-graded Lichnerowicz--Tomboulis action} (with polynomial degree $n=4$):
+\begin{align}
+  S_{\mathrm{UV}}[D,\Psi]
+  &= S_{\mathrm{loc+conf}}[D]
+  + \sum_{I\in\{2,0,g\}} \int\dd^4x\sqrt{g}\,\Tr\!\left(\mathcal{K}_I(D)\,\mathcal{F}_I\!\left(\frac{\Delta_D}{\Lambda^2}\right)\mathcal{K}_I(D)\right) \nonumber\\
+  &\quad + \int\dd^4x\sqrt{g}\,\Tr\!\left(\mathcal{K}_H^{(3)}(D)\,\mathcal{F}_H\!\left(\frac{\Delta_D}{\Lambda^2}\right)\mathcal{K}_H^{(3)}(D)\right)
+  + S_{\mathrm{quart}}[D]
+  + \frac{1}{2}\langle J\Psi, D\Psi\rangle,
+  \label{eq:S_UV_level4}
+\end{align}
+where $\Tr=\Tr_4\otimes\Tr_F$, the fermion action stays completely local,
+\begin{align}
+  S_{\mathrm{loc+conf}}[D]
+  &= \int\dd^4x\sqrt{g}\left[\frac{M_{\mathrm{Pl,red}}^2}{2}(-R) + \Lambda_{\mathrm{cc}} - \mu_F^2\Tr_F(D_F^2) + \frac{2}{3}c_H R\,\Pi_H\!\left(\frac{\Delta}{\Lambda^2}\right)\Tr_F(D_F^2)\right] \nonumber\\
+  &= \int\dd^4x\sqrt{g}\bigg[\frac{M_{\mathrm{eff}}^2}{2}(-R) + \Lambda_{\mathrm{cc}} - \mu_F^2\Tr_F(D_F^2) \nonumber\\
+  &\qquad\qquad\quad + \frac{2}{3}c_H R\,\Pi_H\!\left(\frac{\Delta}{\Lambda^2}\right)\!\Big(\Tr_F(D_F^2)-\langle\Tr_F(D_F^2)\rangle\Big)\bigg]
+  \label{eq:S_loc_def}
+\end{align}
+(an algebraic identity because $\Pi_H(0)=1$ on the constant VEV) carries the local $a_0+a_2$ terms together with the $\Pi_H$-dressed conformal scalar-curvature coupling $\xi = \frac{2c_H/3}{4c_H} = +\frac{1}{6}$ acting on the gauge-singlet scalar $\Tr_F(D_F^2)$ (carrying $2+2n=2n+2$ derivatives, fully compatible with Theorem~\ref{thm:level4_power_counting}'s vertex bound), and the Clifford grade-$0$ quartic sector from $\mathcal{K}_H^{(0)}=-\one_4\otimes D_F^2$ is explicitly decomposed as
+\begin{equation}
+  S_{\mathrm{quart}}[D]
+  = \int\dd^4x\sqrt{g}\left[\sum_\alpha \lambda_\alpha\,\mathcal{I}_\alpha(\Phi)\,\Pi_H\!\left(\frac{\Delta}{\Lambda^2}\right)\mathcal{I}_\alpha(\Phi) + V_{\mathrm{non\text{-}sing}}^{(4)}(\Phi)\right],
+  \label{eq:S_quart_def}
+\end{equation}
+where $\mathcal{I}_\alpha(\Phi)$ are gauge-singlet scalar bilinears ($[T^a,\mathcal{I}_\alpha]\equiv 0$, so $\Delta$ is the scalar Laplacian) and $V_{\mathrm{non\text{-}sing}}^{(4)}(\Phi)\equiv 4c_H\Tr_F(D_F^4)-\sum_\alpha\lambda_\alpha\mathcal{I}_\alpha(\Phi)^2$ retains the exact non-singlet quartic remainder as a local ($0$-derivative, $d_v=0\le 2n$) $a_4$ term so that $S_{\mathrm{quart}}\to 4c_H\Tr_F(D_F^4)$ identically as $z\to 0$ (see Remark below). The four sector form factors are built from the \textbf{single universal entire kernel} $\mathcal{E}(w)=e^{\Ein(w)}$:
+\begin{align}
+  \Pi_0(z) = \Pi_g(z) = \Pi_H(z) &= \exp\!\big(\Ein(a_4 z^4)\big),
+  \quad \Pi_2(z) = \exp\!\big(\Ein(-c_{1,\mathrm{eff}} z + a_4 z^4)\big),
+  \label{eq:universal_Pi}\\
+  \mathcal{F}_2(z) = -\frac{M_{\mathrm{eff}}^2}{2 N_F \Lambda^2}\frac{\Pi_2(z)-1}{z}, &\qquad
+  \mathcal{F}_0(z) = +\frac{M_{\mathrm{eff}}^2}{N_F \Lambda^2}\frac{\Pi_0(z)-1}{z}, \nonumber\\
+  \mathcal{F}_g(z) = c_g\,\Pi_g(z), &\qquad
+  \mathcal{F}_H(z) = c_H\,\Pi_H(z),
+  \label{eq:four_FI}
+\end{align}
+where $c_1=\frac{3}{10}\frac{M_0}{M_2}$ (with $M_0,M_2$ defined in~\eqref{eq:moments_def}) is fixed uniquely by Gilkey's $\alpha_C=-18$, $\alpha_R=0$, and the exact gauge-to-Higgs coupling ratio is $c_g:c_H=2:3$ so that $2 c_g F^2 : 4 c_H (\nabla D_F)^2 = 240:720 = 1:3$ (matching~\eqref{eq:gilkey_a4_exact}, absorbing the combined $+360-120=+240$ gauge contribution of $E_{\mathrm{mat}}$ and $\Omega_{\mathrm{YM}}$). With $\Tr(\mathcal{K}_2^2)=-\frac{1}{2}N_F C^2$ and $\Tr(\mathcal{K}_0^2)=-\frac{1}{12}N_F R^2$, eq.~\eqref{eq:four_FI} converts identically to $\frac{M_{\mathrm{eff}}^2}{2}\big[C\frac{\Pi_2-1}{2z\Lambda^2}C - R\frac{\Pi_0-1}{6z\Lambda^2}R\big]$, whose $z\to 0$ Weyl limit $-\frac{M_{\mathrm{eff}}^2 c_{1,\mathrm{eff}}}{4\Lambda^2}C^2=-\frac{M_{\mathrm{Pl,red}}^2 c_1}{4\Lambda^2}C^2$ matches Gilkey's $a_4$ identically.
+
+Relative to the foundational nonlocal gravity and gauge frameworks of Krasnikov~\cite{Krasnikov1987}, Kuz'min~\cite{Kuzmin1989}, Tomboulis~\cite{Tomboulis1997}, Biswas--Gerwick--Koivisto--Mazumdar~\cite{BGKM2012}, Modesto~\cite{Modesto2012}, and Modesto--Piva--Rachwa\l{}~\cite{ModestoRachwal2014,ModestoRachwal2015,ModestoPivaRachwal2016}---which introduce independent curvature, gauge, and scalar form factors without a Dirac-operator provenance---Level~4 adds four spectral-geometric features:
+(1)~all four bosonic sectors are projected algebraically from the same almost-commutative $D^2$ via pointwise Singer--Thorpe and Clifford-grade projections;
+(2)~the infrared ratios $c_1=\frac{3}{10}M_0/M_2$, $\alpha_R=0$, $\xi=+1/6$, and $c_g:c_H=2:3$ are inherited directly from Gilkey's $a_4(D^2)$;
+(3)~splitting the grade-$0$ quartic~\eqref{eq:S_quart_def} isolates the non-Abelian Stueckelberg pole obstruction of raw matrix-valued $\Tr_F(D_F^2\Pi_H D_F^2)$; and
+(4)~matching $M_{\mathrm{eff}}^2$ and dressing the conformal $R\Tr_F(D_F^2)$ operator prevents broken-phase graviton and $(\sigma,h)$ mixing poles.
+
+In the broader literature on spontaneous symmetry breaking in nonlocal field theories, Hashi et al.~\cite{Hashi2018} showed that naive nonlocal potentials generically spawn complex ghost poles upon condensation unless kinetic and potential form factors match, Modesto~\cite{Modesto2021} achieved ghost-free nonlocal Higgs phases via equation-of-motion-dressed (field-redefinition-equivalent) potentials, and Nortier~\cite{Nortier2023} analyzed ghost exorcism in nonlocal tachyon condensation. Equations~\eqref{eq:S_loc_def}--\eqref{eq:four_FI} realize an explicit singlet-bilinear plus conformal-$R$ matching directly at the action level in the single-singlet sector while pinpointing the exact multi-invariant and non-singlet obstructions beyond it.
+
+\begin{theorem}[Tree-Level Zero-Free Completion, Exact $a_4$ Matching, and Single-Condensate Higgs Mechanism]
+\label{thm:level4_zero_pole}
+For any $a_4>0$ and $c_1>0$, the Level~4 action~\eqref{eq:S_UV_level4}--\eqref{eq:four_FI} satisfies:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact $z\to 0$ matching to Gilkey $a_2+a_4$ (superseding Paper~XVI Sec.~2 \& XVII Sec.~3):} $M_{\mathrm{eff}}^2\Pi_2'(0)=-M_{\mathrm{Pl,red}}^2 c_1$, $\Pi_0'(0)=0$ ($\alpha_R=0$), $\xi=\frac{2c_H/3}{4c_H}=+\frac{1}{6}$, $2c_g:4c_H=1:3$ ($c_g=\frac{M_0}{48\pi^2}, c_H=\frac{M_0}{32\pi^2}$, so $c_g:c_H=2:3$), and $S_{\mathrm{quart}}\to 4c_H\Tr_F(D_F^4)$, reproducing the entire $a_2+a_4$ low-energy Pati--Salam effective action identically. Because every $\Pi_I(k^2/\Lambda^2)=1+O(k^2/\Lambda^2)$ deviates from unity only by $O(k^2/\Lambda^2)$ nonlocal corrections below $\Lambda$, the low-energy Wilsonian one-loop RGE flow below $\Lambda$ is expected to remain unchanged up to $O(k^2/\Lambda^2)$ threshold corrections (not explicitly recomputed in the ancillary scripts). Conversely, because $\Pi_2'(0)=-c_{1,\mathrm{eff}}<0$, $\Pi_0'(0)=0$, and $\Pi_2\not\equiv\Pi_0$, Level~4 explicitly supersedes the postulated flat-background $e^{-a\Box}$ spin-$2$ action, massless-GR conserved-source exchange structure, and closed-form $\operatorname{erf}$ Newtonian potential of Paper~XVI Section~2 and Paper~XVII Section~3~\cite{XVI,XVII}.
+  \item[\textup{(b)}] \textbf{Strict real-axis positivity and tree-level zero-freeness on all of $\mathbb{C}$ (around the matched vacuum):} Each tree-level inverse-propagator factor $\Pi_I(z)$ ($I\in\{2,0,g,H\}$) has the form $e^{H_I(z)}$ with entire $H_I$, hence is strictly zero-free everywhere on $\mathbb{C}$ (zero real and zero complex extra poles at tree level) and strictly positive on $\mathbb{R}$, with analytic spin-$2$ minimum $\Pi_{2,\min}=\exp(\Ein(-\frac{3}{4}c_{1,\mathrm{eff}} z_{\min}))$ at $z_{\min}=(c_{1,\mathrm{eff}}/(4a_4))^{1/3}$. Along \emph{both} spacelike ($z\to+\infty$) and timelike ($z\to-\infty$) rays, all four bosonic sectors share the identical polynomial UV growth $\Pi_I(z)\sim e^{\gamma_E}a_4 z^4$, yielding a universal $1/k^{10}$ UV propagator falloff across gravitons, gauge bosons, and scalars.
+  \item[\textup{(c)}] \textbf{Single-condensate broken-phase Higgs mechanism (locking $\Pi_g\equiv\Pi_H$):} Consider a single gauge-singlet symmetry-breaking invariant $X=|\Phi|^2$ ($V_{\mathrm{non\text{-}sing}}^{(4)}\equiv 0$) with $\Phi=(v+h+i\pi)/\sqrt{2}$ (working in Landau or unitary gauge to decouple $A_\mu$--$\partial^\mu\pi$ mixing), local $a_2$ negative mass $-\mu^2|\Phi|^2$, and $\mathcal{K}_H^{(3)}\mathcal{F}_H\mathcal{K}_H^{(3)}+S_{\mathrm{quart}}\ni (D_\mu\Phi)^\dagger E_H(\Delta_D)(D^\mu\Phi)+\lambda(|\Phi|^2)E_H(\Delta)(|\Phi|^2)$ where $E_H(z)=\Pi_H(z)$ ($E_H(0)=1$). At the constant vacuum $\mu^2=\lambda v^2$, because the Laplacian satisfies $\Delta(v^2)=0$ and hence $E_H(\Delta)(v^2)=v^2$, the local quadratic terms $(-\mu^2+\lambda v^2)(h^2+\pi^2)/2$ \textbf{cancel identically}, leaving exact tree-level zero-extra-pole inverse propagators for the radial Higgs, Goldstone modes, and massive $W/Z/X$ gauge bosons:
+  \begin{align}
+    \Pi_h^{\mathrm{broken}}(k^2) &= (k^2+2\lambda v^2)\,E_H\!\left(\frac{k^2}{\Lambda^2}\right),
+    \qquad
+    \Pi_\pi^{\mathrm{broken}}(k^2) = k^2\,E_H\!\left(\frac{k^2}{\Lambda^2}\right), \nonumber\\
+    \Pi_V^{\mathrm{broken}}(k^2) &= k^2 E_g\!\left(\frac{k^2}{\Lambda^2}\right) + g^2 v^2 E_H\!\left(\frac{k^2}{\Lambda^2}\right).
+    \label{eq:broken_higgs_exact}
+  \end{align}
+  Preventing Borel complex poles in $\Pi_V^{\mathrm{broken}}$ \textbf{physically requires} $E_g(z)\equiv E_H(z)$, yielding $\Pi_V^{\mathrm{broken}}=(k^2+g^2v^2)E_H(k^2/\Lambda^2)$ with only the single physical pole $k^2=-M_V^2$.
+  \item[\textup{(d)}] \textbf{Broken-phase Planck-mass shift and conformal-Higgs mixing exact factorization (locking $\Pi_0\equiv\Pi_H$):} Around a flat constant vacuum with $\Lambda_{\mathrm{cc}}+V(v)=0$ and canonical normalization $4c_H\Tr_F(D_F^2)=|\Phi|^2$ (so $\langle\Tr_F(D_F^2)\rangle=v^2/(8c_H)$), the dressed conformal term in~\eqref{eq:S_loc_def} shifts the local Einstein--Hilbert coefficient to $M_{\mathrm{eff}}^2=M_{\mathrm{Pl,red}}^2-\frac{4}{3}c_H\langle\Tr_F(D_F^2)\rangle=M_{\mathrm{Pl,red}}^2-\xi v^2$ ($M_{\mathrm{eff}}^2/M_{\mathrm{Pl,red}}^2=0.99998850$ at $v=M_X=2.023\times 10^{16}\,\mathrm{GeV}$). Because $\mathcal{F}_2$ and $\mathcal{F}_0$ in~\eqref{eq:four_FI} are matched to $M_{\mathrm{eff}}^2$, the spin-$2$ quadratic operator cancels the local shift identically to $\frac{1}{4}M_{\mathrm{eff}}^2 k^2\Pi_2(z)$, while parameterizing the conformal mode as $g_{\mu\nu}=e^{2\sigma}\delta_{\mu\nu}$ ($R^{(1)}=6k^2\sigma$, $M_{\sigma\sigma}=-6 M_{\mathrm{eff}}^2 k^2\Pi_0(z)$, $M_{hh}=(k^2+m_H^2)\Pi_H(z)$, $M_{\sigma h}=+6\xi v k^2\Pi_H(z)$) with $\Pi_0\equiv\Pi_H=e^{\Ein(a_4 z^4)}$ factors the entire kernel out of the $2\times 2$ determinant identically:
+  \begin{equation}
+    \det M_{(\sigma,h)}(k^2) = -6 M_{\mathrm{eff}}^2 k^2\Big[(1+\varepsilon_{\mathrm{eff}})k^2 + m_H^2\Big]\,e^{2\Ein(a_4 z^4)},
+    \qquad \varepsilon_{\mathrm{eff}} \equiv \frac{6\xi^2 v^2}{M_{\mathrm{eff}}^2},
+    \label{eq:dressed_mixing_det}
+  \end{equation}
+  with $\varepsilon_{\mathrm{eff}}=2.036\times 10^{-19}$ at $v=M_I=2.692\times 10^{9}\,\mathrm{GeV}$ ($1.340\times 10^{-18}$ at $v_R=6.906\times 10^{9}\,\mathrm{GeV}$, $8.694\times 10^{-7}$ at $M_C=5.562\times 10^{15}\,\mathrm{GeV}$) and $\varepsilon_{\mathrm{eff}}=1.150\times 10^{-5}$ at $v=M_X=2.023\times 10^{16}\,\mathrm{GeV}$ (with $M_{\mathrm{Pl,red}}=2.43532\times 10^{18}\,\mathrm{GeV}$)---yielding \textbf{strictly zero complex mixing poles} on all of $\mathbb{C}$ around that matched vacuum (locking $\Pi_0\equiv\Pi_g\equiv\Pi_H$). Conversely, tree-level zero-freeness is vacuum-specific: keeping bare $M_{\mathrm{Pl,red}}^2$ in $\mathcal{F}_{2,0}$ around $v=M_X$ (or expanding around a different vacuum $\langle\Tr_F D_F^2\rangle'\neq\langle\Tr_F D_F^2\rangle$) gives $M_{\mathrm{Pl,red}}^2\Pi_{2,0}-\xi v^2=0$ and re-injects complex Borel zeros in both spin-$2$ and spin-$0$ (Script~3 witness at $v=M_X, a_4=1$: $z_*=+0.96152\pm 0.96152i$). Likewise, leaving $R\Tr_F(D_F^2)$ undressed (local) produces $\det M\propto(k^2+m_H^2)e^{2\Ein(a_4 z^4)}+\varepsilon_{\mathrm{eff}} k^2$, spawning complex Borel mixing poles (Script~3 witness at $v=M_X, m_H\to 0, a_4=1$: $z_*=+0.92574\pm 0.86671i$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Non-singlet $D_F^2$, multi-field Pati--Salam scalars, and one-loop Shapiro--Borel poles]
+Three sharp physical boundaries govern Theorem~\ref{thm:level4_zero_pole}:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Non-singlet $D_F^2$ Stueckelberg obstruction:} Splitting the grade-$0$ quartic~\eqref{eq:S_quart_def} into dressed gauge-singlet bilinears $\mathcal{I}_\alpha(\Phi)$ plus a local non-singlet remainder $V_{\mathrm{non\text{-}sing}}^{(4)}(\Phi)$ is essential in non-Abelian theories. Using raw matrix-valued $\Tr_F(D_F^2\Pi_H(\Delta_{\mathrm{adj}})D_F^2)$ with $[T^a,\langle D_F^2\rangle]\neq 0$ (e.g.\ $y_u\neq y_d$ in an $SU(2)_L$ doublet) injects a gauge-parameter-independent Stueckelberg factor $[(k^2+c_s)E_H(k^2/\Lambda^2)-c_s]$ into $\det M_{(A_L,\pi)}$, spawning complex Borel poles (Script~3 witness at $c_s/\Lambda^2=0.01, a_4=1$: $z_*=+0.85579\pm 0.89342i$).
+  \item \emph{Multi-field $205$-scalar Pati--Salam potentials:} Part~(c) relies on a single singlet invariant $X=|\Phi|^2$ ($V_{\mathrm{non\text{-}sing}}^{(4)}=0$). In multi-invariant $205$-scalar Pati--Salam potentials (including nonzero local $V_{\mathrm{non\text{-}sing}}^{(4)}$), stationarity fixes the gradient of $V$ rather than its full Hessian, so non-radial mass eigenstates and portal-coupled spectators $\chi$ ($\langle\chi\rangle=0$) require explicit dressed mass operators $M_\chi^2\chi^\dagger E_H\chi$ (modifying eq.~\eqref{eq:S_UV_level4}) to remain tree-level zero-free~\cite{ModestoRachwal2014,ModestoRachwal2015}---just as part~(d) requires matching $M_{\mathrm{eff}}^2$ to the physical vacuum.
+  \item \emph{One-loop Shapiro--Borel poles:} At one loop, keeping nonzero beta functions ($\beta\neq 0$) generates local counterterms ($\delta_1 k^2$, $\delta m^2$, $\delta C^2$) that add undressed terms to $e^{\Ein(z^4)}$. By the argument of Ref.~\cite{Shapiro2015} and Theorem~\ref{thm:level3_nogo}, this re-injects complex-conjugate poles (verified in Script~3 for $\delta_1=0.01, a_4=1$: $e^{\Ein(z^4)}+0.01=0$ at $z_*=+0.96031484\pm 0.82726072\,i$, residual $2.9\times 10^{-52}$). Avoiding loop-induced complex poles therefore requires either the fakeon prescription~\cite{Anselmi2017} (or strictly perturbative expansion around the tree-level propagator) or strict one-loop finiteness ($\beta\equiv 0$, Proposition~\ref{prop:pius_sen_killers}(b)).
+\end{enumerate}
+\end{remark}
+
+Table~\ref{tab:level4_bench} summarizes Script~3's $50$-digit verification across three physically distinct scale benchmarks: the unit-moment ($M_0=M_2$, pure-exponential) upper bound $c_1=0.30$ (exact analytic minimum $\Pi_{2,\min}=0.907388$ at $z_{\min}=0.421716$), Paper~XIX's shifted cutoff $f_c(v)=(1+v)e^{-\alpha^* v}$ ($\alpha^*=0.022432$, $M_X=2.02286\times 10^{16}\,\mathrm{GeV}$) evaluated at $\Lambda=\Lambda_{\mathrm{WH}}=M_X/\sqrt{\alpha^*}=1.3506\times 10^{17}\,\mathrm{GeV}$ ($c_1(\Lambda_{\mathrm{WH}})=\frac{0.30\alpha^*}{1+\alpha^*}=6.581920\times 10^{-3}$), and the same cutoff at $\Lambda=M_X$ ($c_1(M_X)=\frac{0.30(\alpha^*)^2}{1+\alpha^*}=1.476449\times 10^{-4}$).
+
+\begin{table}[t]
+\centering
+\caption{Level~4 $50$-digit mpmath benchmarks (Script~3, $a_4=1$): exact $a_4$ slope match, analytic real-axis minimum, spacelike/timelike UV polynomial scaling at $z=\pm 50$, numerical quadrature residuals $|W(R)-0|=|\frac{1}{2\pi i}\oint_{|z|=R}(\Pi_2'/\Pi_2)\,\dd z|$ of direct Cauchy logarithmic-derivative contour integrals (which vanish identically by Cauchy's theorem since $\Pi_2=e^{H_2}$ has entire $\Pi_2'/\Pi_2=H_2'$; validated on the Shapiro $16$-zero control $e^{\Ein(z^4)}+0.01$ on $|z|=1.4$ with $512$ nodes and tolerance $10^{-2}$, yielding $W(1.4)=15.9989\to 16$), and $45^\circ$ diagonal exponential check.}
+\label{tab:level4_bench}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{} l r r r r r r @{}}
+\toprule
+Scale benchmark & $c_1$ & $\min_{x}\Pi_2$ & $\Pi_2(\pm 50)$ ratio & $|W(1){-}0|$ & $|W(2){-}0|$ & $\mathrm{Re}\,H_2$ ($45^\circ$) \\
+\midrule
+Unit ($M_0{=}M_2$) & $0.3000$ & $0.907388$ & $(0.999998, 1.000002)$ & $6.8{\times}10^{-38}$ & $1.7{\times}10^{-31}$ & $-5127.3$ \\
+$\Lambda_{\mathrm{WH}}$ (P.\,XIX) & $6.58{\times}10^{-3}$ & $0.999417$ & $(1.000000, 1.000000)$ & $8.5{\times}10^{-38}$ & $3.4{\times}10^{-32}$ & $-3901.4$ \\
+$M_X$ (P.\,XIX) & $1.48{\times}10^{-4}$ & $0.999996$ & $(1.000000, 1.000000)$ & $4.9{\times}10^{-38}$ & $7.6{\times}10^{-32}$ & $-3873.2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Universal all-species super-renormalizability, Pius--Sen unitarity, and killer ledger}
+\label{subsec:level4_power_counting}
+
+Because all four bosonic propagators share the identical $\Pi_I(z)\sim e^{\gamma_E}a_4 z^n$ (polynomial degree $n=4$) UV scaling, super-renormalizability extends uniformly across the entire coupled gravity--Yang--Mills--Higgs--fermion--ghost system without making the Dirac fermions nonlocal.
+
+\begin{theorem}[Conditional Universal All-Species Master Super-Renormalizability Bound]
+\label{thm:level4_power_counting}
+Equip the Level~4 action~\eqref{eq:S_UV_level4} (even polynomial degree $n\ge 4$) with standard background-field nonlocal gauge-fixing weights $\mathcal{L}_{\mathrm{gf}}=\frac{1}{2}F_\mu\Pi_2(\bar{\Delta}/\Lambda^2)F^\mu + \frac{1}{2\xi_g}(\bar{\nabla}\cdot A)\Pi_g(\bar{\Delta}/\Lambda^2)(\bar{\nabla}\cdot A)$~\cite{Tomboulis1997,ModestoRachwal2014,ModestoRachwal2015} under three standard nonlocal power-counting hypotheses~\cite{Tomboulis1997,Modesto2012,ModestoRachwal2014,ModestoRachwal2015}: (H1) every bosonic interaction vertex extracted from the polynomial-asymptotic ($\Pi_I\sim e^{\gamma_E}a_4 z^n$) nonlocal operators in~\eqref{eq:S_UV_level4} carries at most $2n+2$ derivatives in the Euclidean UV regime; (H2) the background-field Yang--Mills and diffeomorphism Faddeev--Popov ghosts remain local ($\sim k^{-2}$ propagators, bilinear vertices with $\le 2$ derivatives), with quantum-field-independent Nielsen--Kallosh weight determinants contributing solely at $L=1$, while Dirac fermions $\frac{1}{2}\langle J\Psi,D\Psi\rangle$ remain local ($\sim k^{-1}$ propagators, $\le 1$-derivative bilinear vertices); and (H3) Weinberg's power-counting theorem applies on the Euclidean momentum domain $z\ge 0$ where $\Pi_I(z)$ has uniform polynomial growth~\cite{Tomboulis1997,Modesto2012}. Then every $L$-loop connected 1PI Feynman diagram with $E_F$ external fermion legs and $E_{\mathrm{gh}}$ external Faddeev--Popov ghost legs obeys the superficial degree-of-divergence upper bound
+\begin{equation}
+  \delta(L, E_F, E_{\mathrm{gh}}) \;\le\; 4 - 2(n - 1)(L - 1) - \left(n + \frac{1}{2}\right) E_F - n E_{\mathrm{gh}}.
+  \label{eq:master_power_counting}
+\end{equation}
+At $n=4$, $\delta(L,E_F,E_{\mathrm{gh}})\le 4 - 6(L-1) - \frac{9}{2}E_F - 4E_{\mathrm{gh}}$, which implies:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Zero new primitive divergences at $L\ge 2$ (UV finite after one-loop counterterm subtraction):} every pure or mixed gravity, Yang--Mills, Higgs, fermion, and ghost diagram with $L\ge 2$ is strictly superficially UV convergent ($\delta\le -2<0$); since one-loop counterterm insertions carry $\le 4$ derivatives, hypothesis~(H3) (Euclidean Weinberg power counting) implies full UV finiteness of all renormalized $L\ge 2$ amplitudes after subtracting one-loop subdivergences;
+  \item[\textup{(b)}] \textbf{Even at $L=1$}, every diagram with external fermions or ghosts---including one-loop fermion self-energies ($\delta\le -5$), Yukawa/gauge-fermion vertices ($\delta\le -5$), and diffeomorphism-ghost self-energies ($\delta\le -4$)---is strictly UV finite; only pure one-loop bosonic, pure one-loop fermion-loop, and pure one-loop ghost-loop diagrams ($E_F=E_{\mathrm{gh}}=0$) diverge (at most quartically for $\Lambda_{\mathrm{cc}}$, quadratically for $G_N$ and masses, and logarithmically for $C^2, R^2, F^2, D_F^4$), generating finitely many dimension-$\le 4$ counterterms.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under hypotheses~(H1)--(H2), every internal bosonic propagator (spin-$2$, spin-$0$, gauge, or Higgs; count $I_B$) scales as $k^{-2(n+1)}$; every bosonic interaction vertex ($V_B$) from~\eqref{eq:S_UV_level4} carries at most $2n+2$ derivatives (saturated by pure gravity, $h^p A^2$/$h^p H^2$ graviton-matter vertices, and the dressed conformal coupling $R\,\Pi_H\Tr_F(D_F^2)$; pure YM $3$-/$4$-vertices carry $\le 2n+1, 2n$, Higgs quartics carry $\le 2n$, and local $a_0+a_2$ vertices carry $\le 2$). Local fermion lines ($I_F$) scale as $k^{-1}$ with bilinear vertices ($V_F$, $2V_F=2I_F+E_F$) carrying $\le 1$ derivative; local YM/diffeomorphism FP ghosts ($I_{\mathrm{gh}}$) scale as $k^{-2}$ with bilinear vertices ($V_{\mathrm{gh}}$, $2V_{\mathrm{gh}}=2I_{\mathrm{gh}}+E_{\mathrm{gh}}$) carrying $\le 2$ derivatives. Thus
+\begin{equation}
+  \delta \le 4L - 2(n+1)I_B - I_F - 2I_{\mathrm{gh}} + 2(n+1)V_B + V_F + 2V_{\mathrm{gh}}.
+  \label{eq:delta_raw}
+\end{equation}
+Substituting the Euler loop identity $V_B - I_B = (I_F-V_F)+(I_{\mathrm{gh}}-V_{\mathrm{gh}})-(L-1)$ together with $V_F-I_F=E_F/2$ and $V_{\mathrm{gh}}-I_{\mathrm{gh}}=E_{\mathrm{gh}}/2$ eliminates $I_B,V_B,I_F,V_F,I_{\mathrm{gh}},V_{\mathrm{gh}}$ identically and yields~\eqref{eq:master_power_counting} (agreeing with Modesto's pure-gravity formula $\delta=4-2\gamma_M(L-1)$ with $\gamma_M=n-1$~\cite{Modesto2012}). Pure Yang--Mills and pure Higgs subgraphs built from marginal vertices obey the tighter upper bound $\delta_{\mathrm{YM/sc}}(L,E)\le 4-E-2n(L-1)$ ($\le -4-E$ for $L\ge 2$ at $n=4$; dimensionful $v$ and $\mu^2$ vertices carry lower derivative order and only decrease $\delta$ further). The symbolic Euler-identity derivation and algebraic evaluation of~\eqref{eq:delta_raw} against~\eqref{eq:master_power_counting} on $14$ tabulated input topology tuples (propagator/vertex counts, not explicit Feynman-rule loop integrals) are cross-checked in Script~3 (Table~\ref{tab:power_counting}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Selected pure and mixed $1$-, $2$-, and $3$-loop input topology tuples checked algebraically via~\eqref{eq:delta_raw} ($\delta_{\mathrm{graph}}$) against the master bound~\eqref{eq:master_power_counting} at $n=4$ (Script~3; all $14$ audited topology tuples satisfy $\delta_{\mathrm{graph}}\le\delta_{\mathrm{master}}$).}
+\label{tab:power_counting}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{} l c r r l @{}}
+\toprule
+Loop topology (at $n=4$) & $L$ & $\delta_{\mathrm{graph}}$ & $\delta_{\mathrm{master}}$ & UV status \\
+\midrule
+Pure gravity $2$-pt / fermion loop ext.\ grav.\ & $1$ & $+4$ & $+4.0$ & $1$-loop dim-$\le 4$ only \\
+Yang--Mills vacuum polarization ($E=2$) & $1$ & $+2$ & $+4.0$ & $1$-loop $F^2$ RGE \\
+Fermion self-energy (gauge/Higgs; grav.) & $1$ & $-7;\;-5$ & $-5.0$ & \textbf{UV finite at $L=1$} \\
+Yukawa / gauge-fermion vertex ($E_F=2$) & $1$ & $-8$ & $-5.0$ & \textbf{UV finite at $L=1$} \\
+Diffeomorphism ghost SE ($E_{\mathrm{gh}}=2$) & $1$ & $-4$ & $-4.0$ & \textbf{UV finite at $L=1$} \\
+\midrule
+Pure gravity vacuum ($L=2$; $L=3$) & $2;\;3$ & $-2;\;-8$ & $-2.0;\;-8.0$ & \textbf{UV finite} \\
+YM trivalent ($E=2, V_3=4$) & $2$ & $-6$ & $-2.0$ & \textbf{UV finite} \\
+Higgs $2$-pt ($E=2$) / $4$-pt ($E=4$) sunset & $2$ & $-6;\;-8$ & $-2.0$ & \textbf{UV finite} \\
+Fermion or diffeo-ghost loop $+ 1$ grav.\ & $2$ & $-2;\;-2$ & $-2.0$ & \textbf{UV finite} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Conical Wedges, Perturbative Unitarity Status, and Killer-Operator Scorecard]
+\label{prop:pius_sen_killers}
+At $n=4$, the polynomial $p_4(z)=a_4 z^4$ has $\mathrm{Re}(p_4(r e^{i\theta}))=a_4 r^4\cos(4\theta)>0$ inside open conical wedges of half-angle $\pi/8=22.5^\circ$ surrounding all four cardinal axes $\theta=0,\pm 90^\circ,180^\circ$ of the complex $z$-plane (Figure~\ref{fig:p20_curves}(b); improving on $n=2$, where $\cos(2\theta)=-1$ diverges along $\theta=\pm 90^\circ$), while $\cos(4\theta)=-1$ along the $\theta=\pm 45^\circ,\pm 135^\circ$ diagonals (confirming $\mathrm{Re}\,H_2(1.8e^{i\pi/4})=-5127.3$ in Table~\ref{tab:level4_bench}). Consequently:
+\begin{enumerate}
+  \item[\textup{(a)}] Under naive circular-arc Wick rotation of the energy component $k_0=i e^{-i\phi}k_{0E}$ ($\phi\in[0,\pi/2]$, rotating from Euclidean $k_0=i k_{0E}$ to Lorentzian $k_0=+k_{0E}$), $z=(-k_0^2+\mathbf{k}^2)/\Lambda^2=(k_{0E}^2 e^{-2i\phi}+\mathbf{k}^2)/\Lambda^2$ sweeps across the $\arg z=-\pi/4$ and $-3\pi/4$ diagonals where $\cos(4\theta)=-1$, so naive Wick rotation fails. Instead, loop integrals are defined on Euclidean real $z\ge 0$ (where $\cos(4\theta)=+1$) and external energies are analytically continued to real Lorentzian values via the Pius--Sen / Chin--Tomboulis / Briscese--Modesto contour~\cite{PiusSen2016,PiusSen2018,ChinTomboulis2018,BrisceseModesto2019}: physical poles ($k^2=0,-m_H^2,-M_V^2$) necessitate finite-segment contour deformation generating physical Cutkosky discontinuities, while tree-level zero-freeness of $\Pi_I(z)$ on $\mathbb{C}$ ensures no extraneous ghost or Lee--Wick poles pinch the deformed contour. All-orders perturbative Cutkosky unitarity is established rigorously for scalar nonlocal theories~\cite{BrisceseModesto2019} (and argued in Ref.~\cite{BrisceseModesto2019} to extend to gauge and gravitational theories via BRST and diffeomorphism invariance), while remaining expected (conjectured) here for the full gauge--gravity--ghost system, accompanied by microcausality acausal smearing at scale $\Lambda^{-1}$.
+  \item[\textup{(b)}] \textbf{Killer-operator ledger:} Super-renormalizability ($L\ge 2$ finite after one-loop subtraction, standard Wilsonian IR $L=1$ RGE running intact) requires \textbf{zero} Modesto--Rachwa\l{} killer operators (at the cost of Shapiro one-loop complex poles handled via fakeon/perturbative expansion). By contrast, demanding strict all-loop UV finiteness ($\beta\equiv 0$ at $L=1$, eliminating local counterterms altogether) requires adding $4$ gravitational killers ($\Lambda_{\mathrm{cc}}, G_N, C^2, R^2$), $3$ ($G_{422}$) or $1$ ($SO(10)$) gauge killers, and $60$ scalar quartic killers for the $U(1)_B$-conserving $205$-scalar $G_{422}$ sector~\cite{XVIII,XIX}, plus scalar mass and scalar wave-function ($Z_H$) counterterms (note that one-loop fermion self-energies and Yukawa vertices are already UV finite by Theorem~\ref{thm:level4_power_counting}(b), so killing $Z_H$ automatically enforces $\beta_y=0$ with zero Yukawa vertex killers), freezing the one-loop RGE predictions of Papers~IX--XIX.
+\end{enumerate}
+\end{proposition}
+
+% ===========================================================================
+\section{Synthesis, Structural Scorecard, and Reproducibility}
+\label{sec:conclusions}
+
+Table~\ref{tab:trilemma_scorecard} synthesizes the Spectral Unitarity Trilemma (desiderata~(T1)--(T3) of Section~\ref{sec:intro}) across all four continuum levels and anisotropic Route~1. The conceptual conclusion is sharp and clearly delineates which results of Papers~I--XIX remain unchanged versus superseded:
+\begin{itemize}
+  \item The six-symbol master action $S[D,\Psi]=\Tr(D^2 e^{\alpha D^2/\Lambda^2})+\frac{1}{2}\langle J\Psi,D\Psi\rangle$~\eqref{eq:master_action} is \emph{not} invalidated by Levels~1--3; it remains the non-perturbative finite-$N$ Euclidean matrix definition (Papers~XI--XVIII), while the chosen decaying-cutoff continuum spectral action $\Tr\,f_c(D^2/\Lambda^2)$ (Paper~XIX; noting that the continuum dual $v e^{-\alpha v}$ of~\eqref{eq:master_action} alone has $M_0=0$) supplies the $z\to 0$ Gilkey $a_4(D^2)$ coefficients ($G_{422}$, $\alpha_C=-18$, $\alpha_R=0$, $\xi=+1/6$, $2c_g:4c_H=1:3$) preserving Papers~IX--XIX's low-energy Pati--Salam $a_2+a_4$ EFT, SOS stability, and flavor/axion/leptogenesis results unchanged.
+  \item By contrast, Level~4 \textbf{explicitly supersedes} the postulated flat-background $e^{-a\Box}$ spin-$2$ realization, massless-GR conserved-source exchange structure, and closed-form $\operatorname{erf}$ Newtonian potential of Paper~XVI Section~2 and Paper~XVII Section~3~\mbox{\cite{XVI,XVII}} (whose shared kernel carried opposite Weyl $C^2$ sign $\Pi_2'(0)=+a>0$ and nonzero $\Pi_0'(0)=+a\neq 0$; in Level~4, $\Pi_2=e^{\Ein(-c_{1,\mathrm{eff}} z+a_4 z^4)}$ and $\Pi_0=e^{\Ein(a_4 z^4)}$ match Gilkey's $a_4$ identically and still produce a nonsingular static core via $1/k^{10}$ UV falloff, though not the closed-form $\operatorname{erf}$ profile).
+  \item Whenever one demands a \emph{continuous} four-dimensional Lorentz-invariant perturbative UV completion free of tree-level real and complex ghost poles, Levels~1--3 exclude the three standard single-trace cutoff families and local-curvature two-/three-term Lichnerowicz lifts (while a four-kernel nonlocal-$F_{\mathrm{curv}}$ unbroken escape~\eqref{eq:four_kernel_escape} still mixes sectors in the broken phase), whereas Level~4 (eq.~\eqref{eq:S_UV_level4}) supplies a tree-level, single-singlet, matched-vacuum covariant completion built from the four pointwise Singer--Thorpe and Clifford-grade curvature projections dressed by $\Ein(a_4 z^4)$---subject to the one-loop Shapiro--Borel dichotomy, multi-field scalar caveat, and conjectured gauge--gravity--ghost Cutkosky unitarity.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Synthesis of the Spectral Unitarity Trilemma across Continuum Levels~1--4 and Route~1.}
+\label{tab:trilemma_scorecard}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{4.6cm} @{}}
+\toprule
+Formulation & $4$D Lorentz & Spin-$2$ \& $0$ & Gauge \& Higgs & Status / obstruction \\
+\midrule
+\textbf{Level~1}: single-trace $\Tr\,f(D^2/\Lambda^2)$ ($3$ classes) & Exact & Real/complex poles & Healthy & \textbf{No-Go (Thm.~\ref{thm:level1_single_trace}, Prop.~\ref{prop:stieltjes})}: $z_\pm$ for all $c_0>-1$; zeros in complex plane for all $P(v)e^{-\alpha v}$; compl.\ mon.\ $z_+>0$ \\
+\textbf{Route~1}: $3+1$ OS matrix action & Broken ($|\delta c|\sim 10^{-3}$) & OS positive Hilbert space & OS positive & \textbf{Est.\ (Prop.~\ref{prop:route1_anisotropic})}: $G_{422}$ Casimirs exceed $10^{-15}$ bound by $\sim 1.9$--$4.2\times 10^{12}\times$ \\
+\textbf{Level~2}: local-curv.\ $2$-term $(E_D,\Omega)$ & Exact & Tree zero-free & Higgs pole; YM UV const $<0$ & \textbf{Cond.\ No-Go (Thm.~\ref{thm:level2_nogo})}: $\Pi_2<3$ on $z>0$ ($c_1{=}0.3$ witness $z_H^*=0.46055$); fails $a_4$ in IR \\
+\textbf{Level~3}: local-curv.\ $3$-term $(E_D,\Omega,RE_D)$ & Exact & Tree zero-free & Real $>0$; $\infty$ complex YM poles & \textbf{Cond.\ No-Go (Thm.~\ref{thm:level3_nogo})}: Borel forces $c_1{=}0.3$ witness $z_*=0.5108\pm 0.6700i$ ($4$-kernel $F_{\mathrm{curv}}$ escapes unbroken, fails broken) \\
+\textbf{Level~4}: graded Singer--Thorpe + Clifford(0,2,3) & \textbf{Exact} & \textbf{Tree zero-free} & \textbf{Tree zero-free} (1-singlet; multi-field caveat) & \textbf{Tree-level, 1-singlet, matched-vac.\ sufficient (Thms.~\ref{thm:level4_zero_pole}--\ref{thm:level4_power_counting})}: $a_4$ match (supersedes~\cite{XVI} Sec.~2 / \cite{XVII} Sec.~3), $L\ge 2$ finite, $0$ killers; $1$-loop Shapiro--Borel dichotomy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Remaining open frontiers.}
+Four clear theoretical questions remain beyond Paper~XX:
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\arabic{enumi})}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{One-loop Shapiro--Borel dichotomy:} resolving the tension between fakeon or perturbative handling of loop-induced complex poles (Option~(i), keeping RGE running) and all-loop finiteness via killer operators (Option~(ii), freezing $\beta\equiv 0$).
+  \item \emph{Gauge--gravity unitarity and Lorentzian Hilbert space:} proving Cutkosky unitarity rigorously for the gauge--gravity--ghost sectors beyond scalar proofs and constructing a non-perturbative Lorentzian Hilbert space (from Level~4 or from the large-$N$ limit of finite-$N$ WH-HMC).
+  \item \emph{Emergence of graded projectors and multi-field mass operators:} determining whether the four pointwise Singer--Thorpe and Clifford-grade projectors $\mathcal{P}_I$ (together with dressed multi-field scalar mass operators) emerge dynamically from finite-$N$ spectral-triple RG flow above $\Lambda_{\mathrm{sp}}$.
+  \item \emph{Cosmological constant and UV parameter landscape:} solving the renormalized cosmological constant $\Lambda_{\mathrm{obs}}$ alongside the remaining UV parameters catalogued in Paper~XIX.
+\end{enumerate}
+
+\paragraph{Ancillary reproducibility.}
+Three self-contained Python~3 scripts (depending only on \texttt{NumPy}, \texttt{SciPy}, \texttt{SymPy}, and \texttt{mpmath}; run via \texttt{python3 -B anc/<script>.py}, with \texttt{PYTHONHASHSEED=0} optional and all internal checks active under \texttt{python3 -O -B}; SHA-256 digests in \texttt{anc/SHA256SUMS.txt}) reproduce every theorem, table, and numerical certificate in Paper~XX:
+\begin{itemize}\raggedright
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \texttt{anc/verify\_level1\_single\_trace\_and\_anisotropic\_nogo.py} (Thm.~\ref{thm:level1_single_trace}, Props.~\ref{prop:stieltjes}--\ref{prop:route1_anisotropic}, Table~\ref{tab:level1_scan});
+  \item \texttt{anc/verify\_level2\_level3\_lichnerowicz\_nogo.py} (Thms.~\ref{thm:level2_nogo}--\ref{thm:level3_nogo}, eqs.~\eqref{eq:level3_poles}--\eqref{eq:four_kernel_escape});
+  \item \texttt{anc/verify\_level4\_graded\_tomboulis\_superrenormalizability.py} (Def.~\ref{def:graded_proj}, Thms.~\ref{thm:level4_zero_pole}--\ref{thm:level4_power_counting}, Prop.~\ref{prop:pius_sen_killers}, Tables~\ref{tab:level4_bench}--\ref{tab:power_counting}).
+\end{itemize}
+
+\paragraph{Disclosure.}
+Generative AI disclosure. The author used language models from OpenAI (Generative Pre-trained Transformer), Anthropic (Claude) and Google (Gemini) to assist with mathematical derivations, symbolic and numerical verification scripting, literature cross-checking, manuscript preparation, translation and language editing. The ancillary material provides deterministic symbolic checks and numerical or arbitrary-precision evaluations of the reported identities and benchmarks. The author assumes full responsibility for the entire content, accuracy and integrity of the manuscript. Generative AI tools are not listed as authors.
+
+\begin{thebibliography}{99}
+\footnotesize\raggedright
+\setlength{\itemsep}{1.2pt plus 0.3pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Anselmi2017} D.~Anselmi and M.~Piva, \emph{A new formulation of Lee--Wick quantum field theory}, JHEP \textbf{06} (2017) 066, \href{https://arxiv.org/abs/1703.04584}{arXiv:1703.04584}.
+\bibitem{Barrett2015} J.~W.~Barrett, \emph{Matrix geometries and fuzzy spaces as finite spectral triples}, J.\ Math.\ Phys.\ \textbf{56} (2015) 082301, \href{https://arxiv.org/abs/1502.05383}{arXiv:1502.05383}.
+\bibitem{BarvinskyVilkovisky1990} A.~O.~Barvinsky and G.~A.~Vilkovisky, \emph{Covariant perturbation theory (II). Second order in the curvature. General algorithms}, Nucl.\ Phys.\ B \textbf{333} (1990) 471--511.
+\bibitem{BGKM2012} T.~Biswas, E.~Gerwick, T.~Koivisto, and A.~Mazumdar, \emph{Towards singularity and ghost free theories of gravity}, Phys.\ Rev.\ Lett.\ \textbf{108} (2012) 031101, \href{https://arxiv.org/abs/1110.5249}{arXiv:1110.5249}.
+\bibitem{BrisceseModesto2019} F.~Briscese and L.~Modesto, \emph{Cutkosky rules and perturbative unitarity in Euclidean nonlocal quantum field theories}, Phys.\ Rev.\ D \textbf{99} (2019) 104043, \href{https://arxiv.org/abs/1803.08827}{arXiv:1803.08827}.
+\bibitem{ChinTomboulis2018} P.~Chin and E.~T.~Tomboulis, \emph{Nonlocal vertices and analyticity: Landau equations and general Cutkosky rule}, JHEP \textbf{06} (2018) 014, \href{https://arxiv.org/abs/1803.08899}{arXiv:1803.08899}.
+\bibitem{ColemanGlashow1997} S.~Coleman and S.~L.~Glashow, \emph{Cosmic ray and neutrino tests of special relativity}, Phys.\ Lett.\ B \textbf{405} (1997) 249--252, \href{https://arxiv.org/abs/hep-ph/9703240}{hep-ph/9703240}.
+\bibitem{Collins2004} J.~Collins, A.~Perez, D.~Sudarsky, L.~Urrutia, and H.~Vucetich, \emph{Lorentz invariance and quantum gravity: an additional fine-tuning problem?}, Phys.\ Rev.\ Lett.\ \textbf{93} (2004) 191301, \href{https://arxiv.org/abs/gr-qc/0403053}{gr-qc/0403053}.
+\bibitem{Gilkey1975} P.~B.~Gilkey, \emph{The spectral geometry of a Riemannian manifold}, J.\ Diff.\ Geom.\ \textbf{10} (1975) 601--618.
+\bibitem{Hashi2018} M.~N.~Hashi, H.~Isono, T.~Noumi, G.~Shiu, and P.~Soler, \emph{Higgs mechanism in nonlocal field theories}, JHEP \textbf{08} (2018) 064, \href{https://arxiv.org/abs/1805.02676}{arXiv:1805.02676}.
+\bibitem{IengoRussoSerone2009} R.~Iengo, J.~G.~Russo, and M.~Serone, \emph{Renormalization group in Lifshitz-type theories}, JHEP \textbf{11} (2009) 020, \href{https://arxiv.org/abs/0906.3477}{arXiv:0906.3477}.
+\bibitem{Krasnikov1987} N.~V.~Krasnikov, \emph{Nonlocal gauge theories}, Theor.\ Math.\ Phys.\ \textbf{73} (1987) 1184--1190 [Teor.\ Mat.\ Fiz.\ \textbf{73} (1987) 235--244].
+\bibitem{KurkovLizziVassilevich2013} M.~A.~Kurkov, F.~Lizzi, and D.~Vassilevich, \emph{High energy bosons do not propagate}, Phys.\ Lett.\ B \textbf{731} (2014) 311--315, \href{https://arxiv.org/abs/1312.2235}{arXiv:1312.2235}.
+\bibitem{Kuzmin1989} Yu.~V.~Kuz'min, \emph{The convergent nonlocal gravitation}, Sov.\ J.\ Nucl.\ Phys.\ \textbf{50} (1989) 1011--1014.
+\bibitem{Modesto2012} L.~Modesto, \emph{Super-renormalizable quantum gravity}, Phys.\ Rev.\ D \textbf{86} (2012) 044005, \href{https://arxiv.org/abs/1107.2403}{arXiv:1107.2403}.
+\bibitem{Modesto2021} L.~Modesto, \emph{The Higgs mechanism in nonlocal field theory}, JHEP \textbf{06} (2021) 049, \href{https://arxiv.org/abs/2103.05536}{arXiv:2103.05536}.
+\bibitem{ModestoPivaRachwal2016} L.~Modesto, M.~Piva, and L.~Rachwa\l{}, \emph{Finite quantum gauge theories}, Phys.\ Rev.\ D \textbf{94} (2016) 025021, \href{https://arxiv.org/abs/1506.06227}{arXiv:1506.06227}.
+\bibitem{ModestoRachwal2014} L.~Modesto and L.~Rachwa\l{}, \emph{Super-renormalizable and finite gravitational theories}, Nucl.\ Phys.\ B \textbf{889} (2014) 228--248, \href{https://arxiv.org/abs/1407.8036}{arXiv:1407.8036}.
+\bibitem{ModestoRachwal2015} L.~Modesto and L.~Rachwa\l{}, \emph{Universally finite gravitational and gauge theories}, Nucl.\ Phys.\ B \textbf{900} (2015) 147--169, \href{https://arxiv.org/abs/1503.00261}{arXiv:1503.00261}.
+\bibitem{Nortier2023} F.~Nortier, \emph{Exorcizing ghosts from the vacuum spectra in string-inspired nonlocal tachyon condensation}, \href{https://arxiv.org/abs/2307.11741}{arXiv:2307.11741} (2023).
+\bibitem{PiusSen2016} R.~Pius and A.~Sen, \emph{Cutkosky rules for superstring field theory}, JHEP \textbf{10} (2016) 024, \href{https://arxiv.org/abs/1604.01783}{arXiv:1604.01783}.
+\bibitem{PiusSen2018} R.~Pius and A.~Sen, \emph{Unitarity of the box diagram}, JHEP \textbf{11} (2018) 094, \href{https://arxiv.org/abs/1805.00984}{arXiv:1805.00984}.
+\bibitem{Shapiro2015} I.~L.~Shapiro, \emph{Counting ghosts in the ``ghost-free'' non-local gravity}, Phys.\ Lett.\ B \textbf{744} (2015) 67--73, \href{https://arxiv.org/abs/1502.00106}{arXiv:1502.00106}.
+\bibitem{SingerThorpe1969} I.~M.~Singer and J.~A.~Thorpe, \emph{The curvature of $4$-dimensional Einstein spaces}, in \emph{Global Analysis (Papers in Honor of K.~Kodaira)} (Princeton Univ.\ Press, 1969), pp.~355--365.
+\bibitem{Tomboulis1997} E.~T.~Tomboulis, \emph{Superrenormalizable gauge and gravitational theories}, \href{https://arxiv.org/abs/hep-th/9702146}{hep-th/9702146} (1997).
+\bibitem{Vassilevich2003} D.~V.~Vassilevich, \emph{Heat kernel expansion: user's manual}, Phys.\ Rept.\ \textbf{388} (2003) 279--360, \href{https://arxiv.org/abs/hep-th/0306138}{hep-th/0306138}.
+\bibitem{YangYi2003} C.-C.~Yang and H.-X.~Yi, \emph{Uniqueness Theory of Meromorphic Functions}, Mathematics and Its Applications, Vol.~557 (Kluwer, Dordrecht, 2003), Ch.~1 (Borel's Theorem).
+\bibitem{VIII} \AuthorName, \emph{Unified Fuzzy-Horizon Spectral Geometry, Exact Nonlinear Einstein-Frame Focusing, and Nonlocal Resummed Spectral-Action Gravity Bounds}, companion preprint~VIII (2026), \href{https://doi.org/10.5281/zenodo.25288742}{doi:10.5281/zenodo.25288742}.
+\bibitem{XV} \AuthorName, \emph{Ghost-Free Entire Spectral Action, Two-Stage Pati--Salam Stability, and the 4D Matrix-Geometry Phase Diagram}, companion preprint~XV (2026), Part~II archive \href{https://doi.org/10.5281/zenodo.25442972}{doi:10.5281/zenodo.25442972}, \href{https://github.com/ruina37520198-a11y/matrix-spectral-action-unification}{GitHub}.
+\bibitem{XVI} \AuthorName, \emph{Fuzzy-Horizon Spin-2 Graviton, Dynamical H15 Breaking, Peccei--Quinn Axion Dichotomy, Three-Generation Leptogenesis, and Equivariant SOS Stability}, companion preprint~XVI (2026), Part~II archive \href{https://doi.org/10.5281/zenodo.25442972}{doi:10.5281/zenodo.25442972}, \href{https://github.com/ruina37520198-a11y/matrix-spectral-action-unification}{GitHub}.
+\bibitem{XVII} \AuthorName, \emph{An Entire-Function Matrix Spectral Action and Modular Pati--Salam Unification: Synthesis of Papers~I--XVI}, companion Flagship preprint~XVII (2026), Part~II archive \href{https://doi.org/10.5281/zenodo.25442972}{doi:10.5281/zenodo.25442972}, \href{https://github.com/ruina37520198-a11y/matrix-spectral-action-unification}{GitHub}.
+\bibitem{XVIII} \AuthorName, \emph{First-Principles Entire-Function Fluctuation--Dissipation, Non-$U(1)_B$ Single-Benchmark Unification of 205-Scalar Pati--Salam $+ \mathbf{10}_F$, No-Go D, and Reheating Freeze-In Cosmology}, companion preprint~XVIII (2026), Part~II archive \href{https://doi.org/10.5281/zenodo.25442972}{doi:10.5281/zenodo.25442972}, \href{https://github.com/ruina37520198-a11y/matrix-spectral-action-unification}{GitHub}.
+\bibitem{XIX} \AuthorName, \emph{Conformal Asymptotic Safety, Shifted Entire-Kernel Species-Scale Locking, $\mathrm{Spin}(1,13)$ Ghost Classification, and UV Coupling Obstructions (No-Go E--G) with Single-Parameter $3\to 1$ Consolidation}, companion preprint~XIX (2026), Part~II archive \href{https://doi.org/10.5281/zenodo.25442972}{doi:10.5281/zenodo.25442972}, \href{https://github.com/ruina37520198-a11y/matrix-spectral-action-unification}{GitHub}.
+
+\end{thebibliography}
+\end{document}

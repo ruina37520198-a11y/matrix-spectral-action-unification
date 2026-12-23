@@ -1,0 +1,87 @@
+{
+  "all_assertions_passed": true,
+  "gilkey_a4": {
+    "YM_360": 240,
+    "alpha_C": -18,
+    "alpha_E": 11,
+    "alpha_R": 0,
+    "xi_exact": "1/6"
+  },
+  "level2_nogo": {
+    "F_E_UV_expr": "-A/3 - 2*B/3",
+    "F_E_at_0": 0.1,
+    "F_E_at_5": -222.25594500697574,
+    "F_E_expr": "4*F0 - 2*F2/3",
+    "F_E_gilkey_at_0": "-1/6",
+    "F_Om_expr": "-F2",
+    "F_gauge_UV_expr": "4*A/3 - 4*B/3",
+    "F_gauge_at_0": -0.4,
+    "F_gauge_at_50": -0.7124289671960792,
+    "F_gauge_expr": "8*F0 + 8*F2/3",
+    "F_gauge_uv_const_exact": -0.7124289671960792,
+    "det_EO": "1/4",
+    "real_spacelike_higgs_pole_z_star": 0.4605482967704889
+  },
+  "level3_nogo": {
+    "F_RE_UV_expr": "A/12 + B/6 + C_E/4",
+    "F_gauge_UV_expr": "2*A + 2*C_E",
+    "audits": {
+      "distinct_H_H=Ein(z^4)": {
+        "K_gauge_0": 0.6666666666666666,
+        "lowest_complex_pole_abs": 0.8424949211799623,
+        "lowest_complex_pole_im": 0.6699832465912968,
+        "lowest_complex_pole_re": 0.5108034274562148,
+        "lowest_complex_pole_residual": 2.1392555620183148e-51,
+        "min_real_axis_exact": 0.6298614483904836,
+        "windings": {
+          "R=1.00": {
+            "max_darg": 0.2472,
+            "sub_arcs": 258,
+            "winding": 2
+          },
+          "R=1.25": {
+            "max_darg": 0.2447,
+            "sub_arcs": 286,
+            "winding": 4
+          },
+          "R=1.40": {
+            "max_darg": 0.2492,
+            "sub_arcs": 654,
+            "winding": 14
+          }
+        },
+        "x_at_min_real_axis": -0.5644133793215576
+      },
+      "locked_H_H=H_2": {
+        "K_gauge_0": 0.6666666666666666,
+        "lowest_complex_pole_abs": 0.787597573752666,
+        "lowest_complex_pole_im": 0.5898051772284296,
+        "lowest_complex_pole_re": 0.5219576525884325,
+        "lowest_complex_pole_residual": 2.0322241288565238e-51,
+        "min_real_axis_exact": 0.6082178465360198,
+        "windings": {
+          "R=1.00": {
+            "max_darg": 0.1472,
+            "sub_arcs": 256,
+            "winding": 2
+          },
+          "R=1.25": {
+            "max_darg": 0.2463,
+            "sub_arcs": 280,
+            "winding": 4
+          },
+          "R=1.40": {
+            "max_darg": 0.2499,
+            "sub_arcs": 638,
+            "winding": 14
+          }
+        },
+        "x_at_min_real_axis": 0.29947290572296975
+      }
+    },
+    "conditional_4kernel_escape_6FRE": "-6*F_0 + 10*F_2 + 3*Pi_H/2",
+    "kap0_exact_gilkey": "1/3",
+    "pure_laplacian_C2_R2": "1/30 C^2 + 1/18 R^2"
+  },
+  "script": "verify_level2_level3_lichnerowicz_nogo.py"
+}

@@ -1,0 +1,501 @@
+{
+  "schema_version": "paper18.script4.v2",
+  "script": "verify_colored_10f_freezein_and_subtraction_scorecard.py",
+  "thermal_and_qcd_kernel_verification": {
+    "gondolo_gelmini_const_sigma_err": 1.772e-16,
+    "qcd_gg_threshold_7_over_48_err": 2.68e-08,
+    "nonabelian_vv_vs_qcd_identity_err": 9.983e-16,
+    "ew_4F_full_LO_threshold_108_err": 4.735e-09,
+    "gamma_over_T13_numerical_peak_Tstar_over_M6": 0.20334,
+    "M6_over_Tstar": 4.918,
+    "boltzmann_vs_quad_rd_x20_rel_err": 2.882e-05,
+    "boltzmann_vs_quad_reheating_rel_err": 3.393e-05
+  },
+  "theorem_4_3_colored_10f_freezein_cosmology": {
+    "group_theory_and_stability_clarification": "Under G_422 -> G_3221, (6,1,1) decomposes into a vectorlike color-triplet Dirac quark D_X in (3,1,1,-2/3) + (3bar,1,1,+2/3) with Q = -1/3 (T(3)=1/2, C_2(3)=4/3), and (1,2,2) into colorless vectorlike EW bidoublet 4_F. In pure G_422 (no (6,2,2) mediator), 6_F and 4_F are separately conserved so D_X is stable; in an SO(10) completion at M_X = 2.02e16 GeV, virtual coset gauge bosons mediate 3-body decay 6_F -> 4_F + q + l across dM = 1.697e+10 GeV > 0 (parametric small-splitting estimate Gamma_est ~ g_X^4 dM^5 / (192 pi^3 M_X^4) = 1.19e-19 GeV, tau_est ~ 5.52e-06 s << 0.1 s pre-BBN up to O(1) group/phase-space factors), leaving colorless 4_F fed by both complete LO EW production (f fbar + B/Delta_R scalars + W_L W_L + W_R W_R + W_L W_R) and 6_F daughters.",
+    "bounds_used": {
+      "nB_over_s_Planck2018": 8.7e-11,
+      "nX_over_nB_extrapolated_benchmark_nH_approx_nB": 1e-28,
+      "Y_anomalous_heavy_isotope_bound": 8.7e-39,
+      "Y_iso_literal_nH_0p75_nB_crosscheck": 6.525e-39,
+      "T_max_iso_1e9_literal_nH_0p75_GeV": 17342000000.0,
+      "Omega_DM_h2_bound": 0.12,
+      "PQ_broken_T_cap_rule": "T_max <= M_6 < v_sigma = 9.0e11 GeV (ensures M_6/T >= 1 and broken PQ)",
+      "isocurvature_HI_1e7_GKR_Tmax_cap_TRH_5e7_GeV": 7050000000.0,
+      "isocurvature_HI_1e7_GKR_Tmax_cap_TRH_1e9_GeV": 30820000000.0
+    },
+    "so10_coset_decay_and_summed_4F_DM_ceilings_TRH_1e9": {
+      "dM_6F_minus_4F_GeV": 16973000000.0,
+      "Gamma_param_est_GeV": 1.192e-19,
+      "tau_param_est_s": 5.523e-06,
+      "alpha_L_2loop_at_M4F": 0.024578,
+      "alpha_R_2loop_at_M4F": 0.023094,
+      "direct_EW_4F_complete_LO_DM100_Tmax_GeV": 46645000000.0,
+      "direct_EW_4F_complete_LO_DM1pct_Tmax_GeV": 37916000000.0,
+      "summed_4F_plus_6F_daughter_DM100_Tmax_GeV": 45344000000.0,
+      "summed_4F_plus_6F_daughter_DM1pct_Tmax_GeV": 37198000000.0
+    },
+    "locked_branch_contrast_M6_2p51e9_TRH_5e7": {
+      "M_6F_GeV": 2512000000.0,
+      "T_RH_GeV": 50000000.0,
+      "alpha_s": 0.0357957,
+      "T_max_crit_isotope": {
+        "status": "root_found",
+        "T_max_GeV": 50126000.0,
+        "T_max_over_T_RH": 1.003,
+        "M_over_T_max": 50.11,
+        "R_therm_at_ceiling": 7.304e-16
+      },
+      "T_max_crit_overclosure": {
+        "status": "root_found",
+        "T_max_GeV": 99460000.0,
+        "T_max_over_T_RH": 1.989,
+        "M_over_T_max": 25.26,
+        "R_therm_at_ceiling": 3.642e-06
+      },
+      "scan": [
+        {
+          "T_RH_GeV": 50000000.0,
+          "T_max_GeV": 50000000.0,
+          "T_max_over_T_RH": 1.0,
+          "M_over_T_max": 50.24,
+          "R_therm_max": 7.304e-16,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 6.696e-39,
+          "Y_total": 6.696e-39,
+          "nX_over_nB": 7.696e-29,
+          "Omega_h2": 4.612e-21,
+          "clears_heavy_isotope_nX_nH_1e_28": true,
+          "clears_DM_overclosure": true,
+          "within_isocurvature_HI_1e7": true
+        },
+        {
+          "T_RH_GeV": 50000000.0,
+          "T_max_GeV": 60000000.0,
+          "T_max_over_T_RH": 1.2,
+          "M_over_T_max": 41.87,
+          "R_therm_max": 7.99e-13,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 3.417e-32,
+          "Y_total": 3.417e-32,
+          "nX_over_nB": 3.927e-22,
+          "Omega_h2": 2.353e-14,
+          "clears_heavy_isotope_nX_nH_1e_28": false,
+          "clears_DM_overclosure": true,
+          "within_isocurvature_HI_1e7": true
+        },
+        {
+          "T_RH_GeV": 50000000.0,
+          "T_max_GeV": 75000000.0,
+          "T_max_over_T_RH": 1.5,
+          "M_over_T_max": 33.49,
+          "R_therm_max": 1.97e-09,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 1.109e-25,
+          "Y_total": 1.109e-25,
+          "nX_over_nB": 1.274e-15,
+          "Omega_h2": 7.637e-08,
+          "clears_heavy_isotope_nX_nH_1e_28": false,
+          "clears_DM_overclosure": true,
+          "within_isocurvature_HI_1e7": true
+        },
+        {
+          "T_RH_GeV": 50000000.0,
+          "T_max_GeV": 100000000.0,
+          "T_max_over_T_RH": 2.0,
+          "M_over_T_max": 25.12,
+          "R_therm_max": 4.117e-06,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 2.194e-19,
+          "Y_total": 2.194e-19,
+          "nX_over_nB": 2.522e-09,
+          "Omega_h2": 0.1511,
+          "clears_heavy_isotope_nX_nH_1e_28": false,
+          "clears_DM_overclosure": false,
+          "within_isocurvature_HI_1e7": true
+        },
+        {
+          "T_RH_GeV": 50000000.0,
+          "T_max_GeV": 250000000.0,
+          "T_max_over_T_RH": 5.0,
+          "M_over_T_max": 10.05,
+          "R_therm_max": 1.389,
+          "regime": "thermalized_annihilation_regulated",
+          "Y_prod_only": 2.5e-09,
+          "Y_total": 2.087e-09,
+          "nX_over_nB": 23.99,
+          "Omega_h2": 1438000000.0,
+          "clears_heavy_isotope_nX_nH_1e_28": false,
+          "clears_DM_overclosure": false,
+          "within_isocurvature_HI_1e7": true
+        },
+        {
+          "T_RH_GeV": 50000000.0,
+          "T_max_GeV": 500000000.0,
+          "T_max_over_T_RH": 10.0,
+          "M_over_T_max": 5.024,
+          "R_therm_max": 34.52,
+          "regime": "thermalized_annihilation_regulated",
+          "Y_prod_only": 4.426e-07,
+          "Y_total": 5.623e-09,
+          "nX_over_nB": 64.63,
+          "Omega_h2": 3873000000.0,
+          "clears_heavy_isotope_nX_nH_1e_28": false,
+          "clears_DM_overclosure": false,
+          "within_isocurvature_HI_1e7": true
+        }
+      ]
+    },
+    "unified_decoupled_DM_branch_TRH_1e9": {
+      "M_6F_GeV": 643240000000.0,
+      "M_4F_GeV": 626270000000.0,
+      "T_RH_GeV": 1000000000.0,
+      "alpha_s": 0.0292772,
+      "T_max_crit_isotope": {
+        "status": "root_found",
+        "T_max_GeV": 17417000000.0,
+        "T_max_over_T_RH": 17.42,
+        "M_over_T_max": 36.93,
+        "R_therm_at_ceiling": 1.179e-15
+      },
+      "T_max_crit_overclosure": {
+        "status": "root_found",
+        "T_max_GeV": 47231000000.0,
+        "T_max_over_T_RH": 47.23,
+        "M_over_T_max": 13.62,
+        "R_therm_at_ceiling": 1.244e-06
+      },
+      "T_max_isotope_abs_gain_vs_locked": 347.5,
+      "T_max_over_TRH_isotope_gain_vs_locked": 17.37,
+      "EW_4F_T_max_crit_overclosure_only": {
+        "status": "root_found",
+        "T_max_GeV": 46645000000.0,
+        "T_max_over_T_RH": 46.65,
+        "M_over_T_max": 13.43,
+        "R_therm_at_ceiling": 1.485e-06
+      },
+      "EW_4F_T_max_crit_1pct_DM_only": {
+        "status": "root_found",
+        "T_max_GeV": 37916000000.0,
+        "T_max_over_T_RH": 37.92,
+        "M_over_T_max": 16.52,
+        "R_therm_at_ceiling": 1.146e-07
+      },
+      "scan": [
+        {
+          "T_RH_GeV": 1000000000.0,
+          "T_max_GeV": 1000000000.0,
+          "T_max_over_T_RH": 1.0,
+          "M_over_T_max": 643.2,
+          "R_therm_max": 0.0,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 0.0,
+          "Y_total": 0.0,
+          "nX_over_nB": 0.0,
+          "Omega_h2": 0.0,
+          "clears_heavy_isotope_nX_nH_1e_28": true,
+          "clears_DM_overclosure": true,
+          "within_isocurvature_HI_1e7": true
+        },
+        {
+          "T_RH_GeV": 1000000000.0,
+          "T_max_GeV": 10000000000.0,
+          "T_max_over_T_RH": 10.0,
+          "M_over_T_max": 64.32,
+          "R_therm_max": 6.054e-27,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 1.118e-60,
+          "Y_total": 1.118e-60,
+          "nX_over_nB": 1.285e-50,
+          "Omega_h2": 1.972e-40,
+          "clears_heavy_isotope_nX_nH_1e_28": true,
+          "clears_DM_overclosure": true,
+          "within_isocurvature_HI_1e7": true
+        },
+        {
+          "T_RH_GeV": 1000000000.0,
+          "T_max_GeV": 15000000000.0,
+          "T_max_over_T_RH": 15.0,
+          "M_over_T_max": 42.88,
+          "R_therm_max": 4.473e-18,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 1.908e-43,
+          "Y_total": 1.908e-43,
+          "nX_over_nB": 2.194e-33,
+          "Omega_h2": 3.366e-23,
+          "clears_heavy_isotope_nX_nH_1e_28": true,
+          "clears_DM_overclosure": true,
+          "within_isocurvature_HI_1e7": true
+        },
+        {
+          "T_RH_GeV": 1000000000.0,
+          "T_max_GeV": 20000000000.0,
+          "T_max_over_T_RH": 20.0,
+          "M_over_T_max": 32.16,
+          "R_therm_max": 9.796e-14,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 4.08e-35,
+          "Y_total": 4.08e-35,
+          "nX_over_nB": 4.69e-25,
+          "Omega_h2": 7.196e-15,
+          "clears_heavy_isotope_nX_nH_1e_28": false,
+          "clears_DM_overclosure": true,
+          "within_isocurvature_HI_1e7": true
+        },
+        {
+          "T_RH_GeV": 1000000000.0,
+          "T_max_GeV": 50000000000.0,
+          "T_max_over_T_RH": 50.0,
+          "M_over_T_max": 12.86,
+          "R_therm_max": 2.285e-06,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 1.999e-21,
+          "Y_total": 1.999e-21,
+          "nX_over_nB": 2.298e-11,
+          "Omega_h2": 0.3526,
+          "clears_heavy_isotope_nX_nH_1e_28": false,
+          "clears_DM_overclosure": false,
+          "within_isocurvature_HI_1e7": false
+        },
+        {
+          "T_RH_GeV": 1000000000.0,
+          "T_max_GeV": 100000000000.0,
+          "T_max_over_T_RH": 100.0,
+          "M_over_T_max": 6.432,
+          "R_therm_max": 0.0002355,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 4.942e-18,
+          "Y_total": 4.942e-18,
+          "nX_over_nB": 5.68e-08,
+          "Omega_h2": 871.6,
+          "clears_heavy_isotope_nX_nH_1e_28": false,
+          "clears_DM_overclosure": false,
+          "within_isocurvature_HI_1e7": false
+        }
+      ]
+    },
+    "unified_decoupled_DM_branch_TRH_5e7": {
+      "M_6F_GeV": 643240000000.0,
+      "T_RH_GeV": 50000000.0,
+      "alpha_s": 0.0292772,
+      "T_max_crit_isotope": {
+        "status": "root_found",
+        "T_max_GeV": 25662000000.0,
+        "T_max_over_T_RH": 513.2,
+        "M_over_T_max": 25.07,
+        "R_therm_at_ceiling": 1.722e-13
+      },
+      "T_max_isotope_equal_TRH_gain_vs_locked": 512.0,
+      "T_max_isotope_equal_TRH_same_alpha_s_gain": 507.1,
+      "T_max_crit_overclosure": {
+        "status": "clears_up_to_T_cap",
+        "T_max_GeV": null,
+        "T_cap_GeV": 643240000000.0,
+        "Y_at_T_cap": 5.241e-26,
+        "Omega_h2_at_T_cap": 9.243e-06
+      },
+      "scan": [
+        {
+          "T_RH_GeV": 50000000.0,
+          "T_max_GeV": 50000000.0,
+          "T_max_over_T_RH": 1.0,
+          "M_over_T_max": 12860.0,
+          "R_therm_max": 0.0,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 0.0,
+          "Y_total": 0.0,
+          "nX_over_nB": 0.0,
+          "Omega_h2": 0.0,
+          "clears_heavy_isotope_nX_nH_1e_28": true,
+          "clears_DM_overclosure": true,
+          "within_isocurvature_HI_1e7": true
+        },
+        {
+          "T_RH_GeV": 50000000.0,
+          "T_max_GeV": 5000000000.0,
+          "T_max_over_T_RH": 100.0,
+          "M_over_T_max": 128.6,
+          "R_therm_max": 1.096e-56,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 3.798e-123,
+          "Y_total": 3.798e-123,
+          "nX_over_nB": 4.365e-113,
+          "Omega_h2": 6.698e-103,
+          "clears_heavy_isotope_nX_nH_1e_28": true,
+          "clears_DM_overclosure": true,
+          "within_isocurvature_HI_1e7": true
+        },
+        {
+          "T_RH_GeV": 50000000.0,
+          "T_max_GeV": 20000000000.0,
+          "T_max_over_T_RH": 400.0,
+          "M_over_T_max": 32.16,
+          "R_therm_max": 2.682e-16,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 4.185e-44,
+          "Y_total": 4.185e-44,
+          "nX_over_nB": 4.81e-34,
+          "Omega_h2": 7.382e-24,
+          "clears_heavy_isotope_nX_nH_1e_28": true,
+          "clears_DM_overclosure": true,
+          "within_isocurvature_HI_1e7": false
+        },
+        {
+          "T_RH_GeV": 50000000.0,
+          "T_max_GeV": 50000000000.0,
+          "T_max_over_T_RH": 1000.0,
+          "M_over_T_max": 12.86,
+          "R_therm_max": 6.255e-09,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 2.05e-30,
+          "Y_total": 2.05e-30,
+          "nX_over_nB": 2.357e-20,
+          "Omega_h2": 3.616e-10,
+          "clears_heavy_isotope_nX_nH_1e_28": false,
+          "clears_DM_overclosure": true,
+          "within_isocurvature_HI_1e7": false
+        },
+        {
+          "T_RH_GeV": 50000000.0,
+          "T_max_GeV": 643240000000.0,
+          "T_max_over_T_RH": 12860.0,
+          "M_over_T_max": 1.0,
+          "R_therm_max": 2.526e-06,
+          "regime": "pure_freeze_in",
+          "Y_prod_only": 5.241e-26,
+          "Y_total": 5.241e-26,
+          "nX_over_nB": 6.024e-16,
+          "Omega_h2": 9.243e-06,
+          "clears_heavy_isotope_nX_nH_1e_28": false,
+          "clears_DM_overclosure": true,
+          "within_isocurvature_HI_1e7": false
+        }
+      ]
+    }
+  },
+  "paper_xvi_to_paper_xviii_subtraction_scorecard": [
+    {
+      "item": "Bare gravitational mass parameter g_2 in WH-HMC",
+      "paper_xvi_status": "Free bare parameter (g_2 = -0.30, -0.35)",
+      "paper_xviii_status": "ELIMINATED on headline U1_PURE6SYM (g_2 = 0 identically in pure 6-symbol master action; single dimensionless scale ratio kappa = N_F Lambda^2/alpha = 0.30 remains as one explicit gravity input, tested across kappa in [0.01, 2.00] at N=4..7)",
+      "net_subtraction": "-1 bare gravity parameter (kappa remains)"
+    },
+    {
+      "item": "Spectral double-trace shift Xi_eff",
+      "paper_xvi_status": "Fitted UV parameter Xi* in (0.4, 0.8) under entire kernel (Papers XVI-XVII)",
+      "paper_xviii_status": "DERIVED at finite N=4..7 via exact all-orders FD Theorem 2.1 in 4D (4,0) WH-HMC: Xi_EXACT = 0.4558 +/- 0.0384 (U1_PURE6SYM, N=7, k=0.30) and 0.5123 +/- 0.0216 (U2_WH_DEFORM, N=7, finite-N downward drift noted)",
+      "net_subtraction": "-1 fitted gravity-matter parameter"
+    },
+    {
+      "item": "Duhamel kinetic-quartic ratio R_Z",
+      "paper_xvi_status": "Imported N=4 single-UV-mode benchmark R_Z = 0.67 (Paper XV) multiplying V_cl only",
+      "paper_xviii_status": "DERIVED exact ensemble-expectation ratio R_Z(avg) = (<Z_4>/<Z_kin>)^2 over ALL positive modes on N=4..7 WH-HMC (0.9686 for U1_PURE6SYM, 0.9921 for U2_WH_DEFORM; IR sensitivity 1.1306) with exact two-term factorization restoring Xi < 11/6",
+      "net_subtraction": "-1 single-mode artifact corrected & eliminated"
+    },
+    {
+      "item": "Sector fragmentation (D1-D3 vacuum vs. PQ-10_F flavor/axion/leptogenesis)",
+      "paper_xvi_status": "Two incompatible benchmarks (D1-D3 at tan_beta=1.12, U(1)_B, rank-1 Yukawa, no 10_F/sigma vs. PQ-10_F at tan_beta=3.5, non-U(1)_B, 3-gen, with 10_F/sigma)",
+      "paper_xviii_status": "ELIMINATED: ONE unified benchmark point (log10 M_I=9.43, v_sigma=9.0e11 GeV, tan_beta=2.5, alpha=54 deg; primary gravity anchor U1_PURE6SYM, cross-checked on U2_WH_DEFORM) running 205-sc/60-c -> H_15 radial Schur -> 16-sc/17-c general non-U(1)_B CPV -> saxion Schur -> 14-sc/12-c -> SM 2-loop",
+      "net_subtraction": "2 fragmented submodels -> 1 unified benchmark"
+    },
+    {
+      "item": "Third SOS operator structure (c_BB vs. exact integer kappa_diff = 1 O_diff)",
+      "paper_xvi_status": "lam_BB (t_B)^2 (trapped near tan_beta=1.12 by No-Go D)",
+      "paper_xviii_status": "Replaced by exact integer kappa_diff = 1 operator O_diff = (t_B - n_Delta)^2 >= 0 and single-irrep O_det^(35bar,1_R) (exact SU(4)_C Casimir 12), driving the negative-portal magic line and clearing No-Go D at tan_beta=2.5",
+      "net_subtraction": "0 extra shape parameters (exact integer k=1)"
+    },
+    {
+      "item": "Locked-v_R 10_F colored R-hadron T_max vulnerability (at Y_iso = 8.70e-39)",
+      "paper_xvi_status": "Locked M_6 = 2.51e9 GeV at T_RH = 5e7 GeV breaches n_X/n_H <= 1e-28 (Y <= 8.70e-39) at T_max > 5.01e+07 GeV (1.003x T_RH)",
+      "paper_xviii_status": "Decoupled-DM M_6F = 6.432e+11 GeV raises the formal equal-T_RH=5e7 isotope root by 512x (to 2.57e+10 GeV, above the H_I<=1e7 GKR cap 7.05e+09 GeV so isotope bounds are automatically satisfied at T_RH=5e7) and raises T_max^iso by 347x abs (17.4x in T_max/T_RH) at T_RH = 1e9 GeV (to 1.74e+10 GeV, inside the H_I<=1e7 cap 3.08e+10 GeV), strictly below v_sigma",
+      "net_subtraction": "-1 cosmological tension (conditional on pure-G_422 stability)"
+    }
+  ],
+  "honest_remaining_uv_parameters_ledger": {
+    "honest_disclosure": "Paper XVIII eliminates g_2, fitted Xi*, single-mode R_Z=0.67, and two-benchmark sector fragmentation, while honestly retaining kappa=0.30, the three SOS UV couplings forced by No-Go C+D, H_15, (sigma, 10_F, theta_i=1), soft mass scales, 3x3 flavor/leptogenesis parameters, and the unsolved cosmological constant problem. M_h = 125.20 GeV is matched via lam_BD_perp* (NOT a zero-free-parameter prediction).",
+    "categories": [
+      {
+        "sector": "Pure 6-symbol master action dimensionless coupling",
+        "parameters": [
+          "kappa = N_F Lambda^2 / alpha = 0.30 (scanned over [0.01, 2.00]; loaded Xi_EXACT in [0.303, 0.730])"
+        ],
+        "role": "Single remaining dimensionless gravity parameter in S_0 = kappa Tr_M(y e^y)"
+      },
+      {
+        "sector": "Non-minimal UV SOS quartics forced by No-Go C + No-Go D",
+        "parameters": [
+          "rho_det (35bar,1_R) = 3.60",
+          "lam_diff (kappa_diff=1) = 0.68",
+          "lam_BD_perp* = 1.05103 (U1) / 1.07125 (U2)"
+        ],
+        "role": "Lift Delta_R^++ and H_perp tachyons (No-Go C) and enter the negative-portal magic-line basin (No-Go D); lam_BD_perp* is matched to M_h = 125.20 GeV"
+      },
+      {
+        "sector": "Dynamical M_C-breaking adjoint H_15(15,1,1)_R",
+        "parameters": [
+          "lam_H1 = 0.18",
+          "lam_H2 = 0.10",
+          "lam_HP = 0.12",
+          "kappa_3 / v_C = 0.50"
+        ],
+        "role": "Unique Li (1974) G_3221 global vacuum at M_C = 5.562e+15 GeV with exact tree-level radial Schur shift included at M_C"
+      },
+      {
+        "sector": "KSVZ-GUT PQ sector (sigma, 10_F) & pre-inflationary axion DM",
+        "parameters": [
+          "v_sigma = f_a = 9.0e11 GeV",
+          "y_sigma(M_X) = 1.4155",
+          "lam_sig = 0.28",
+          "lam_sigP = 0.05",
+          "theta_i = 1 (pre-inflationary; requires H_I <= ~1e7 GeV for isocurvature)"
+        ],
+        "role": "Solves strong CP (N_DW=1, E/N=8/3) + 100% cold axion DM; perturbative UV quartic & single SO(10) Yukawa"
+      },
+      {
+        "sector": "Scale hierarchy, 3-gen flavor, unflavored leptogenesis & cosmological constant",
+        "parameters": [
+          "v_EW, M_I=2.692e+09, M_sigma, M_C",
+          "tan_beta = 2.5, alpha = 54 deg",
+          "3x3 Yukawa/Casas-Ibarra textures (19 obs + m_1=2 meV)",
+          "M_R1=6.0e+07, M_R3=2.5e+09 GeV, delta_res=1.1827e-04 (unflavored fit)",
+          "Renormalized cosmological constant Lambda_obs (UNSOLVED)"
+        ],
+        "role": "Reconstructs 19 flavor observables (< 1e-11) and fits unflavored Planck eta_B = +6.12e-10; 4-stage vacuum-energy cancellation (~110 orders of magnitude) remains an open problem"
+      }
+    ]
+  },
+  "falsification_channels": [
+    {
+      "channel": "GHz-band QCD axion haloscope (ADMX / CAPP / ORGAN)",
+      "prediction": "m_a = 6.32 ueV (nu_a = 1.53 GHz), E/N = 8/3 (DFSZ-level |g_agg|)",
+      "status": "Directly above ADMX 2025 (4.54-5.41 ueV / 1.10-1.31 GHz); falsifiable in near-term GHz cavity scans if 100% DM"
+    },
+    {
+      "channel": "Proton decay p -> e+ pi0 (Hyper-Kamiokande)",
+      "prediction": "M_X = 2.023e+16 GeV, tau_p = 4.45e+36 yr (185.3x Super-K, 57.0x Hyper-K 10-yr)",
+      "status": "Predicts null signal at 10-yr Hyper-K (subject to O(10) threshold/hadronic uncertainties and PDG 138-270x SK spread)"
+    },
+    {
+      "channel": "Neutrino mass sum & ordering (DESI / Euclid / JUNO / DUNE)",
+      "prediction": "Normal Ordering, sum m_nu = 0.061 eV (at benchmark m_1 = 2.0 meV)",
+      "status": "Falsified if Inverted Ordering is established or sum m_nu < 0.058 eV at high significance"
+    },
+    {
+      "channel": "Reheating T_max benchmark vs. stable 10_F relics (conditional assumption)",
+      "prediction": "Under pure-G_422 stability of D_X and extrapolated benchmark n_X/n_B <= 1e-28 (Y <= 8.70e-39, using n_H ~ n_B), requires T_max <= 1.74e+10 GeV at T_RH = 1e9 GeV (inside H_I<=1e7 GKR cap 3.08e+10 GeV); in an SO(10) completion, prompt 6_F -> 4_F + SM decay (parametric tau ~ 5.5e-06 s << 0.1 s) leaves summed 4_F DM ceilings 4.53e+10 GeV (100% DM) / 3.72e+10 GeV (<1% DM with 100% axion DM)",
+      "status": "Extrapolated cosmological model-building gate (terrestrial isotope searches directly cover <= 1-10 TeV)"
+    },
+    {
+      "channel": "Internal continuum/large-N WH-HMC falsification",
+      "prediction": "Xi_EXACT(N -> inf) must remain strictly inside (0, 11/6) with O(1) ensemble R_Z",
+      "status": "Measured at N = 4..7 (0.4558 +/- 0.0384 at N=7, k=0.30); large-N violation of Xi < 11/6 falsifies the framework internally"
+    }
+  ],
+  "upstream_all_assertions_passed": {
+    "script1": true,
+    "script2": true,
+    "script3": true,
+    "pdg2024_7pt_all_certified": true
+  },
+  "all_assertions_passed": true
+}

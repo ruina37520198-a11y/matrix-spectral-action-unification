@@ -1,0 +1,239 @@
+{
+  "a4_ratio_checks": {
+    "cg_over_cH": "2/3",
+    "conformal_R_DF2_coeff": "(2/3) c_H"
+  },
+  "all_assertions_passed": true,
+  "benchmarks": {
+    "Lambda_WH_PaperXIX": {
+      "Pi0_prime_0": 0.0,
+      "Pi2_prime_0": -0.0065819203306884295,
+      "Re_H2_at_1p8_exp_ipi4": -3901.4275114863,
+      "c1": 0.0065819203306884295,
+      "min_Pi0_real": 1.0,
+      "min_Pi2_real": 0.999417295806414,
+      "uv_ratio_Pi0_m50": 1.0,
+      "uv_ratio_Pi0_p50": 1.0,
+      "uv_ratio_Pi2_m50": 1.0000000526553627,
+      "uv_ratio_Pi2_p50": 0.9999999473446374,
+      "wind0_R1": 1.3997911037884775e-37,
+      "wind0_R2": 9.33721818652385e-32,
+      "wind2_R1": 8.468353669512425e-38,
+      "wind2_R2": 3.431027549321137e-32,
+      "z_at_min_Pi2": 0.11805857674552059
+    },
+    "M_X_PaperXIX": {
+      "Pi0_prime_0": 0.0,
+      "Pi2_prime_0": -0.0001476448734459517,
+      "Re_H2_at_1p8_exp_ipi4": -3873.165942626112,
+      "c1": 0.0001476448734459517,
+      "min_Pi0_real": 1.0,
+      "min_Pi2_real": 0.9999963130660127,
+      "uv_ratio_Pi0_m50": 1.0,
+      "uv_ratio_Pi0_p50": 1.0,
+      "uv_ratio_Pi2_m50": 1.000000001181159,
+      "uv_ratio_Pi2_p50": 0.999999998818841,
+      "wind0_R1": 1.3997911037884775e-37,
+      "wind0_R2": 9.33721818652385e-32,
+      "wind2_R1": 4.900814254424814e-38,
+      "wind2_R2": 7.57555816177e-32,
+      "z_at_min_Pi2": 0.03329554490790387
+    },
+    "UnitMoment_M0eqM2": {
+      "Pi0_prime_0": 0.0,
+      "Pi2_prime_0": -0.3,
+      "Re_H2_at_1p8_exp_ipi4": -5127.250587417842,
+      "c1": 0.3,
+      "min_Pi0_real": 1.0,
+      "min_Pi2_real": 0.9073878155589354,
+      "uv_ratio_Pi0_m50": 1.0,
+      "uv_ratio_Pi0_p50": 1.0,
+      "uv_ratio_Pi2_m50": 1.0000024,
+      "uv_ratio_Pi2_p50": 0.9999976,
+      "wind0_R1": 1.3997911037884775e-37,
+      "wind0_R2": 9.33721818652385e-32,
+      "wind2_R1": 6.781589425800906e-38,
+      "wind2_R2": 1.651236045075113e-31,
+      "z_at_min_Pi2": 0.4217163326508746
+    }
+  },
+  "broken_phase_mixing": {
+    "M_C_GeV": 5561983269678534.0,
+    "M_I_GeV": 2691534803.926914,
+    "M_Pl_red_GeV": 2.435323203596526e+18,
+    "M_X_GeV": 2.0228630090663028e+16,
+    "M_eff2_over_M_Pl2_MX": 0.9999885007773817,
+    "bare_MPl_unshifted_pole_MX_a4_1": {
+      "im": 0.9615162584686022,
+      "re": 0.9615162584686022
+    },
+    "dressed_conformal_factorizes_identically": true,
+    "eps_eff_MC": 8.693512243840902e-07,
+    "eps_eff_MI": 2.0358019977023421e-19,
+    "eps_eff_MX": 1.1499354851961257e-05,
+    "eps_eff_vR": 1.3404063503106809e-18,
+    "non_singlet_DF2_stueckelberg_pole_cs0p01_a4_1": {
+      "im": 0.8934240540777704,
+      "re": 0.8557850219741419
+    },
+    "undressed_local_conformal_pole_MX_mH0_a4_1": {
+      "im": 0.8667143992814833,
+      "re": 0.9257355744275045
+    },
+    "v_R_GeV": 6906380000.0
+  },
+  "clifford_so4_orthogonality_passed": true,
+  "conical_wedge_table": [
+    {
+      "cos_2theta_gamma2": 1.0,
+      "cos_4theta_gamma4": 1.0,
+      "theta_deg": 0
+    },
+    {
+      "cos_2theta_gamma2": 0.866025,
+      "cos_4theta_gamma4": 0.5,
+      "theta_deg": 15
+    },
+    {
+      "cos_2theta_gamma2": 0.707107,
+      "cos_4theta_gamma4": 0.0,
+      "theta_deg": 22.5
+    },
+    {
+      "cos_2theta_gamma2": 0.0,
+      "cos_4theta_gamma4": -1.0,
+      "theta_deg": 45
+    },
+    {
+      "cos_2theta_gamma2": -1.0,
+      "cos_4theta_gamma4": 1.0,
+      "theta_deg": 90
+    },
+    {
+      "cos_2theta_gamma2": -0.0,
+      "cos_4theta_gamma4": -1.0,
+      "theta_deg": 135
+    },
+    {
+      "cos_2theta_gamma2": 1.0,
+      "cos_4theta_gamma4": 1.0,
+      "theta_deg": 180
+    }
+  ],
+  "killer_ledger": {
+    "strict_1loop_finite_G422_205sc_U1B": {
+      "gauge": 3,
+      "gravity": 4,
+      "note": "+ scalar masses & Z_H (1-loop fermion SE & Yukawa vertices already finite!)",
+      "scalar_quartic": 60
+    },
+    "strict_1loop_finite_SO10_319sc": {
+      "gauge": 1,
+      "gravity": 4,
+      "note": "~20-30 quartics + scalar masses & Z_H"
+    },
+    "super_renormalizable_L_ge_2_finite": {
+      "gauge": 0,
+      "gravity": 0,
+      "scalar_quartic": 0,
+      "total": 0
+    }
+  },
+  "power_counting": {
+    "master_bound": "-E_F*(gamma + 1/2) - E_gh*gamma - (L - 1)*(2*gamma - 2) + 4",
+    "scalar_exact": "-E - 2*L*gamma + 2*gamma + 4",
+    "topologies": [
+      {
+        "L": 1,
+        "delta_direct": 4,
+        "delta_master_bound": 4.0,
+        "topology": "1-loop pure gravity (2-pt)"
+      },
+      {
+        "L": 2,
+        "delta_direct": -2,
+        "delta_master_bound": -2.0,
+        "topology": "2-loop pure gravity (vac)"
+      },
+      {
+        "L": 3,
+        "delta_direct": -8,
+        "delta_master_bound": -8.0,
+        "topology": "3-loop pure gravity (vac)"
+      },
+      {
+        "L": 1,
+        "delta_direct": 2,
+        "delta_master_bound": 4.0,
+        "topology": "1-loop YM vacuum pol (E=2)"
+      },
+      {
+        "L": 2,
+        "delta_direct": -6,
+        "delta_master_bound": -2.0,
+        "topology": "2-loop YM trivalent (E=2, V3=4)"
+      },
+      {
+        "L": 2,
+        "delta_direct": -6,
+        "delta_master_bound": -2.0,
+        "topology": "2-loop Higgs 2-pt sunset (E=2, V4=2)"
+      },
+      {
+        "L": 2,
+        "delta_direct": -8,
+        "delta_master_bound": -2.0,
+        "topology": "2-loop Higgs 4-pt sunset (E=4, V4=3)"
+      },
+      {
+        "L": 1,
+        "delta_direct": 4,
+        "delta_master_bound": 4.0,
+        "topology": "1-loop fermion loop (ext grav E=2)"
+      },
+      {
+        "L": 1,
+        "delta_direct": -7,
+        "delta_master_bound": -5.0,
+        "topology": "1-loop fermion SE (gauge/Higgs)"
+      },
+      {
+        "L": 1,
+        "delta_direct": -5,
+        "delta_master_bound": -5.0,
+        "topology": "1-loop fermion SE (graviton)"
+      },
+      {
+        "L": 1,
+        "delta_direct": -8,
+        "delta_master_bound": -5.0,
+        "topology": "1-loop Yukawa/gauge vertex"
+      },
+      {
+        "L": 2,
+        "delta_direct": -2,
+        "delta_master_bound": -2.0,
+        "topology": "2-loop fermion loop + 1 graviton"
+      },
+      {
+        "L": 1,
+        "delta_direct": -4,
+        "delta_master_bound": -4.0,
+        "topology": "1-loop diffeo ghost SE (graviton)"
+      },
+      {
+        "L": 2,
+        "delta_direct": -2,
+        "delta_master_bound": -2.0,
+        "topology": "2-loop diffeo ghost loop + 1 grav"
+      }
+    ],
+    "ym_exact": "-E - 2*L*gamma + 2*gamma + 4"
+  },
+  "script": "verify_level4_graded_tomboulis_superrenormalizability.py",
+  "shapiro_1loop_complex_pole_delta0p01": {
+    "im": 0.8272607183206585,
+    "re": 0.9603148388763095,
+    "residual": 2.9250830374587123e-52
+  }
+}
